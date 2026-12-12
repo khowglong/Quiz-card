@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Brain Tumor Approach Exam</title>
+<title>Neuro Quiz Card</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap">
 <style>
@@ -125,6 +125,30 @@ details.apcard summary{cursor:pointer;font-weight:600;color:var(--accent)}
 .tbl{display:grid;grid-template-columns:1fr;gap:8px;margin-top:10px;font-size:13px}
 .tbl div{border-top:1px solid var(--line);padding-top:6px}.tbl b{color:var(--accent)}
 @media (min-width:600px){.tbl{grid-template-columns:1fr 1fr}}
+
+.pool{flex-wrap:wrap}
+.pbtn{flex:1 0 15%}
+.pgl{font:700 10.5px 'JetBrains Mono',monospace;color:var(--muted);text-transform:uppercase;margin:2px 0 -2px}
+.mode{display:flex;gap:8px}
+.mode button{flex:1;font:inherit;font-weight:700;font-size:14px;padding:9px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer}
+.mode button[aria-pressed="true"]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+figure.qi{margin:0;background:#000;border-radius:8px;overflow:hidden;position:relative}
+figure.qi img{display:block;width:100%;max-height:420px;object-fit:contain;background:#000}
+figure.qi .tag{position:absolute;top:6px;left:6px;font:600 10.5px 'JetBrains Mono',monospace;background:rgba(0,0,0,.7);color:#fff;padding:2px 6px;border-radius:4px}
+figure.qi figcaption{font-size:11px;color:#bbb;padding:5px 8px;background:#111}
+.lesson{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.lesson h3{margin:0;font-size:17px}
+.lesson .lt{font:700 10.5px 'JetBrains Mono',monospace;color:var(--accent);text-transform:uppercase}
+.lesson table{border-collapse:collapse;width:100%;font-size:13.5px}
+.lesson td,.lesson th{border-top:1px solid var(--line);padding:4px 6px 4px 0;text-align:left;vertical-align:top}
+.lesson th{font-size:11.5px;color:var(--muted)}
+.lesson ul,.lesson ol{margin:0;padding-left:20px}
+.lesson .note{margin:0;font-size:13px;color:var(--accent);font-weight:600}
+.lesson .figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}
+.lesson .go{align-self:flex-start}
+#learn{display:flex;flex-direction:column;gap:14px}
+body.learnmode .quizonly{display:none!important}
+body:not(.learnmode) #learn{display:none}
 </style>
 </head>
 <body class="locked">
@@ -135,7 +159,7 @@ try{TCM_AUTH=localStorage.getItem("tcm-nk-auth")}catch(e){}
 if(TCM_USERS[TCM_AUTH])document.body.className="";
 </script>
 <div id="gate" hidden><form id="gf" autocomplete="on">
-  <h2>Brain Tumor Approach</h2>
+  <h2>Neuro Quiz Card</h2>
   <p class="sub" style="margin:0">กรอกรหัสผ่านเพื่อเข้าใช้งาน</p>
   <input id="gp" name="password" type="password" autocomplete="current-password" placeholder="รหัสผ่าน">
   <p class="err" id="ge"></p>
@@ -144,10 +168,10 @@ if(TCM_USERS[TCM_AUTH])document.body.className="";
 <div id="sc"><div class="wrap">
   <header>
     <div>
-      <h1>Brain Tumor Approach</h1>
+      <h1>Neuro Quiz Card</h1>
       <p class="credit">KW Jirachai</p>
       <p class="sub" style="margin:2px 0 0"><span id="sync"></span></p>
-      <p class="sub">Systematic Approach to Brain Tumors · Radiology Assistant · 117 ข้อ · 6 ชุด</p>
+      <p class="sub">Brain tumor approach + Neurology notes · 197 ข้อ · 11 ชุด · โหมดเรียน + ข้อสอบ</p>
     </div>
     <div class="topright">
       <button class="themebtn" id="theme" aria-label="สลับ dark mode" title="Dark mode">◐</button>
@@ -183,17 +207,27 @@ if(TCM_USERS[TCM_AUTH])document.body.className="";
   </details>
 
   <section style="display:flex;flex-direction:column;gap:8px">
+    <div class="mode"><button id="mLearn">📖 เรียน</button><button id="mQuiz">✍️ ข้อสอบ</button></div>
+    <span class="pgl">Brain tumor approach</span>
     <div class="pool" role="group" aria-label="ชุดข้อสอบ">
-      <button class="pbtn" data-p="p1" aria-pressed="true">ชุด 1<small>Framework</small></button>
-      <button class="pbtn" data-p="p2" aria-pressed="false">ชุด 2<small>Location</small></button>
-      <button class="pbtn" data-p="p3" aria-pressed="false">ชุด 3<small>CT/MR</small></button>
-      <button class="pbtn" data-p="p4" aria-pressed="false">ชุด 4<small>Enhance</small></button>
-      <button class="pbtn" data-p="p5" aria-pressed="false">ชุด 5<small>Region</small></button>
-      <button class="pbtn" data-p="p6" aria-pressed="false">ชุด 6<small>Cases</small></button>
+      <button class="pbtn" data-p="p1" aria-pressed="true">1<small>Framework</small></button>
+      <button class="pbtn" data-p="p2" aria-pressed="false">2<small>Location</small></button>
+      <button class="pbtn" data-p="p3" aria-pressed="false">3<small>CT/MR</small></button>
+      <button class="pbtn" data-p="p4" aria-pressed="false">4<small>Enhance</small></button>
+      <button class="pbtn" data-p="p5" aria-pressed="false">5<small>Region</small></button>
+      <button class="pbtn" data-p="p6" aria-pressed="false">6<small>Cases</small></button>
+    </div>
+    <span class="pgl">Neurology (Notion)</span>
+    <div class="pool" role="group" aria-label="ชุด neuro">
+      <button class="pbtn" data-p="v" aria-pressed="false">V<small>Vascular</small></button>
+      <button class="pbtn" data-p="c" aria-pressed="false">C<small>CSF·CCJ</small></button>
+      <button class="pbtn" data-p="d" aria-pressed="false">D<small>Dementia·MS</small></button>
+      <button class="pbtn" data-p="o" aria-pressed="false">O<small>Orbit·CN</small></button>
+      <button class="pbtn" data-p="h" aria-pressed="false">H<small>Head &amp; Neck</small></button>
     </div>
     <span class="label">หมวด</span>
     <div class="chips" id="chips"></div>
-    <div class="toggles">
+    <div class="toggles quizonly">
       <label><input type="checkbox" id="shuffle"> สุ่มลำดับ</label>
       <label><input type="checkbox" id="wrongOnly"> เฉพาะข้อที่ผิด</label>
       <label><input type="checkbox" id="unansOnly"> เฉพาะข้อที่ยังไม่ทำ</label>
@@ -203,20 +237,21 @@ if(TCM_USERS[TCM_AUTH])document.body.className="";
     </div>
   </section>
 
-  <main class="card" id="card"></main>
+  <div id="learn"></div>
+  <main class="card quizonly" id="card"></main>
 
-  <div class="row">
+  <div class="row quizonly">
     <button class="btn" id="prev">← ก่อนหน้า</button>
     <span class="pos" id="pos"></span>
     <button class="btn primary" id="next">ถัดไป →</button>
   </div>
-  <p class="hint">คีย์ลัด: 1–5 เลือกคำตอบ · ← → เปลี่ยนข้อ</p>
+  <p class="hint quizonly">คีย์ลัด: 1–5 เลือกคำตอบ · ← → เปลี่ยนข้อ</p>
 
-  <section style="display:flex;flex-direction:column;gap:8px">
+  <section class="quizonly" style="display:flex;flex-direction:column;gap:8px">
     <span class="label">แผนที่ข้อ</span>
     <div class="map" id="map"></div>
   </section>
-  <p class="ref">อ้างอิง: Smithuis R, Montanera W. Systematic Approach to Brain Tumors. The Radiology Assistant (2008) — <a href="https://radiologyassistant.nl/neuroradiology/brain-tumor/systematic-approach" target="_blank" rel="noopener">radiologyassistant.nl</a> รวมข้อความจากตาราง/รูปในบทความ · คำถาม เคส และคำอธิบายเขียนโดย AI จากเนื้อหาบทความ · บทความเป็นปี 2008 — ชื่อโรคปรับเป็น WHO CNS5 (2021) โดยวงเล็บชื่อเก่าไว้</p>
+  <p class="ref">รูปภาพ: Radiopaedia.org (CC BY-NC-SA 3.0, ระบุผู้ส่งเคสใต้ภาพ) · เนื้อหา Neurology จาก Notion ของ KW Jirachai + ความรู้ทั่วไป (AI เขียนเพิ่ม) · อ้างอิง brain tumor: Smithuis R, Montanera W. Systematic Approach to Brain Tumors. The Radiology Assistant (2008) — <a href="https://radiologyassistant.nl/neuroradiology/brain-tumor/systematic-approach" target="_blank" rel="noopener">radiologyassistant.nl</a> รวมข้อความจากตาราง/รูปในบทความ · คำถาม เคส และคำอธิบายเขียนโดย AI จากเนื้อหาบทความ · บทความเป็นปี 2008 — ชื่อโรคปรับเป็น WHO CNS5 (2021) โดยวงเล็บชื่อเก่าไว้</p>
 </div></div>
 
 <script>
@@ -938,6 +973,597 @@ const DATA=[
  ap:"<ol><li><b>Enhancement</b>: ring → met, GBM, abscess, MS, hematoma</li><li><b>DWI</b>: central restriction → abscess</li><li><b>Pseudotumor?</b> yes</li></ol>"}
 ];
 
+// pools: v Vascular · c CSF/CCJ · d Dementia/Demyelinating · o Orbit/CN · h Head & Neck
+const DATA2=[
+// ===================== v : VASCULAR & STROKE =====================
+{p:"v",t:"Infarct patterns",img:"watershed",q:"DWI ของผู้ป่วยที่มี severe ICA stenosis ข้างขวา เห็นจุด restrict เรียงเป็นแถวใน centrum semiovale ขนานกับ lateral ventricle. Pattern นี้คือ:",
+ o:[["Internal (deep) watershed infarct","จุดเรียงเป็นแถว (rosary / string of beads) ที่ corona radiata/centrum semiovale = รอยต่อ deep perforators กับ medullary arteries; กลไก hemodynamic"],
+    ["Lacunar infarct","lacune เป็นจุดเดียว < 15 mm ที่ BG/thalamus/internal capsule/pons ไม่เรียงเป็นแถว"],
+    ["Embolic territorial infarct","wedge-shaped กิน cortex ตาม territory หรือหลาย territory"],
+    ["Venous infarct","ไม่ตรง arterial territory, มักมีเลือดออก, สัมพันธ์กับ sinus thrombosis"]],
+ ap:"Infarct pattern: territorial (wedge, cortex) · lacunar (deep, <15 mm) · watershed (external cortical wedge / internal rosary) · venous (non-arterial, hemorrhagic) · global HIE"},
+{p:"v",t:"Infarct patterns",q:"Watershed infarct ทั้ง 2 ข้างที่รอยต่อ ACA–MCA ทำให้เกิดอาการแบบไหน?",
+ o:[["Man-in-a-barrel syndrome (แขนอ่อนแรง 2 ข้าง ขาปกติ)","ACA–MCA border zone คุม proximal arm ทั้ง 2 ข้าง"],
+    ["Locked-in syndrome","pons (basilar)"],
+    ["Parinaud syndrome","dorsal midbrain / pineal"],
+    ["Wallenberg syndrome","lateral medulla (PICA/VA)"]],
+ ap:"External (cortical) watershed = ACA–MCA, MCA–PCA; internal = deep WM"},
+{p:"v",t:"Infarct patterns",q:"Internal watershed infarct มีกลไกหลักและต้องไล่หาอะไรต่อ?",
+ o:[["Hemodynamic (hypoperfusion) → หา severe ICA stenosis/occlusion","internal border zone ไวต่อ perfusion ลดลงมากที่สุด"],
+    ["Cardioembolism → echo หา thrombus","กลไกของ territorial / multi-territory infarct"],
+    ["Venous thrombosis → MRV","กลไกของ venous infarct"],
+    ["Vasculitis → biopsy","ไม่ใช่กลไกหลัก"]],
+ ap:"เห็น watershed → CTA/MRA carotid + ประวัติ hypotension"},
+{p:"v",t:"Infarct patterns",q:"Hemorrhagic infarct บริเวณ parasagittal ทั้ง 2 ข้าง ไม่ตรงกับ arterial territory ใด. คิดถึง:",
+ o:[["Superior sagittal sinus thrombosis","venous infarct parasagittal 2 ข้าง → SSS; ดู empty delta sign / MRV"],
+    ["Bilateral ACA embolism","ACA infarct เป็น wedge ตาม territory ไม่ใช่ hemorrhagic venous pattern"],
+    ["Hypertensive hemorrhage","ตำแหน่ง deep (BG, thalamus, pons, cerebellum)"],
+    ["Watershed infarct","ไม่ใช่ hemorrhagic เป็นหลัก"]],
+ ap:"Venous infarct: parasagittal → SSS · bilateral thalami → deep veins/straight sinus · temporal → transverse sinus/vein of Labbé"},
+{p:"v",t:"CoW variants",img:"percheron",q:"ผู้ป่วยซึม coma + vertical gaze palsy. CT: hypodensity ที่ paramedian thalamus ทั้ง 2 ข้าง (ภาพ). Vessel ที่อุดน่าจะเป็น:",
+ o:[["Artery of Percheron","perforator เส้นเดียวจาก P1 เลี้ยง paramedian thalamus 2 ข้าง ± rostral midbrain"],
+    ["Fetal-type PCA","ทำให้ ICA emboli ไป PCA territory (occipital) ไม่ใช่ bilateral paramedian thalami"],
+    ["Persistent trigeminal artery","carotid–basilar anastomosis; ไม่ใช่ perforator ของ thalamus"],
+    ["Anterior choroidal artery","เลี้ยง posterior limb internal capsule ข้างเดียว"]],
+ ap:"Bilateral thalamic lesion DDx: artery of Percheron (paramedian, symmetric) vs deep venous thrombosis (thalami + BG, hemorrhage, hyperdense ICV/straight sinus) vs top of basilar"},
+{p:"v",t:"CoW variants",q:"Bilateral thalamic lesion ข้อใดชี้ว่าเป็น <b>deep cerebral venous thrombosis</b> มากกว่า artery of Percheron?",
+ o:[["Hyperdense internal cerebral veins/straight sinus + มีเลือดออก + ลาม basal ganglia","venous: thalami ทั้งก้อน + BG, hemorrhagic, เห็น clot ใน deep veins"],
+    ["Lesion จำกัดเฉพาะ paramedian thalamus + V sign ที่ midbrain","pattern ของ Percheron"],
+    ["DWI restrict ตาม PCA territory occipital","PCA infarct"],
+    ["ไม่มีอาการ","ไม่ช่วยแยก"]],
+ ap:"สองข้างที่ thalamus → ดู venous sinus ทุกครั้ง"},
+{p:"v",t:"CoW variants",q:"Fetal-type PCA สำคัญทางคลินิกอย่างไร?",
+ o:[["Emboli จาก ICA ทำให้เกิด PCA (occipital) infarct ได้","PCA ได้เลือดจาก ICA ผ่าน PCom ใหญ่, P1 เล็ก"],
+    ["ทำให้ basilar อุดง่าย","ไม่เกี่ยว"],
+    ["เป็นสาเหตุ Moyamoya","ไม่เกี่ยว"],
+    ["เป็นภาวะผิดปกติที่ต้องผ่าตัด","เป็น normal variant"]],
+ ap:"PCA variants: hypoplastic PCom (บ่อยสุด) · fetal PCA · artery of Percheron · persistent carotid–basilar anastomoses"},
+{p:"v",t:"CoW variants",img:"pta",q:"MRA (ลูกศร) เห็น vessel วิ่งจาก cavernous ICA ไปต่อกับ basilar artery. คือ:",
+ o:[["Persistent trigeminal artery","carotid–basilar anastomosis ที่พบบ่อยที่สุด; sagittal MRA เห็นรูป trident/tau"],
+    ["Persistent hypoglossal artery","จาก cervical ICA ผ่าน hypoglossal canal ไป basilar"],
+    ["Fetal-type PCA","ICA → PCA ผ่าน PCom ไม่ได้ต่อ basilar โดยตรง"],
+    ["Basilar fenestration","basilar แยกเป็น 2 ช่องแล้วรวมกัน"]],
+ ap:"Persistent carotid–basilar anastomoses (บนลงล่าง): trigeminal > otic > hypoglossal > proatlantal"},
+{p:"v",t:"CoW variants",q:"Azygos ACA สำคัญเพราะ:",
+ o:[["ACA เส้นเดียวเลี้ยงสองข้าง → อุดแล้วเกิด bilateral ACA infarct","สัมพันธ์กับ holoprosencephaly ด้วย"],
+    ["ทำให้ PCA infarct","ไม่เกี่ยว"],
+    ["เป็นสาเหตุ CCF","ไม่เกี่ยว"],
+    ["ไม่มีความสำคัญ","มีความสำคัญเรื่อง territory"]],
+ ap:"Anterior variants: A1 hypoplasia, ACom fenestration/duplication, azygos ACA"},
+{p:"v",t:"Small vessel disease",q:"WMH ใน anterior temporal pole + external capsule ในผู้ป่วยอายุ 40 ปีที่มี migraine with aura และประวัติครอบครัว stroke. คิดถึง:",
+ o:[["CADASIL (NOTCH3)","anterior temporal + external capsule เป็น clue สำคัญ"],
+    ["Hypertensive arteriolosclerosis","ไม่ค่อยเป็นที่ temporal pole, อายุมากกว่า"],
+    ["Cerebral amyloid angiopathy","ผู้สูงอายุ, lobar microbleeds/hemorrhage"],
+    ["Multiple sclerosis","Dawson fingers, juxtacortical, ไม่ใช่ temporal pole pattern"]],
+ ap:"SVD: sporadic (deep microbleeds) · CAA (lobar) · genetic (CADASIL temporal pole/ext capsule, CARASIL, COL4A1) · inflammatory (vasculitis, Susac)"},
+{p:"v",t:"Small vessel disease",q:"Microbleeds กระจายแบบ <b>lobar/cortical</b> + cortical superficial siderosis ในผู้สูงอายุ บ่งชี้:",
+ o:[["Cerebral amyloid angiopathy","Boston criteria 2.0"],
+    ["Hypertensive vasculopathy","microbleeds แบบ deep (BG, thalamus, pons)"],
+    ["Cavernous malformations","ก้อน popcorn มี hemosiderin rim"],
+    ["Diffuse axonal injury","หลัง trauma, gray–white junction, CC, brainstem"]],
+ ap:"Microbleed location: deep = HTN · lobar = CAA"},
+{p:"v",t:"Vascular malformations",img:"ccm",q:"Lesion ที่ bloom มากบน SWI (ภาพ), T2 แบบ popcorn มี hemosiderin rim, angiography ปกติ. คือ:",
+ o:[["Cavernous malformation (CCM)","angiographically occult, มักอยู่คู่ DVA, หลายก้อน = familial"],
+    ["AVM","มี nidus + early draining vein, flow voids, angiogram เห็นชัด"],
+    ["Capillary telangiectasia","enhance จางๆ brush-like ที่ pons, ไม่มี popcorn/hemosiderin rim หนา"],
+    ["Hemorrhagic metastasis","มี enhancement + edema มาก, ไม่มี rim สมบูรณ์"]],
+ ap:"Vascular malformations 5 ชนิด: AVM · DAVF · DVA · capillary telangiectasia · CCM"},
+{p:"v",t:"Vascular malformations",img:"dva",q:"SWI เห็น veins เล็กๆ หลายเส้นรวมเข้าสู่ collector vein เส้นเดียว (ภาพ). ข้อใดถูกต้อง?",
+ o:[["เป็น DVA ซึ่งระบายเลือดจากสมองปกติ → ห้ามตัด","caput medusae; normal variant; อาจมี CCM อยู่ข้างๆ"],
+    ["เป็น AVM ต้อง embolize","AVM มี nidus + arterial feeder"],
+    ["เป็น DAVF เสี่ยงเลือดออก","DAVF อยู่ที่ dura ไม่ใช่ caput medusae ในเนื้อสมอง"],
+    ["เป็น venous sinus thrombosis","ไม่ใช่"]],
+ ap:"DVA = caput medusae · normal variant · don't resect"},
+{p:"v",t:"Vascular malformations",q:"ลักษณะใดของ DAVF ที่บอกว่าเสี่ยงเลือดออกสูง?",
+ o:[["Cortical venous reflux","Borden/Cognard: ถ้ามี cortical venous drainage = high risk"],
+    ["อยู่ที่ transverse sinus","ตำแหน่งที่พบบ่อยแต่ไม่ได้บอก risk"],
+    ["มี pulsatile tinnitus","อาการทั่วไป"],
+    ["ขนาด shunt เล็ก","ไม่ใช่"]],
+ ap:"AVM มี nidus; DAVF ไม่มี nidus, shunt ที่ dura"},
+{p:"v",t:"Vascular malformations",q:"Lesion ที่ pons enhance จางๆ แบบ brush-like, SWI ดำเล็กน้อย, ไม่มี mass effect, ไม่มี edema. คือ:",
+ o:[["Capillary telangiectasia","incidental, ไม่ต้องรักษา"],
+    ["Pontine glioma","มี mass effect, T2 สว่าง, pons ขยาย"],
+    ["Cavernous malformation","popcorn + hemosiderin rim"],
+    ["Osmotic demyelination","T2 สว่างกลาง pons รูป trident, ไม่ enhance แบบ brush"]],
+ ap:"Vascular malformations: ดู flow voids / nidus / caput medusae / popcorn / brush-like"},
+{p:"v",t:"Cavernous sinus",q:"Proptosis + chemosis + bruit, CTA เห็น superior ophthalmic vein โป่งและ cavernous sinus enhance ใน arterial phase. ข้อใดถูก?",
+ o:[["CCF; CN VI มักเสียก่อนเพราะอยู่ใน sinus ติด ICA","CN III, IV, V1, V2 อยู่ที่ lateral dural wall"],
+    ["CCF; CN III เสียก่อนเพราะอยู่ใน sinus","CN III อยู่ lateral wall"],
+    ["Cavernous sinus thrombosis; SOV แฟบ","thrombosis ก็ทำ SOV โป่งได้แต่ไม่ enhance ใน arterial phase"],
+    ["Thyroid eye disease","ไม่มี early sinus enhancement"]],
+ ap:"Cavernous sinus: lateral wall = III, IV, V1, V2 · ใน sinus = ICA + VI"},
+{p:"v",t:"Cavernous sinus",q:"CCF แบบ direct (Barrow A) ต่างจาก indirect อย่างไร?",
+ o:[["Direct: ICA แตกเข้า sinus หลัง trauma, high flow, อาการเร็ว","Indirect (B–D): dural branches, low flow, ผู้สูงอายุ/หญิง"],
+    ["Direct: dural branches, low flow","กลับกัน"],
+    ["Direct: เกิดเองในผู้หญิงสูงอายุ","นั่นคือ indirect"],
+    ["ไม่ต่างกัน","ต่างกัน"]],
+ ap:"CCF: direct vs indirect (Barrow A vs B–D)"},
+{p:"v",t:"Cavernous sinus",q:"Cavernous sinus mass ห่อ ICA และ<b>ทำให้ ICA แคบลง</b> + dural tail. คิดถึง:",
+ o:[["Meningioma","meningioma ทำให้ ICA แคบ; PitNET ห่อแต่ไม่ค่อยทำให้แคบ"],
+    ["PitNET invasion","ห่อ ICA แต่ ICA มักไม่แคบ"],
+    ["Schwannoma (CN V)","ไม่ค่อยทำให้ ICA แคบ, มี cyst"],
+    ["Tolosa–Hunt","inflammation เล็ก ตอบ steroid"]],
+ ap:"Cavernous sinus lesions: CCF, thrombosis, meningioma, schwannoma, PitNET, aneurysm, Tolosa–Hunt, lymphoma/mets/perineural"},
+{p:"v",t:"Hemorrhage",q:"Hematoma ที่ T1 สว่าง และ T2 ดำ อยู่ในระยะใด?",
+ o:[["Early subacute (intracellular methemoglobin)","3–7 วัน"],
+    ["Late subacute (extracellular methemoglobin)","T1 สว่าง + T2 สว่าง"],
+    ["Acute (deoxyhemoglobin)","T1 iso + T2 ดำ"],
+    ["Hyperacute (oxyhemoglobin)","T1 iso + T2 สว่าง"]],
+ ap:"จำ: hyperacute iso/bright · acute iso/dark · early subacute bright/dark · late subacute bright/bright · chronic dark/dark rim"},
+{p:"v",t:"Hemorrhage",q:"T1 สว่างเป็นเส้นตาม gyrus หลัง infarct แต่ SWI ไม่ bloom. คือ:",
+ o:[["Cortical laminar necrosis","ไม่ใช่เลือด จึงไม่ bloom"],
+    ["Hemorrhagic transformation","จะ bloom บน SWI"],
+    ["Cortical superficial siderosis","bloom บน SWI"],
+    ["Subarachnoid hemorrhage","bloom / FLAIR สว่างใน sulci"]],
+ ap:"Gyriform T1 bright: เลือด (bloom) vs laminar necrosis (ไม่ bloom)"},
+{p:"v",t:"Hemorrhage",q:"ICH ตำแหน่งใดเข้ากับ hypertensive hemorrhage มากที่สุด?",
+ o:[["Putamen / thalamus / pons / cerebellum","deep locations"],
+    ["Lobar frontal ในผู้สูงอายุ","คิด CAA"],
+    ["Parasagittal 2 ข้าง","คิด venous infarct (SSS)"],
+    ["Convexity sulci","คิด RCVS, CAA, PRES"]],
+ ap:"ICH: deep = HTN · lobar = CAA/AVM/tumor/venous · gyral = venous/HT/CAA"},
+{p:"v",t:"Lymphoma",q:"Multiple DWI-restricting lesions หลาย territory ต่างอายุ เกิดซ้ำเรื่อยๆ, LDH สูง, subacute dementia. คิดถึง:",
+ o:[["Intravascular lymphoma","lymphoma cell อุด small vessel; วินิจฉัยด้วย random skin/brain biopsy"],
+    ["Primary CNS lymphoma","เป็นก้อน periventricular homogeneous enhancement"],
+    ["Cardioembolic stroke","ไม่มี LDH สูงและไม่เกิดต่อเนื่องแบบนี้"],
+    ["CJD","DWI ที่ cortex/striatum ไม่ใช่ infarcts หลาย territory"]],
+ ap:"CNS lymphoma: PCNSL (DLBCL) · immunocompromised (ring) · secondary (leptomeningeal) · intravascular · lymphomatoid granulomatosis"},
+{p:"v",t:"Lymphoma",q:"ผู้ป่วย HIV มี ring-enhancing lesion. ข้อใดสนับสนุน toxoplasmosis มากกว่า lymphoma?",
+ o:[["Eccentric target sign + perfusion ต่ำ","lymphoma มักอยู่ periventricular/ependymal และ perfusion/thallium uptake สูงกว่า"],
+    ["อยู่ติด ependyma + subependymal spread","เข้ากับ lymphoma"],
+    ["DWI restrict ใน solid part","เข้ากับ lymphoma"],
+    ["ก้อนเดียวใหญ่ใน corpus callosum","เข้ากับ lymphoma"]],
+ ap:"HIV ring lesion: toxo (basal ganglia, eccentric target) vs lymphoma (periventricular, high perfusion)"},
+{p:"v",t:"Post-thrombectomy",q:"Dual energy CT หลัง thrombectomy: บริเวณ hyperdense ยังสว่างบน VNC (virtual non-contrast). หมายความว่า:",
+ o:[["Hemorrhage","เลือดยังสว่างแม้ลบ iodine ออก"],
+    ["Contrast staining","iodine map สว่าง แต่ VNC ไม่สว่าง"],
+    ["Calcification artifact","ไม่ใช่คำตอบหลัก"],
+    ["Normal","ไม่ปกติ"]],
+ ap:"Iodine map + VNC: iodine only = staining (หาย 24–72 ชม.) · VNC bright = blood"},
+{p:"v",t:"Post-thrombectomy",q:"Hemorrhagic transformation แบบ PH2 คือ:",
+ o:[["Hematoma > 30% ของ infarct + mass effect ชัด","สัมพันธ์กับอาการแย่ลง"],
+    ["Petechiae เล็กๆ ตามขอบ infarct","HI1"],
+    ["Petechiae รวมกัน ไม่มี mass effect","HI2"],
+    ["Hematoma ≤ 30% mass effect น้อย","PH1"]],
+ ap:"ECASS: HI1, HI2, PH1, PH2"},
+
+// ===================== c : CSF, HYDROCEPHALUS & CCJ =====================
+{p:"c",t:"Hydrocephalus",q:"Ventricle ส่วนใดโตก่อนใน hydrocephalus และช่วยแยกจาก atrophy?",
+ o:[["Temporal horns","atrophy ทำให้ temporal horn โตน้อยเมื่อเทียบ"],
+    ["Fourth ventricle","โตเฉพาะเมื่ออุดหลัง 4th V หรือ communicating"],
+    ["Septum pellucidum cavum","ไม่เกี่ยว"],
+    ["Occipital horn","ไม่ใช่ clue หลัก"]],
+ ap:"Hydrocephalus: Evans > 0.3, temporal horns, rounded 3rd ventricle recesses, periventricular edema"},
+{p:"c",t:"Hydrocephalus",q:"NPH ข้อใดเป็น imaging feature ที่สำคัญ?",
+ o:[["DESH + callosal angle < 90°","Sylvian fissure กว้างแต่ high-convexity sulci แคบ"],
+    ["Sulci ทุกที่กว้างเท่าๆ กัน","เข้ากับ atrophy"],
+    ["Temporal horn เล็ก","ไม่ใช่"],
+    ["Callosal angle > 120°","พบใน atrophy/ปกติ"]],
+ ap:"NPH triad: gait + dementia + incontinence"},
+{p:"c",t:"Hydrocephalus",q:"Lateral + 3rd ventricles โต แต่ 4th ventricle ปกติ. จุดอุดอยู่ที่:",
+ o:[["Cerebral aqueduct","obstructive hydrocephalus: ventricle ก่อนจุดอุดโต"],
+    ["Foramen of Monro","จะโตแค่ lateral ventricle"],
+    ["Foramina of Luschka/Magendie","4th ventricle จะโตด้วย"],
+    ["Arachnoid granulations","communicating → ทุก ventricle โต"]],
+ ap:"Obstructive: หาจุดที่ ventricle เปลี่ยนจากโต → ปกติ"},
+{p:"c",t:"ICP",img:"sih",q:"ผู้ป่วยปวดหัวเวลาลุกนั่ง ดีขึ้นเมื่อนอน. MRI sagittal T1+C (ภาพ). Diagnosis?",
+ o:[["Spontaneous intracranial hypotension","SEEPS: subdural fluid, pachymeningeal enhancement, venous engorgement, pituitary hyperemia, sagging brain"],
+    ["Chiari I malformation","ไม่มี pachymeningeal enhancement / venous engorgement — ต้องแยกก่อนเรียก Chiari"],
+    ["Idiopathic intracranial hypertension","ปวดหัว + papilledema, empty sella, globe flattening"],
+    ["Leptomeningeal carcinomatosis","enhancement ตาม sulci/pial ไม่ใช่ smooth pachymeningeal"]],
+ ap:"Low ICP = SEEPS (หา spinal CSF leak) · High ICP = empty sella, globe flattening, TS stenosis"},
+{p:"c",t:"ICP",q:"ข้อใด<b>ไม่ใช่</b> sign ของ idiopathic intracranial hypertension?",
+ o:[["Diffuse smooth pachymeningeal enhancement","เป็น sign ของ intracranial hypotension"],
+    ["Partially empty sella","IIH sign"],
+    ["Posterior globe flattening","IIH sign"],
+    ["Bilateral transverse sinus stenosis","IIH sign"]],
+ ap:"IIH: empty sella, flat globe, optic sheath กว้าง, tortuous ON, TS stenosis, meningocele"},
+{p:"c",t:"CSF leak",q:"Spontaneous CSF rhinorrhea จาก lateral recess ของ sphenoid sinus เกี่ยวกับ structure ใด?",
+ o:[["Sternberg canal (lateral craniopharyngeal canal)","มักร่วมกับ IIH"],
+    ["Cribriform plate","ตำแหน่งรั่วบ่อยแต่ไม่ใช่ sphenoid lateral recess"],
+    ["Tegmen tympani","CSF otorrhea"],
+    ["Dorello canal","CN VI"]],
+ ap:"CSF leak: rhinorrhea (cribriform, ethmoid roof, sphenoid lateral recess) · otorrhea (tegmen) · spinal (SIH); ยืนยันด้วย β2-transferrin"},
+{p:"c",t:"Extra-axial fluid",img:"edh",q:"CT หลัง trauma (ภาพ): collection รูป biconvex. ข้อใดถูก?",
+ o:[["EDH: ไม่ข้าม suture, มักมาจาก MMA + skull fracture","biconvex (lens); swirl sign = active bleed"],
+    ["SDH: ข้าม suture แต่ไม่ข้าม falx","รูป crescent"],
+    ["Subdural hygroma","CSF density, crescent"],
+    ["Subdural empyema","DWI restrict, rim enhance, หลัง sinusitis"]],
+ ap:"EDH lens ไม่ข้าม suture · SDH crescent ข้าม suture ไม่ข้าม falx/tentorium"},
+{p:"c",t:"Extra-axial fluid",q:"Fluid density รอบสมองผู้สูงอายุ เห็น cortical veins วิ่งผ่าน fluid. หมายความว่า:",
+ o:[["Fluid อยู่ใน subarachnoid space (atrophy) ไม่ใช่ subdural","cortical vein sign"],
+    ["Subdural hygroma","veins จะถูกดันเข้าไปติดผิวสมอง"],
+    ["Chronic SDH","veins ถูกดัน ไม่วิ่งผ่าน"],
+    ["EDH","ไม่ใช่"]],
+ ap:"Hygroma vs atrophy: cortical vein sign"},
+{p:"c",t:"Extra-axial fluid",q:"Crescentic collection หลัง sinusitis มี DWI restrict + rim enhancement. คือ:",
+ o:[["Subdural empyema → emergency","pus restrict"],
+    ["Chronic SDH","ไม่ restrict แบบนี้"],
+    ["Subdural hygroma","CSF signal"],
+    ["Pachymeningitis จาก SIH","smooth enhancement ไม่มี collection restrict"]],
+ ap:"Extra-axial: EDH, SDH, hygroma, empyema, SAH, BESS"},
+{p:"c",t:"Cystic lesions",q:"ข้อใดช่วยแยก lacune จาก perivascular space ได้ดีที่สุด?",
+ o:[["Lacune มี FLAIR hyperintense rim (gliosis) และมักใหญ่กว่า 3 mm","PVS = CSF ทุก sequence ไม่มี rim"],
+    ["PVS restrict DWI","ไม่ restrict"],
+    ["Lacune enhance","ไม่ enhance"],
+    ["PVS อยู่แต่ cortex","อยู่ BG ส่วนล่าง, centrum semiovale, midbrain"]],
+ ap:"CSF-like lesions: PVS, lacune, arachnoid, epidermoid (DWI), neuroglial, porencephalic, NCC (scolex)"},
+{p:"c",t:"Cystic lesions",q:"Cyst ในสมองมีจุดเล็กๆ ข้างใน (scolex). Diagnosis?",
+ o:[["Neurocysticercosis","vesicular → colloidal (enhance + edema) → calcified"],
+    ["Epidermoid","DWI restrict, ไม่มี scolex"],
+    ["Arachnoid cyst","extra-axial, ไม่มีจุดข้างใน"],
+    ["Hydatid cyst","cyst ใหญ่ มี daughter cysts"]],
+ ap:"Scolex = NCC"},
+{p:"c",t:"Chiari",img:"chiari1",q:"Sagittal T2 (ภาพ): cerebellar tonsils ต่ำกว่า foramen magnum ~7–8 mm, รูป peg-like, ไม่มี myelomeningocele. Diagnosis?",
+ o:[["Chiari I malformation","≥ 5 mm ต่ำกว่า McRae line; ต้องดู syrinx"],
+    ["Chiari II","มี myelomeningocele, tectal beaking, vermis ลงด้วย"],
+    ["Intracranial hypotension","มี SEEPS ร่วม"],
+    ["Chiari 0","ไม่มี tonsillar herniation"]],
+ ap:"Chiari spectrum: 0 (syrinx, no herniation) · I (tonsils ≥5 mm) · 1.5 (+ brainstem/obex) · II (+ vermis, MMC) · III (+ encephalocele)"},
+{p:"c",t:"Chiari",img:"chiari2",q:"ทารกแรกเกิด: posterior fossa เล็ก, hindbrain เลื่อนลง, hydrocephalus และมี lumbosacral myelomeningocele (ภาพ). Diagnosis?",
+ o:[["Chiari II malformation","myelomeningocele เกือบทุกราย + tectal beaking"],
+    ["Chiari I","ไม่มี myelomeningocele"],
+    ["Chiari III","มี occipital/high cervical encephalocele"],
+    ["Dandy–Walker","posterior fossa ใหญ่, vermis hypoplasia, 4th V cystic"]],
+ ap:"Chiari II: MMC, small PF, tectal beaking, callosal dysgenesis, hydrocephalus"},
+{p:"c",t:"Chiari",q:"Tonsillar descent + pachymeningeal enhancement + venous sinus engorgement. ควรเรียกว่า:",
+ o:[["Acquired tonsillar descent จาก intracranial hypotension","อย่าเรียก Chiari I — รักษาที่ CSF leak"],
+    ["Chiari I","ไม่มี SEEPS"],
+    ["Chiari 1.5","ไม่ใช่"],
+    ["Normal variant","ไม่ใช่"]],
+ ap:"pseudo-Chiari: SIH, mass, LP shunt"},
+{p:"c",t:"CCJ",q:"Basilar invagination กับ basilar impression ต่างกันอย่างไร?",
+ o:[["Invagination = congenital (C1 assimilation, Klippel–Feil); impression = acquired จากกระดูกนิ่ม (Paget, RA, OI)","ทั้งสองทำให้ dens ยื่นเข้า foramen magnum"],
+    ["Invagination = acquired; impression = congenital","กลับกัน"],
+    ["ทั้งสองคือ platybasia","platybasia คือ skull base แบนลง"],
+    ["Impression พบเฉพาะในเด็ก","ไม่ใช่"]],
+ ap:"CCJ: invagination, impression, platybasia, C1 assimilation, os odontoideum, AAI, cranial settling"},
+{p:"c",t:"CCJ",q:"Chamberlain line: dens tip อยู่เหนือเส้นเกินเท่าไรถือว่าผิดปกติ?",
+ o:[["> 5 mm (ปกติไม่เกิน 3 mm)","Chamberlain = posterior hard palate → opisthion"],
+    ["> 4.5 mm","McGregor line"],
+    ["อยู่เหนือเส้นเลย","McRae line"],
+    ["> 10 mm","ไม่ใช่"]],
+ ap:"McRae (basion–opisthion) dens ต้องอยู่ใต้ · Chamberlain ≤ 3 mm (>5 ผิดปกติ) · McGregor ≤ 4.5 mm"},
+{p:"c",t:"CCJ",q:"Atlanto-dental interval (ADI) ในผู้ใหญ่ เกินเท่าไรบ่งชี้ atlantoaxial instability?",
+ o:[["> 3 mm","เด็ก > 5 mm"],
+    ["> 1 mm","น้อยไป"],
+    ["> 7 mm","มากไป"],
+    ["> 5 mm","ค่าของเด็ก"]],
+ ap:"AAI: RA, Down syndrome, trauma, os odontoideum"},
+
+// ===================== d : DEMENTIA & DEMYELINATING =====================
+{p:"d",t:"Dementia",img:"cjd",q:"Rapidly progressive dementia + myoclonus. DWI (ภาพ) สว่างที่ caudate/putamen และ cortex. Diagnosis?",
+ o:[["Creutzfeldt–Jakob disease","cortical ribboning + striatum; vCJD = pulvinar sign"],
+    ["Hypoxic-ischemic injury","มีประวัติ arrest, มักลาม BG + cortex แบบ symmetric"],
+    ["Herpes encephalitis","medial temporal/insula, spare BG"],
+    ["Hypoglycemia","ประวัติน้ำตาลต่ำ; cortex, hippocampus, internal capsule"]],
+ ap:"Dementia patterns: AD (MTA) · FTD (frontal/ant temporal) · DLB (MT spared) · VaD · PSP · MSA · CJD (DWI) · NPH"},
+{p:"d",t:"Dementia",img:"psp",q:"Parkinsonism + vertical gaze palsy + ล้มบ่อย. Sagittal T2 (ภาพ). Sign และโรคคือ:",
+ o:[["Hummingbird sign → PSP","midbrain tegmentum ฝ่อ, pons ปกติ; midbrain/pons ratio ต่ำ"],
+    ["Hot cross bun sign → MSA-C","pons ฝ่อ + T2 cross ใน pons"],
+    ["Hockey stick sign → vCJD","DWI ที่ pulvinar + dorsomedial thalamus"],
+    ["Knife-blade gyri → FTD","frontal/temporal atrophy"]],
+ ap:"PSP = midbrain · MSA-C = pons + cerebellum"},
+{p:"d",t:"Dementia",img:"msa",q:"Ataxia + autonomic failure. Axial T2 ที่ pons (ภาพ). Sign และโรคคือ:",
+ o:[["Hot cross bun sign → MSA-C","degeneration ของ transverse pontocerebellar fibers + median raphe"],
+    ["Hummingbird sign → PSP","sagittal midbrain"],
+    ["Trident sign → osmotic demyelination","central pons ไม่ใช่ cross"],
+    ["Wallerian degeneration","ข้างเดียวตาม corticospinal tract"]],
+ ap:"Hot cross bun ไม่ pathognomonic (SCA ก็มีได้)"},
+{p:"d",t:"Dementia",q:"Alzheimer disease มี atrophy pattern เด่นที่:",
+ o:[["Medial temporal lobe (hippocampus) + precuneus/posterior cingulate","ให้คะแนนด้วย MTA score"],
+    ["Frontal + anterior temporal ไม่สมมาตร","FTD"],
+    ["Midbrain","PSP"],
+    ["Pons + cerebellum","MSA-C"]],
+ ap:"MTA (Scheltens 0–4) บน coronal T1"},
+{p:"d",t:"Dementia",q:"Dementia + visual hallucination + parkinsonism. MRI: medial temporal ค่อนข้างปกติ. คิดถึง:",
+ o:[["Dementia with Lewy bodies","MT relatively preserved ต่างจาก AD"],
+    ["Alzheimer disease","MT atrophy มาก"],
+    ["FTD","frontal/temporal atrophy"],
+    ["CJD","DWI ผิดปกติ"]],
+ ap:"DLB: MT spared"},
+{p:"d",t:"Demyelinating",img:"ms",q:"Sagittal FLAIR (ภาพ) เห็น lesion รูปไข่ตั้งฉากกับ lateral ventricle. Sign และโรค:",
+ o:[["Dawson fingers → multiple sclerosis","perivenular inflammation ตาม medullary veins"],
+    ["Small vessel disease","WMH ไม่ตั้งฉากแบบนี้, ไม่ค่อยอยู่ callososeptal interface"],
+    ["NMOSD","periependymal, area postrema, ไม่ใช่ Dawson fingers"],
+    ["PML","subcortical U-fibers, ไม่มี Dawson"]],
+ ap:"MS lesion: ovoid, Dawson fingers, juxtacortical, callososeptal, infratentorial, cord สั้น peripheral"},
+{p:"d",t:"Demyelinating",q:"McDonald criteria: DIS คือ",
+ o:[["T2 lesion ≥ 1 ใน ≥ 2 ตำแหน่ง (periventricular, cortical/juxtacortical, infratentorial, spinal cord)","revision ล่าสุดเพิ่ม optic nerve"],
+    ["Enhancing + non-enhancing lesion พร้อมกัน","นั่นคือ DIT"],
+    ["CSF oligoclonal bands","ใช้แทน DIT ได้"],
+    ["Lesion ใหม่ตอน follow-up","DIT"]],
+ ap:"DIS = space · DIT = time (หรือ OCB)"},
+{p:"d",t:"Demyelinating",q:"Cord lesion ยาว ≥ 3 vertebral segments อยู่ central + อาเจียน/สะอึกไม่หยุด. คิดถึง:",
+ o:[["NMOSD (AQP4-IgG)","LETM + area postrema syndrome"],
+    ["Multiple sclerosis","cord lesion สั้น peripheral"],
+    ["MOGAD","LETM ได้แต่ชอบ conus; area postrema ไม่ใช่ลักษณะเด่น"],
+    ["ADEM","เด็ก monophasic, brain lesions หลายจุด"]],
+ ap:"MS vs NMOSD vs MOGAD: ดู optic nerve, cord length/location, brain pattern"},
+{p:"d",t:"Demyelinating",q:"Optic neuritis 2 ข้าง ส่วน anterior มี optic disc บวม + perineural (optic sheath) enhancement. คิดถึง:",
+ o:[["MOGAD","anterior, long, perineuritis"],
+    ["NMOSD","posterior + chiasm"],
+    ["MS","สั้น anterior–mid ข้างเดียว"],
+    ["PION","DWI restrict, ไม่ enhance"]],
+ ap:"Optic nerve: MS short · NMOSD posterior/chiasm · MOGAD anterior + perineural"},
+{p:"d",t:"Demyelinating",q:"เด็กหลัง viral infection มี lesion หลายจุด 2 ข้างไม่สมมาตร ขอบไม่ชัด ลาม deep gray, enhance พร้อมกันทุกก้อน. คิดถึง:",
+ o:[["ADEM","monophasic, lesion อายุเท่ากัน"],
+    ["MS","lesion ต่างอายุ (DIT)"],
+    ["PML","immunocompromised, ไม่ enhance"],
+    ["Leukodystrophy","symmetric, ไม่ enhance แบบนี้"]],
+ ap:"ADEM vs MS: same age vs different age"},
+{p:"d",t:"Demyelinating",q:"ก้อน white matter 3 cm มี open-ring (incomplete ring) enhancement, mass effect น้อย. คิดถึง:",
+ o:[["Tumefactive demyelination","open ring หันไปทาง cortex"],
+    ["Glioblastoma","ring หนาไม่เรียบ closed, mass effect มาก"],
+    ["Abscess","ring เรียบบาง complete + DWI restrict ตรงกลาง"],
+    ["Metastasis","complete ring + edema มาก"]],
+ ap:"Open ring = demyelination"},
+{p:"d",t:"Demyelinating",q:"ผู้ป่วยได้รับการแก้ hyponatremia อย่างรวดเร็ว แล้วมี T2 สว่างกลาง pons (spare periphery). คือ:",
+ o:[["Osmotic demyelination (central pontine myelinolysis)","รูป trident; อาจมี extrapontine BG"],
+    ["Pontine glioma","pons ขยาย, mass effect"],
+    ["MSA-C","hot cross bun + atrophy"],
+    ["Pontine infarct","ข้างเดียว paramedian ตาม basilar perforators"]],
+ ap:"ODS, Marchiafava–Bignami (CC, alcohol), PML (U-fibers)"},
+{p:"d",t:"Demyelinating",q:"ผู้ป่วย immunocompromised มี WM lesion ที่ subcortical U-fibers ลามเรื่อยๆ ไม่ enhance ไม่มี mass effect. คือ:",
+ o:[["PML (JC virus)","U-fibers, no enhancement, no mass effect"],
+    ["HIV encephalopathy","symmetric periventricular, spare U-fibers"],
+    ["Lymphoma","enhance, mass effect"],
+    ["Toxoplasmosis","ring lesion BG"]],
+ ap:"PML vs HIV encephalopathy: U-fibers vs periventricular symmetric"},
+
+// ===================== o : ORBIT & CRANIAL NERVES =====================
+{p:"o",t:"Cranial nerves",q:"CN III palsy แบบ pupil-involving ต้องหาอะไรด่วน?",
+ o:[["PCOM aneurysm (CTA/MRA)","compressive lesion กด pupillomotor fibers ที่อยู่ผิวนอก"],
+    ["Microvascular ischemia จาก DM","มัก pupil-sparing"],
+    ["MS plaque","ไม่ใช่สาเหตุเร่งด่วนหลัก"],
+    ["Thyroid eye disease","restrictive myopathy ไม่ใช่ CN III"]],
+ ap:"Pupil-involving = compressive · pupil-sparing = ischemic (vasa nervorum, แกนกลาง nerve)"},
+{p:"o",t:"Cranial nerves",q:"CN VI palsy ใน raised ICP เรียกว่า false localizing sign เพราะ:",
+ o:[["CN VI วิ่งยาวผ่าน petrous apex (Dorello canal) ถูกยืด/กดง่าย","ไม่ได้บอกตำแหน่งของ lesion จริง"],
+    ["CN VI อยู่ใน lateral wall ของ cavernous sinus","อยู่ใน sinus ติด ICA"],
+    ["CN VI ออกด้านหลัง brainstem","นั่นคือ CN IV"],
+    ["CN VI ไม่มี myelin","ไม่ใช่"]],
+ ap:"CN VI: petrous apex (Gradenigo), clivus, cavernous sinus"},
+{p:"o",t:"Cranial nerves",q:"Cranial nerve ใดออกจาก<b>ด้านหลัง</b>ของ brainstem และมีทางใน cistern ยาวที่สุด?",
+ o:[["CN IV (trochlear)","บาดเจ็บง่ายจาก trauma"],
+    ["CN III","ออก interpeduncular fossa ด้านหน้า"],
+    ["CN VI","ออก pontomedullary junction ด้านหน้า"],
+    ["CN V","ออกด้านข้าง pons"]],
+ ap:"ดู CN ทั้งเส้น: nucleus → cistern → foramen/sinus → ปลายทาง"},
+{p:"o",t:"Orbital mass",img:"ted",q:"Coronal CT (ภาพ): extraocular muscles โตหลายมัด 2 ข้าง โดยเฉพาะ IR และ MR, tendon ไม่โต. Diagnosis?",
+ o:[["Thyroid eye disease","I'M SLOW: IR > MR > SR > LR > obliques; spare tendon (Coca-Cola bottle)"],
+    ["Orbital myositis","ปวด, ข้างเดียว, tendon โตด้วย"],
+    ["Orbital lymphoma","ก้อน molding, homogeneous, DWI restrict"],
+    ["Carotid-cavernous fistula","muscle โตได้แต่มี SOV โป่ง + proptosis + bruit"]],
+ ap:"Conal: TED (tendon spared) vs myositis (tendon involved, painful)"},
+{p:"o",t:"Orbital mass",q:"Lacrimal gland mass: ตาม 50 rule ข้อใดถูก?",
+ o:[["50% inflammatory/lymphoid, 50% epithelial; epithelial = 50% pleomorphic adenoma, 50% malignant (adenoid cystic มากสุด)","bilateral → คิด inflammatory/lymphoma/IgG4"],
+    ["ส่วนใหญ่เป็น metastasis","ไม่ใช่"],
+    ["Malignant epithelial ที่พบบ่อยสุดคือ SCC","adenoid cystic carcinoma"],
+    ["Pleomorphic adenoma ทำลายกระดูก","remodel ไม่ทำลาย"]],
+ ap:"Lacrimal: oblong/molding = inflammatory/lymphoma · round + bone destruction = adenoid cystic"},
+{p:"o",t:"Orbital mass",q:"Intraconal mass ในผู้ใหญ่ T2 สว่าง enhance แบบค่อยๆ เติมเต็ม (progressive fill-in). คือ:",
+ o:[["Cavernous venous malformation (old: cavernous hemangioma)","orbital mass ที่พบบ่อยสุดในผู้ใหญ่"],
+    ["Schwannoma","enhance heterogeneous ไม่ fill-in แบบนี้"],
+    ["Optic nerve sheath meningioma","tram-track ล้อม nerve"],
+    ["Lymphoma","homogeneous, DWI restrict"]],
+ ap:"Orbit compartments: globe · intraconal · conal · extraconal"},
+{p:"o",t:"Orbital mass",q:"Optic nerve lesion แบบ tram-track enhancement/Ca ล้อม nerve ในผู้หญิงวัยกลางคน. คือ:",
+ o:[["Optic nerve sheath meningioma","sheath enhance, nerve ตรงกลางไม่ enhance"],
+    ["Optic pathway glioma","nerve โต fusiform, เด็ก/NF1"],
+    ["Optic neuritis","nerve enhance, ไม่ใช่ tram-track Ca"],
+    ["Orbital lymphoma","molding mass"]],
+ ap:"Compressive optic neuropathy: ONSM, glioma, TED apical crowding"},
+{p:"o",t:"Optic neuropathy",q:"หลังผ่าตัด spine นานในท่า prone เสียเลือดมาก ตื่นมาตามัว 2 ข้าง, disc ปกติ, MRI DWI restrict ใน optic nerve. คือ:",
+ o:[["Posterior ischemic optic neuropathy (PION)","disc ปกติช่วงแรก; DWI restrict; ไม่ค่อย enhance"],
+    ["Anterior ischemic optic neuropathy","disc บวมเห็นจาก fundoscopy"],
+    ["Optic neuritis","ปวดเวลากลอกตา, enhance"],
+    ["Cortical blindness","pupil reflex ปกติ, occipital lesion"]],
+ ap:"Optic neuropathy: neuritis · ischemic (AION/PION) · compressive · infiltrative · traumatic · toxic"},
+{p:"o",t:"Orbital mass",q:"เด็กมี leukocoria, CT เห็น mass ใน globe มี calcification. คิดถึง:",
+ o:[["Retinoblastoma","Ca ใน globe ของเด็ก = retinoblastoma จนกว่าจะพิสูจน์ได้ว่าไม่ใช่"],
+    ["Uveal melanoma","ผู้ใหญ่, T1 สว่าง T2 ดำ"],
+    ["Coats disease","ไม่ค่อยมี Ca"],
+    ["Persistent fetal vasculature","microphthalmia, ไม่มี Ca"]],
+ ap:"Globe: retinoblastoma (เด็ก, Ca) vs uveal melanoma (ผู้ใหญ่, melanin)"},
+{p:"o",t:"Orbital mass",q:"Orbital lesion โตขึ้นเวลา Valsalva หรือก้มหน้า. คือ:",
+ o:[["Orbital varix","distensible venous lesion; ทำ imaging ขณะ Valsalva"],
+    ["Venolymphatic malformation","fluid–fluid levels, ไม่ค่อยเปลี่ยนตาม Valsalva"],
+    ["Cavernous venous malformation","ไม่เปลี่ยนขนาด"],
+    ["Dermoid","fat, superotemporal"]],
+ ap:"Varix vs lymphatic malformation"},
+
+// ===================== h : HEAD & NECK =====================
+{p:"h",t:"Thyroid",q:"CT สำหรับ thyroid cancer ต้องสแกนลงถึงระดับใด และทำไม?",
+ o:[["ถึง carina เพื่อเห็น level VII (superior mediastinal nodes)","CT neck ปกติถึง thoracic inlet"],
+    ["ถึง hyoid","ไม่พอ"],
+    ["ถึง cricoid","ไม่พอ"],
+    ["ถึง diaphragm เสมอ","ไม่จำเป็นทุกราย"]],
+ ap:"Nodal levels: I submental/submandibular · II–IV jugular (hyoid, cricoid) · V posterior · VI central · VII superior mediastinum"},
+{p:"h",t:"Thyroid",q:"การให้ iodinated contrast ก่อนการรักษา papillary thyroid cancer มีผลอย่างไร?",
+ o:[["เลื่อนการรักษาด้วย radioactive iodine ออกไปหลายสัปดาห์","iodine ในร่างกายแย่ง uptake → คุยกับทีมก่อน"],
+    ["ทำให้ thyroid storm ทุกราย","ไม่ใช่"],
+    ["ไม่มีผล","มีผล"],
+    ["ห้ามทำ CT ทุกกรณี","ทำได้แต่ต้องวางแผน"]],
+ ap:"Thyroid CA: papillary (node cystic/Ca) · follicular (bone/lung) · medullary (calcitonin, MEN2) · anaplastic · lymphoma"},
+{p:"h",t:"Carotid space",img:"cbt",q:"CTA 3D (ภาพ): hypervascular mass ที่ carotid bifurcation ถ่าง ICA กับ ECA ออกจากกัน. Diagnosis?",
+ o:[["Carotid body paraganglioma (lyre sign)","enhance มาก, flow voids (salt-and-pepper) บน MRI"],
+    ["Glomus vagale","สูงกว่า bifurcation, ดัน ICA anteromedial ไม่ถ่าง ICA–ECA"],
+    ["Vagal schwannoma","ไม่มี flow voids, enhance น้อยกว่า, ดัน ICA โดยไม่ถ่าง"],
+    ["Necrotic lymph node","อยู่นอก carotid sheath, ไม่ hypervascular แบบนี้"]],
+ ap:"Carotid space mass: ดูตำแหน่งเทียบ bifurcation + ICA/ECA ถูกถ่าง/ดัน + flow voids"},
+{p:"h",t:"Carotid space",q:"Carotid space mass ไม่มี flow voids, T2 heterogeneous มี target sign, ดัน ICA ไปด้านหน้าโดยไม่ถ่าง ICA–ECA. คิดถึง:",
+ o:[["Schwannoma (vagus / sympathetic chain)","no flow voids ต่างจาก paraganglioma"],
+    ["Carotid body tumor","ถ่าง ICA–ECA + flow voids"],
+    ["Glomus vagale","มี flow voids"],
+    ["ICA aneurysm","เป็น vessel เอง ไม่ใช่ mass แยก"]],
+ ap:"Paraganglioma = flow voids · schwannoma = target sign"},
+{p:"h",t:"Sinonasal",img:"ip",q:"Unilateral nasal mass ที่ lateral nasal wall, MRI (ภาพ) เห็น convoluted cerebriform pattern, CT มี focal hyperostosis ตรงจุดเกาะ. Diagnosis?",
+ o:[["Inverted papilloma","CCP + focal hyperostosis; malignant transformation ~5–15%"],
+    ["Juvenile nasopharyngeal angiofibroma","วัยรุ่นชาย, sphenopalatine foramen, flow voids"],
+    ["Sinonasal SCC","bone destruction, ไม่มี CCP"],
+    ["Antrochoanal polyp","จาก maxillary sinus ยื่นไป choana, ไม่มี CCP"]],
+ ap:"CCP หายไป + bone destruction → สงสัย SCC"},
+{p:"h",t:"Sinonasal",q:"วัยรุ่นชาย เลือดกำเดาไหลซ้ำๆ, mass จาก sphenopalatine foramen ทำให้ pterygopalatine fossa กว้าง, enhance มาก. ข้อใดถูก?",
+ o:[["JNA — ห้าม biopsy","hypervascular, เลือดออกมาก"],
+    ["Inverted papilloma — biopsy ได้","ไม่ใช่ demographic นี้"],
+    ["Olfactory neuroblastoma","cribriform plate, dumbbell"],
+    ["Lymphoma","ไม่ hypervascular แบบนี้"]],
+ ap:"Sinonasal mass: inflammatory · IP · JNA · SCC · adenoCA · ONB · lymphoma · melanoma"},
+{p:"h",t:"Sinonasal",q:"Sinus opacified CT hyperdense, MRI T2 ดำมาก ในผู้ป่วย allergy/asthma. คิดถึง:",
+ o:[["Allergic fungal sinusitis","fungal elements + Ca/Mn → T2 dark"],
+    ["Acute invasive fungal sinusitis","DM/immunocompromised, ลามออกนอก sinus"],
+    ["Mucocele","sinus ขยาย, content signal ตาม protein"],
+    ["Inverted papilloma","CCP"]],
+ ap:"T2 dark sinus content = fungus / inspissated secretions"},
+{p:"h",t:"Sinonasal",q:"Mass ที่ cribriform plate ลามขึ้น anterior cranial fossa รูป dumbbell มี cyst ที่ขอบบนก้อน. คือ:",
+ o:[["Olfactory neuroblastoma (old: esthesioneuroblastoma)","peripheral tumor cysts ที่ขอบ intracranial"],
+    ["Meningioma ของ olfactory groove","ไม่มี sinonasal component ใหญ่แบบนี้"],
+    ["SCC","maxillary sinus เป็นหลัก"],
+    ["JNA","sphenopalatine foramen"]],
+ ap:"ONB = cribriform + dumbbell + cysts"},
+{p:"h",t:"Cystic neck",q:"ผู้ชายอายุ 55 ปี มี cystic mass ที่ level II ผนังบาง. ข้อใดควรคิดก่อน?",
+ o:[["Cystic nodal metastasis จาก HPV+ oropharyngeal SCC","adult > 40 + cystic neck mass = met จนกว่าจะพิสูจน์"],
+    ["2nd branchial cleft cyst","พบในคนอายุน้อย; ในผู้ใหญ่ต้องแยก met ก่อน"],
+    ["Thyroglossal duct cyst","midline ติด hyoid"],
+    ["Lymphatic malformation","เด็ก, multiloculated"]],
+ ap:"Cystic neck mass: met (HPV OPSCC, papillary thyroid) · branchial cleft · TGDC · LM · ranula · laryngocele · abscess"},
+{p:"h",t:"Cystic neck",q:"2nd branchial cleft cyst อยู่ตำแหน่งใด?",
+ o:[["ใต้มุม mandible, หน้า SCM, หลัง submandibular gland, ข้าง carotid space","classic location"],
+    ["Midline ติด hyoid","TGDC"],
+    ["ใกล้ parotid / EAC","1st branchial cleft"],
+    ["ด้านซ้ายล่างใกล้ thyroid","3rd/4th branchial"]],
+ ap:"Branchial cleft 1 (parotid/EAC) · 2 (มุม mandible) · 3/4 (low left, thyroid)"},
+{p:"h",t:"Suprahyoid spaces",q:"Plunging ranula ไปถึง submandibular space ได้อย่างไร?",
+ o:[["ผ่าน posterior free edge ของ mylohyoid หรือ mylohyoid boutonnière (defect)","tail sign ชี้กลับไป sublingual space"],
+    ["ผ่าน parotid duct","ไม่ใช่"],
+    ["ผ่าน carotid sheath","ไม่ใช่"],
+    ["ทะลุ hyoid bone","ไม่ใช่"]],
+ ap:"Sublingual (เหนือ mylohyoid) · submandibular (ใต้, lateral) · submental (ใต้, midline)"},
+{p:"h",t:"Salivary",q:"ทำไม sialolith พบที่ submandibular gland ~80%?",
+ o:[["น้ำลาย mucinous ข้น, ด่าง, calcium สูง และ Wharton duct วิ่งขึ้นต้านแรงโน้มถ่วง","non-contrast CT ดีที่สุด"],
+    ["Stensen duct ยาวกว่า","parotid duct"],
+    ["Submandibular gland เป็น serous ล้วน","เป็น mixed"],
+    ["ไม่มีเหตุผล","มีเหตุผล"]],
+ ap:"Duct: Wharton (submandibular) · Stensen (parotid) · Rivinus/Bartholin (sublingual)"},
+{p:"h",t:"Salivary",q:"Parotid mass ชายสูงอายุสูบบุหรี่ หลายก้อน 2 ข้างที่ tail of parotid มี cystic part. คือ:",
+ o:[["Warthin tumor","multifocal/bilateral, smoker, cystic"],
+    ["Pleomorphic adenoma","ก้อนเดียว T2 สว่างมาก lobulated"],
+    ["Mucoepidermoid carcinoma","malignant parotid ที่พบบ่อยสุด"],
+    ["Adenoid cystic carcinoma","perineural spread"]],
+ ap:"ต่อมยิ่งเล็ก โอกาส malignant ยิ่งสูง (parotid < submandibular < sublingual/minor)"},
+{p:"h",t:"Jaw",q:"Cyst ใน mandible โตไปตามความยาวกระดูก ขยายออกด้านข้างน้อย content density สูงกว่าน้ำ (keratin), recur บ่อย. คือ:",
+ o:[["Odontogenic keratocyst","หลายก้อน = Gorlin syndrome"],
+    ["Dentigerous cyst","ล้อม crown ของฟันที่ยังไม่ขึ้น"],
+    ["Ameloblastoma","multilocular soap bubble, expansile, มี solid enhance"],
+    ["Radicular cyst","ที่ปลายรากฟันตาย"]],
+ ap:"Jaw: radicular · dentigerous · OKC · ameloblastoma · Stafne · fibrous dysplasia"}
+,{p:"p5",t:"CPA",img:"vs",q:"Axial T1+C (ภาพ): enhancing mass ที่ CPA ยื่นเข้า IAC. Sign และ diagnosis:",
+ o:[["Ice-cream cone → vestibular schwannoma","IAC = cone, CPA = ice cream; porus กว้าง, ไม่มี Ca/dural tail"],
+    ["Dural tail → meningioma","meningioma broad base, eccentric ต่อ IAC, Ca, hyperostosis"],
+    ["DWI restrict → epidermoid","ไม่ enhance"],
+    ["Salt-and-pepper → paraganglioma","jugular foramen"]],
+ ap:"CPA: schwannoma 90% · meningioma · epidermoid · arachnoid cyst · paraganglioma · met"}
+];
+
+const IMG={
+chiari1:{tag:"MRI · Sag T2",cap:"Chiari I: tonsils ต่ำกว่า foramen magnum, รูป peg-like",cr:"Frank Gaillard, Radiopaedia.org, rID 29929"},
+chiari2:{tag:"MRI · Sag T2 (neonate)",cap:"Chiari II: posterior fossa เล็ก + myelomeningocele",cr:"Kabil kumar Loganathan, Radiopaedia.org, rID 38985"},
+percheron:{tag:"CT · Axial",cap:"Artery of Percheron infarct: hypodensity ที่ paramedian thalamus ทั้ง 2 ข้าง",cr:"Andrei Dumitrescu, Radiopaedia.org, rID 75241"},
+ccm:{tag:"MRI · SWI",cap:"Cavernous malformation: blooming ชัดบน SWI",cr:"Alice Palhano Mota, Radiopaedia.org, rID 247710"},
+dva:{tag:"MRI · SWI",cap:"DVA: veins เล็กๆ รวมเข้า collector vein (caput medusae) ที่ frontal lobe ขวา",cr:"Neil Lall, Radiopaedia.org, rID 46258"},
+ms:{tag:"MRI · Sag FLAIR",cap:"MS: Dawson fingers ตั้งฉากกับ lateral ventricle",cr:"Frank Gaillard, Radiopaedia.org, rID 35916"},
+psp:{tag:"MRI · Sag T2",cap:"PSP: midbrain ฝ่อ, pons ปกติ = hummingbird sign",cr:"Gustavo Aguiar, Radiopaedia.org, rID 67211"},
+msa:{tag:"MRI · Ax T2 (pons)",cap:"MSA-C: hot cross bun sign ใน pons",cr:"Dalia Ibrahim, Radiopaedia.org, rID 228281"},
+cjd:{tag:"MRI · DWI",cap:"CJD: DWI สว่างที่ caudate + putamen (และ cortex)",cr:"Frank Gaillard, Radiopaedia.org, rID 43677"},
+vs:{tag:"MRI · Ax T1+C",cap:"Vestibular schwannoma: CPA + IAC = ice-cream cone",cr:"Radiopaedia.org case “Acoustic neuroma” (acoustic-neuroma-5)"},
+cbt:{tag:"CTA · 3D VR",cap:"Carotid body tumor: ก้อนที่ bifurcation ถ่าง ICA–ECA (lyre sign)",cr:"Ammar Haouimi, Radiopaedia.org, rID 170318"},
+ip:{tag:"MRI · Cor T1+C",cap:"Inverted papilloma: convoluted cerebriform pattern",cr:"Derek Smith, Radiopaedia.org, rID 92723"},
+sih:{tag:"MRI · Sag T1+C",cap:"Intracranial hypotension: brain sagging + pachymeningeal enhancement",cr:"Hidayatullah Hamidi, Radiopaedia.org, rID 177055"},
+ted:{tag:"CT · Coronal",cap:"Thyroid eye disease: muscle belly โตหลายมัด 2 ข้าง",cr:"Frank Gaillard, Radiopaedia.org, rID 23140"},
+edh:{tag:"CT · Axial",cap:"EDH: biconvex (lens) ที่ frontotemporal",cr:"Ian Bickle, Radiopaedia.org, rID 50659"},
+pta:{tag:"MRA · MIP",cap:"Persistent trigeminal artery (ลูกศร): ICA → basilar",cr:"Chris O'Donnell, Radiopaedia.org, rID 18768"},
+watershed:{tag:"MRI · DWI",cap:"Internal watershed: จุด restrict เรียงแถวใน centrum semiovale",cr:"Bahman Rasuli, Radiopaedia.org, rID 95332"}
+};
+
+const LESSONS={
+// ---------- Brain tumor approach ----------
+p1:[
+{t:"Framework",h:"Systematic approach 7 ขั้น",b:`<ol><li><b>Age</b> — ตัด DDx ได้มากที่สุด</li><li><b>Localization</b> — intra vs extra-axial, compartment, midline crossing</li><li><b>CT/MR characteristics</b> — Ca, fat, cyst, T1, T2, DWI, perfusion</li><li><b>Enhancement</b> — none / homogeneous / patchy / ring</li><li><b>Effect on surroundings</b> — mass effect, edema</li><li><b>Solitary vs multiple</b></li><li><b>Pseudotumor?</b> — abscess, MS, aneurysm, infarct, HSV</li></ol><p class="note">ปกติ tumor = T1 low, T2 high → มองหาข้อยกเว้นเพื่อ narrow DDx</p>`},
+{t:"Age",h:"Age",b:`<ul><li>&lt; 2 ปี: choroid plexus papilloma, high-grade astrocytoma (old: anaplastic), teratoma</li><li>เด็ก: ส่วนใหญ่ <b>infratentorial</b> — pilocytic, medulloblastoma, ependymoma, brainstem glioma</li><li>Met ในเด็กพบน้อย → neuroblastoma</li><li>ผู้ใหญ่: ~50% ของ CNS lesions = <b>metastasis</b>; met ~50% เป็นก้อนเดียว</li><li>ผู้ใหญ่ posterior fossa: met ก่อน → hemangioblastoma (primary intra-axial ที่พบบ่อยสุด)</li></ul>`},
+{t:"Incidence",h:"Incidence",b:`<ul><li>คลาสสิก: 1/3 met · 1/3 glioma · 1/3 non-glial (ปัจจุบัน met มากกว่า primary)</li><li>Glioma ที่พบบ่อยสุด = astrocytoma; GBM ~50% ของ astrocytoma</li><li>Non-glial ที่พบบ่อยสุด = meningioma</li><li>Adult intra-axial ~75% = met / astrocytoma · extra-axial ~80% = meningioma / schwannoma</li></ul>`},
+{t:"Effect",h:"Effect on surroundings",b:`<ul><li><b>Infiltrative</b> (glioma) → ก้อนใหญ่แต่ mass effect น้อย</li><li><b>Expansive</b> (met, meningioma, schwannoma) → mass effect + edema มาก</li></ul>`}
+],
+p2:[
+{t:"Intra vs Extra",h:"Intra- vs extra-axial",b:`<b>Extra-axial signs</b><ul><li>CSF cleft</li><li>vessels ใน SAS ถูกดัน</li><li>gray matter อยู่ระหว่าง mass กับ WM (ถูกดันเข้า)</li><li>SAS กว้างขึ้น</li><li>broad dural base, dural tail</li><li>bony reaction: hyperostosis (meningioma) หรือ bone tumor เอง (chordoma, chondrosarcoma, met)</li></ul><b>Intra-axial</b>: gray matter ล้อมรอบก้อน · CPA extra-axial 90% = schwannoma`,img:["vs"]},
+{t:"Local spread",h:"Local spread",b:`<ul><li>Astrocytoma — ตาม WM tracts, not respect lobe boundaries</li><li>Ependymoma (4th V) — บีบออก Magendie → cisterna magna, Luschka → CPA</li><li>Oligodendroglioma — ลง cortex</li></ul>`},
+{t:"Seeding",h:"Subarachnoid seeding → MRI spine",b:`Medulloblastoma / pineoblastoma (old: PNET), ependymoma, GBM, lymphoma, oligodendroglioma, choroid plexus papilloma`},
+{t:"Midline",h:"Midline crossing (6)",b:`<table><tr><th>โรค</th><th>ข้ามทาง</th></tr><tr><td>GBM</td><td>corpus callosum (butterfly)</td></tr><tr><td>Radiation necrosis</td><td>WM</td></tr><tr><td>Meningioma</td><td>meninges</td></tr><tr><td>Lymphoma</td><td>ใกล้ midline/CC</td></tr><tr><td>Epidermoid</td><td>subarachnoid space</td></tr><tr><td>MS</td><td>CC</td></tr></table>`},
+{t:"Multifocal",h:"Multiple lesions & phakomatoses",b:`<ul><li>Met ก่อน</li><li>Primary multifocal: lymphoma, multicentric GBM, gliomatosis cerebri pattern</li><li>Seeding</li><li>Non-tumor: SVD, septic emboli/abscess, MS</li></ul><table><tr><th>Syndrome</th><th>Tumor</th></tr><tr><td>NF1</td><td>optic glioma, astrocytoma</td></tr><tr><td>NF2-SWN</td><td>schwannoma, meningioma, ependymoma</td></tr><tr><td>TSC</td><td>tubers, SEGA, ependymoma</td></tr><tr><td>VHL</td><td>hemangioblastoma</td></tr></table>`},
+{t:"Cortical",h:"Cortical-based tumors",b:`Oligodendroglioma · Ganglioglioma · DNET → อาการ seizure<br>Mimics: HSV encephalitis, cerebritis, infarct, post-ictal`}
+],
+p3:[
+{t:"Calcification",h:"Calcification (ดูด้วย CT)",b:`<table><tr><th>Intra-axial</th><th>%</th></tr><tr><td>Oligodendroglioma</td><td>90</td></tr><tr><td>Ependymoma</td><td>50</td></tr><tr><td>Ganglioglioma</td><td>40</td></tr><tr><td>CPP</td><td>25</td></tr><tr><td>Astrocytoma</td><td>20</td></tr><tr><th>Extra-axial</th><th></th></tr><tr><td>Craniopharyngioma</td><td>90</td></tr><tr><td>Meningioma</td><td>25</td></tr></table><p class="note">intra-axial + Ca → astrocytoma พบบ่อยกว่า oligo (prevalence)</p>`},
+{t:"Fat",h:"Fat & Cyst",b:`<b>Fat</b>: CT −100 HU, T1+T2 สว่าง, ยืนยันด้วย fat-sat/chemical shift → lipoma, dermoid, teratoma<br><b>Cyst จริง</b> = CSF ทุก sequence; necrosis ไม่เท่า CSF · mimics: epidermoid (DWI), arachnoid, neuroenteric, neuroglial, enlarged VR spaces`},
+{t:"T1 bright",h:"T1 high signal",b:`blood (methemoglobin) · protein · fat · cholesterol (colloid) · melanin (melanoma) · slow flow · Cu/Mn<br>→ ต้องมี T1 pre-contrast เสมอ`},
+{t:"T2 dark",h:"T2 low signal",b:`<ul><li>Hypercellular: lymphoma, meningioma, medulloblastoma, germinoma, GBM, oligo, mucinous met</li><li>Ca, blood, protein, melanin</li><li>Flow voids: hemangioblastoma, AVM</li></ul>`},
+{t:"DWI",h:"DWI & perfusion",b:`DWI restrict: <b>abscess</b> (pus), <b>epidermoid</b>, <b>acute infarct</b> (+ lymphoma, medulloblastoma) · tumor necrosis ไม่ restrict<br>Perfusion: rCBV = vascularity → grade ดีกว่า enhancement`}
+],
+p4:[
+{t:"BBB",h:"ทำไมถึง enhance",b:`Enhance = BBB เสีย หรือไม่มี BBB (extra-axial, pituitary, pineal, choroid plexus)<br>Glioma: enhance = grade สูง ยกเว้น <b>pilocytic, ganglioglioma</b> · tumor cell ลามเกินขอบ enhance และเกิน edema`},
+{t:"Pattern",h:"4 patterns",b:`<table><tr><th>Pattern</th><th>โรค</th></tr><tr><td>None</td><td>astrocytoma IDH-mut gr 2, dermoid, epidermoid, arachnoid cyst</td></tr><tr><td>Homogeneous</td><td>met, lymphoma, germinoma, PitNET, meningioma, schwannoma, ganglioglioma, pilocytic/HB nodule</td></tr><tr><td>Patchy</td><td>met, oligo, GBM, radiation necrosis</td></tr><tr><td>Ring</td><td>met, GBM, abscess, MS (open), chronic hematoma</td></tr></table>`}
+],
+p5:[
+{t:"Skull base",h:"Skull base",b:`Chordoma (<b>midline</b>) · chondrosarcoma (<b>off-midline</b>) · olfactory neuroblastoma · lymphoma · met · myeloma · paraganglioma · sinonasal carcinoma<br>Clivus ปกติ T1 สว่าง (fatty marrow) → black clivus = marrow replacement (เช่น NPC)`},
+{t:"Sella",h:"Sella / suprasellar",b:`PitNET, craniopharyngioma, meningioma, Rathke cyst, chiasm/hypothalamic glioma, dermoid/epidermoid, germinoma, met · <b>ห้ามลืม aneurysm</b><br>ขั้นแรก: หา pituitary gland ปกติ · Ca + cyst + solid = craniopharyngioma`},
+{t:"CPA",h:"CPA",b:`Schwannoma (90%, ice-cream cone) · meningioma (broad base, dural tail) · epidermoid (DWI) · arachnoid cyst · paraganglioma · met`,img:["vs"]},
+{t:"Pineal",h:"Pineal region",b:`Germinoma (เด็กชาย, engulf Ca, homogeneous) · pineocytoma (explode Ca) · pineoblastoma · tectal glioma · meningioma · dermoid · arachnoid cyst`},
+{t:"Ventricle",h:"Intraventricular & 4th ventricle",b:`Intraventricular: ependymoma, subependymoma, CPP, central neurocytoma, colloid cyst (Monro), meningioma (trigone), SEGA<br>4th V เด็ก: pilocytic &gt; medullo &gt; ependymoma &gt; brainstem glioma · ผู้ใหญ่: met &gt; HB &gt; CPP &gt; dermoid/epidermoid`},
+{t:"Mimic",h:"Tumor mimics",b:`Abscess (DWI restrict) · tumefactive MS (open ring) · infarct + luxury perfusion · HSV (temporal cortex) · aneurysm (parasellar) · DAVF · radiation necrosis`}
+],
+p6:[
+{t:"Case",h:"วิธีเดินเคส",b:`ทุกเคสให้ตอบตามลำดับ: Age → Location → CT/MR → Enhancement → Effect → Multiplicity → Pseudotumor? แล้วค่อยสรุป DDx 3 อันดับ`}
+],
+// ---------- Neuro subpages ----------
+v:[
+{t:"Infarct patterns",h:"Infarct patterns",b:`<table><tr><th>Pattern</th><th>ลักษณะ</th><th>กลไก</th></tr><tr><td>Territorial</td><td>wedge, cortex + WM ตาม ACA/MCA/PCA</td><td>large artery / embolic (หลาย territory = cardiac)</td></tr><tr><td>Lacunar</td><td>&lt; 15 mm, BG/thalamus/IC/pons</td><td>small vessel</td></tr><tr><td><b>External watershed</b></td><td>wedge ที่ ACA–MCA, MCA–PCA</td><td>hypoperfusion + microemboli</td></tr><tr><td><b>Internal watershed</b></td><td>จุดเรียงแถว (rosary) ใน centrum semiovale</td><td>hemodynamic, severe ICA stenosis</td></tr><tr><td>Venous</td><td>ไม่ตรง territory, hemorrhagic</td><td>sinus/vein thrombosis</td></tr><tr><td>Global HIE</td><td>cortex, BG, hippocampus</td><td>cardiac arrest</td></tr></table>`,img:["watershed"]},
+{t:"CoW variants",h:"Circle of Willis variants",b:`<ul><li><b>Anterior</b>: A1 hypoplasia, ACom fenestration/duplication, <b>azygos ACA</b> (อุด = bilateral ACA infarct)</li><li><b>Hypoplastic PCom</b> — พบบ่อยสุด</li><li><b>Fetal PCA</b> — PCA มาจาก ICA ผ่าน PCom ใหญ่ → ICA emboli ไป occipital ได้</li><li><b>Artery of Percheron</b> — perforator เดียวเลี้ยง paramedian thalamus 2 ข้าง → bilateral thalamic infarct</li><li><b>Persistent trigeminal artery</b> — ICA → basilar (trident sign); otic, hypoglossal, proatlantal</li><li>Basilar fenestration — aneurysm</li></ul><p class="note">Bilateral thalami: Percheron (paramedian) vs deep venous thrombosis (thalami + BG, hemorrhage, dense ICV)</p>`,img:["percheron","pta"]},
+{t:"Small vessel disease",h:"Small vessel disease",b:`<table><tr><th>ชนิด</th><th>Clue</th></tr><tr><td>Sporadic (HTN, age)</td><td>WMH, lacunes, microbleeds <b>deep</b></td></tr><tr><td>CAA</td><td>microbleeds/hemorrhage <b>lobar</b> + superficial siderosis</td></tr><tr><td>CADASIL</td><td>NOTCH3, <b>anterior temporal pole + external capsule</b>, migraine</td></tr><tr><td>CARASIL</td><td>HTRA1, ผมร่วง, spondylosis</td></tr><tr><td>Susac</td><td>CC snowballs</td></tr></table>`},
+{t:"Vascular malformations",h:"Vascular malformations",b:`<table><tr><th>ชนิด</th><th>จำแบบนี้</th></tr><tr><td>AVM</td><td>nidus + feeder + early draining vein, flow voids</td></tr><tr><td>DAVF</td><td>shunt ที่ dura ไม่มี nidus; cortical venous reflux = เสี่ยง bleed</td></tr><tr><td>DVA</td><td>caput medusae, ระบายสมองปกติ → ห้ามตัด</td></tr><tr><td>Capillary telangiectasia</td><td>pons, brush-like enhance, ไม่มี mass effect</td></tr><tr><td>CCM</td><td>popcorn + hemosiderin rim, bloom SWI, angio occult</td></tr></table>`,img:["ccm","dva"]},
+{t:"Cavernous sinus",h:"Cavernous sinus",b:`Lateral wall = III, IV, V1, V2 · ใน sinus = ICA + <b>VI</b><ul><li><b>CCF</b>: SOV โป่ง, early sinus enhancement; direct (trauma, high flow) vs indirect (dural, low flow)</li><li>Thrombosis: sinus โป่ง filling defect</li><li>Meningioma: ทำให้ ICA <b>แคบ</b> · PitNET: ห่อแต่ไม่แคบ (Knosp) · schwannoma CN V</li><li>Tolosa–Hunt: painful ophthalmoplegia, steroid</li></ul>`},
+{t:"Hemorrhage",h:"Hemorrhage — ตำแหน่ง & อายุ",b:`Deep → HTN · Lobar → CAA, AVM, tumor, venous · Gyral → venous infarct, HT, CAA · SAH: basal = aneurysm, perimesencephalic = venous, convexity = RCVS/CAA/PRES<table><tr><th>ระยะ</th><th>T1</th><th>T2</th></tr><tr><td>Hyperacute</td><td>iso</td><td>bright</td></tr><tr><td>Acute</td><td>iso</td><td>dark</td></tr><tr><td>Early subacute</td><td>bright</td><td>dark</td></tr><tr><td>Late subacute</td><td>bright</td><td>bright</td></tr><tr><td>Chronic</td><td>dark</td><td>dark rim</td></tr></table><p class="note">T1 bright ตาม gyrus แต่ SWI ไม่ bloom = cortical laminar necrosis</p>`},
+{t:"Lymphoma",h:"CNS lymphoma",b:`<ul><li>PCNSL (DLBCL): periventricular/CC, CT dense, DWI restrict, homogeneous</li><li>HIV: ring, necrosis — DDx toxo (eccentric target, perfusion ต่ำ)</li><li>Secondary: leptomeningeal/dural</li><li><b>Intravascular</b>: DWI จุดกระจายหลาย territory ต่างอายุ (สีหก), LDH สูง</li></ul>`},
+{t:"Post-thrombectomy",h:"Post-thrombectomy CT",b:`Dual energy: iodine map สว่าง + VNC ไม่สว่าง = <b>contrast staining</b> · VNC สว่าง = <b>hemorrhage</b><br>ECASS: HI1 petechiae ขอบ · HI2 petechiae รวม · PH1 ≤ 30% · PH2 &gt; 30% + mass effect`}
+],
+c:[
+{t:"Hydrocephalus",h:"Hydrocephalus",b:`<ul><li>Evans index &gt; 0.3</li><li>Temporal horns โตก่อน, 3rd V recesses กลม</li><li>Periventricular edema ขอบเบลอ (SVD ขอบชัด)</li><li>Obstructive: โตก่อนจุดอุด · Communicating: โตทุก ventricle</li><li><b>NPH</b>: DESH + callosal angle &lt; 90°</li><li>Atrophy: sulci + ventricle โตตามกัน</li></ul>`},
+{t:"ICP",h:"ICP สูง vs ต่ำ",b:`<table><tr><th>IIH (สูง)</th><th>SIH (ต่ำ) — SEEPS</th></tr><tr><td>empty sella</td><td>Subdural fluid</td></tr><tr><td>posterior globe flattening</td><td>Enhancement pachymeninges</td></tr><tr><td>optic sheath กว้าง, ON คด</td><td>Engorged veins</td></tr><tr><td>transverse sinus stenosis</td><td>Pituitary hyperemia</td></tr><tr><td>meningocele, CSF leak</td><td>Sagging brain (mimic Chiari I)</td></tr></table>`,img:["sih"]},
+{t:"CSF leak",h:"CSF leak",b:`Rhinorrhea: cribriform (บ่อย), ethmoid roof, sphenoid lateral recess (Sternberg) · Otorrhea: tegmen · Spinal → SIH<br>ยืนยัน β2-transferrin · HRCT หา defect → MR cisternography`},
+{t:"Extra-axial fluid",h:"Extra-axial collections",b:`<table><tr><th>ชนิด</th><th>Clue</th></tr><tr><td>EDH</td><td>lens, ไม่ข้าม suture, MMA + fracture</td></tr><tr><td>SDH</td><td>crescent, ข้าม suture ไม่ข้าม falx</td></tr><tr><td>Hygroma</td><td>CSF density, mass effect น้อย</td></tr><tr><td>Empyema</td><td>DWI restrict + rim enhance</td></tr><tr><td>Atrophy/BESS</td><td>cortical veins วิ่งผ่าน fluid</td></tr></table>`,img:["edh"]},
+{t:"Cystic lesions",h:"CSF-like lesions",b:`PVS (CSF ทุก sequence, ไม่มี rim) · lacune (&gt;3 mm, FLAIR rim) · arachnoid cyst · epidermoid (DWI) · neuroglial · porencephalic (ต่อ ventricle) · NCC (scolex)`},
+{t:"Chiari",h:"Chiari spectrum",b:`<table><tr><th>Type</th><th>Key</th></tr><tr><td>0</td><td>syrinx ไม่มี herniation</td></tr><tr><td>I</td><td>tonsils ≥ 5 mm, peg-like, ดู syrinx</td></tr><tr><td>1.5</td><td>+ brainstem/obex ต่ำ</td></tr><tr><td>II</td><td>MMC, small PF, tectal beaking</td></tr><tr><td>III</td><td>+ encephalocele</td></tr></table><p class="note">Tonsils ต่ำ + SEEPS = SIH ไม่ใช่ Chiari</p>`,img:["chiari1","chiari2"]},
+{t:"CCJ",h:"Craniocervical junction",b:`<ul><li>McRae (basion–opisthion): dens ต้องอยู่ใต้</li><li>Chamberlain: ≤ 3 mm (&gt; 5 ผิดปกติ)</li><li>McGregor: ≤ 4.5 mm</li><li>Basilar <b>invagination</b> = congenital · <b>impression</b> = กระดูกนิ่ม (Paget, RA, OI)</li><li>ADI &gt; 3 mm ผู้ใหญ่ / &gt; 5 mm เด็ก</li></ul>`}
+],
+d:[
+{t:"Dementia",h:"Dementia patterns",b:`<table><tr><th>โรค</th><th>Pattern</th></tr><tr><td>Alzheimer</td><td>medial temporal (MTA), precuneus</td></tr><tr><td>FTD</td><td>frontal + ant temporal, knife-blade</td></tr><tr><td>DLB</td><td>MT ค่อนข้างปกติ</td></tr><tr><td>Vascular</td><td>WMH, lacunes, strategic infarct</td></tr><tr><td>PSP</td><td>hummingbird (midbrain)</td></tr><tr><td>MSA-C</td><td>hot cross bun (pons)</td></tr><tr><td>CJD</td><td>DWI cortex + striatum</td></tr><tr><td>NPH</td><td>DESH, callosal angle &lt; 90°</td></tr></table>`,img:["psp","msa","cjd"]},
+{t:"Demyelinating",h:"MS vs NMOSD vs MOGAD",b:`<table><tr><th></th><th>MS</th><th>NMOSD</th><th>MOGAD</th></tr><tr><td>Ab</td><td>OCB</td><td>AQP4</td><td>MOG</td></tr><tr><td>Optic</td><td>สั้น</td><td>posterior + chiasm</td><td>anterior, perineural, 2 ข้าง</td></tr><tr><td>Cord</td><td>&lt; 2 seg, peripheral</td><td>LETM central</td><td>LETM, conus</td></tr><tr><td>Brain</td><td>Dawson fingers</td><td>periependymal, area postrema</td><td>fluffy ADEM-like</td></tr></table><ul><li>McDonald: DIS (≥ 2 of 4 sites) + DIT (หรือ OCB)</li><li>ADEM: เด็ก monophasic, lesion อายุเท่ากัน</li><li>Tumefactive: open ring</li><li>PML: U-fibers, no enhance</li><li>ODS: central pons trident</li></ul>`,img:["ms"]}
+],
+o:[
+{t:"Cranial nerves",h:"Cranial nerve palsy",b:`<ul><li>III: pupil-involving = compressive (<b>PCOM aneurysm</b>) · pupil-sparing = ischemic</li><li>IV: ออกด้านหลัง, cistern ยาวสุด → trauma</li><li>VI: petrous apex (Dorello) → raised ICP false localizing, Gradenigo</li><li>V/VII: perineural spread</li><li>หลาย CN → cavernous sinus / skull base / leptomeningeal</li></ul>`},
+{t:"Optic neuropathy",h:"Optic neuropathy",b:`Neuritis (enhance, ปวด) · AION (disc บวม) · <b>PION</b> (disc ปกติ, DWI restrict, หลังผ่าตัด) · compressive (ONSM tram-track, glioma fusiform/NF1, TED apex) · infiltrative · traumatic · toxic`},
+{t:"Orbital mass",h:"Orbital mass by compartment",b:`<table><tr><th>Compartment</th><th>โรค</th></tr><tr><td>Globe</td><td>retinoblastoma (Ca, เด็ก) · uveal melanoma (T1 bright)</td></tr><tr><td>Intraconal</td><td>cavernous venous malformation (fill-in), schwannoma, ON lesions</td></tr><tr><td>Conal</td><td>TED (tendon spared, IR&gt;MR) · myositis (tendon involved, ปวด)</td></tr><tr><td>Extraconal</td><td>lacrimal (50 rule), dermoid, subperiosteal abscess</td></tr><tr><td>Any</td><td>lymphoma, IgG4, pseudotumor, VLM (fluid levels), varix (Valsalva)</td></tr></table>`,img:["ted"]}
+],
+h:[
+{t:"Thyroid",h:"Thyroid CA & nodal levels",b:`Papillary (node cystic + Ca) · follicular (bone/lung) · medullary (calcitonin) · anaplastic · lymphoma<br>CT ต้องถึง <b>carina</b> (level VII) · iodinated contrast เลื่อน RAI<br>Levels: I · II (ถึง hyoid) · III (hyoid–cricoid) · IV (cricoid–clavicle) · V · VI · VII`},
+{t:"Suprahyoid spaces",h:"Floor of mouth",b:`เหนือ mylohyoid = sublingual · ใต้ lateral = submandibular · ใต้ midline = submental<br>Posterior free edge ของ mylohyoid → Ludwig angina, plunging ranula (tail sign, boutonnière)`},
+{t:"Salivary",h:"Salivary gland",b:`Wharton (submandibular, นิ่ว 80%) · Stensen (parotid) · Rivinus/Bartholin<br>Pleomorphic adenoma (T2 สว่างมาก) · Warthin (smoker, multifocal, cystic) · MEC (malignant บ่อยสุด) · adenoid cystic (perineural)<br>ต่อมเล็ก → malignant มากขึ้น`},
+{t:"Cystic neck",h:"Cystic neck mass",b:`ผู้ใหญ่ &gt; 40 = <b>cystic met</b> (HPV OPSCC, papillary thyroid) ก่อน<br>Branchial 1 (parotid/EAC) · 2 (มุม mandible หน้า SCM) · 3/4 (low left) · TGDC (midline hyoid) · LM · ranula · laryngocele`},
+{t:"Carotid space",h:"Carotid space mass",b:`<table><tr><th>โรค</th><th>Clue</th></tr><tr><td>Carotid body PGL</td><td>bifurcation, ถ่าง ICA–ECA (lyre), flow voids</td></tr><tr><td>Glomus vagale</td><td>สูงกว่า, ดัน ICA anteromedial</td></tr><tr><td>Schwannoma</td><td>ไม่มี flow voids, target sign</td></tr><tr><td>Node</td><td>นอก sheath, necrosis</td></tr></table>`,img:["cbt"]},
+{t:"Sinonasal",h:"Sinonasal mass",b:`Polyp/antrochoanal · mucocele · AFS (T2 ดำ) · invasive fungal (ลามนอก sinus) · <b>IP</b> (CCP, focal hyperostosis) · <b>JNA</b> (วัยรุ่นชาย, SPF, ห้าม biopsy) · SCC · adenoCA (ethmoid) · ONB (dumbbell + cysts) · NK/T lymphoma (septum) · melanoma`,img:["ip"]},
+{t:"Jaw",h:"Jaw lesions",b:`Radicular (ปลายรากฟันตาย) · dentigerous (ล้อม crown) · OKC (ตามความยาว, keratin, Gorlin) · ameloblastoma (soap bubble, solid enhance) · Stafne · fibrous dysplasia`}
+]
+};
+
 </script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
@@ -955,13 +1581,13 @@ if(!TCM_USERS[TCM_AUTH]){const g=document.getElementById("gate");g.hidden=false;
     else{document.getElementById("ge").textContent="รหัสผ่านไม่ถูกต้อง";document.getElementById("gp").value=""}};
   return}
 const RENAME={"Low-grade astrocytoma": "Astrocytoma, IDH-mutant, grade 2 (old: low-grade astrocytoma)", "Low-grade (diffuse) astrocytoma": "Astrocytoma, IDH-mutant, grade 2 (old: low-grade diffuse astrocytoma)", "Glioblastoma": "Glioblastoma, IDH-wildtype (old: glioblastoma multiforme)", "Gliomatosis cerebri": "Diffuse glioma with gliomatosis cerebri pattern (old: gliomatosis cerebri)", "Primary CNS lymphoma": "Primary diffuse large B-cell lymphoma of the CNS (old: primary CNS lymphoma)", "Neurofibromatosis type II": "NF2-related schwannomatosis (old: neurofibromatosis type II)", "PNET (medulloblastoma)": "Medulloblastoma (old: PNET-MB)", "PNET (pineoblastoma)": "Pineoblastoma (old: pineal PNET)", "Lymphoma, germinoma, PNET": "Lymphoma, germinoma, embryonal tumor (old: PNET)", "Lymphoma, colloid cyst, medulloblastoma (PNET-MB)": "Lymphoma, colloid cyst, medulloblastoma (old: PNET-MB)", "Low-grade astrocytoma, epidermoid, arachnoid cyst": "Astrocytoma IDH-mutant grade 2 (old: low-grade astrocytoma), epidermoid, arachnoid cyst", "Low-grade astrocytoma, dermoid, epidermoid, arachnoid cyst": "Astrocytoma IDH-mutant grade 2 (old: low-grade astrocytoma), dermoid, epidermoid, arachnoid cyst", "Glioblastoma and anaplastic astrocytoma": "Glioblastoma IDH-wildtype and astrocytoma IDH-mutant grade 3 (old: GBM and anaplastic astrocytoma)", "Low-grade fibrillary astrocytoma and DNET": "Astrocytoma IDH-mutant grade 2 (old: low-grade fibrillary astrocytoma) and DNET", "Choroid plexus papilloma, anaplastic astrocytoma, teratoma": "Choroid plexus papilloma, high-grade astrocytoma (old: anaplastic astrocytoma), teratoma", "Lymphoma, multicentric glioblastoma, gliomatosis cerebri": "Lymphoma, multicentric glioblastoma, diffuse glioma with gliomatosis cerebri pattern (old: gliomatosis cerebri)", "Giant cell astrocytoma": "Subependymal giant cell astrocytoma, SEGA (old: giant cell astrocytoma)", "Esthesioneuroblastoma": "Olfactory neuroblastoma (old: esthesioneuroblastoma)", "NF2 with meningiomas and schwannoma": "NF2-related schwannomatosis (old: NF2) with meningiomas and schwannoma"};
-const PS=["p1","p2","p3","p4","p5","p6"];
+const PS=["p1","p2","p3","p4","p5","p6","v","c","d","o","h"];
 const LS="quizcard-brain-v1-"+TCM_AUTH;
 function load(){let loc={},lt=0;try{loc=JSON.parse(localStorage.getItem(LS))||{};lt=loc._t||0}catch(e){}
   const r=window.__REMOTE;if(r&&r.st&&(r.t||0)>=lt)return r.st;return loc}
 function save(){S._t=Date.now();try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}if(window.__cloud)window.__cloud.save(S)}
 const mk=v=>Object.fromEntries(PS.map(p=>[p,typeof v==="function"?v():v]));
-const S=Object.assign({pool:"p1",dis:[],shuffle:false,wrongOnly:false,unansOnly:false,ans:mk(()=>({})),idx:mk(0),oseed:mk(0),theme:null,hl:mk(()=>({})),pen:"y",hlOn:true},load());
+const S=Object.assign({mode:"learn",pool:"p1",dis:[],shuffle:false,wrongOnly:false,unansOnly:false,ans:mk(()=>({})),idx:mk(0),oseed:mk(0),theme:null,hl:mk(()=>({})),pen:"y",hlOn:true},load());
 PS.forEach(p=>{S.ans[p]=S.ans[p]||{};S.hl[p]=S.hl[p]||{};if(S.idx[p]==null)S.idx[p]=0;if(S.oseed[p]==null)S.oseed[p]=0;for(const k in S.ans[p]){const v=S.ans[p][k];if(RENAME[v])S.ans[p][k]=RENAME[v]}});
 
 function rng(seed){let a=seed>>>0;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
@@ -970,14 +1596,14 @@ function hashStr(s){let h=2166136261;for(const c of s){h^=c.codePointAt(0);h=Mat
 
 const Q={};PS.forEach(p=>Q[p]=[]);
 const cnt={};
-DATA.forEach(d=>{cnt[d.p]=(cnt[d.p]||0)+1;const id=d.p+"-"+cnt[d.p];
+DATA.concat(DATA2).forEach(d=>{cnt[d.p]=(cnt[d.p]||0)+1;const id=d.p+"-"+cnt[d.p];
   const opts=d.o.map((x,i)=>({text:x[0],exp:x[1],ok:i===0}));
-  Q[d.p].push({id,d:d.t,tag:d.t,q:d.q,opts:shuf(opts,rng(hashStr("bt"+id))),ansText:d.o[0][0],ap:d.ap})});
+  Q[d.p].push({id,d:d.t,tag:d.t,q:d.q,opts:shuf(opts,rng(hashStr("bt"+id))),ansText:d.o[0][0],ap:d.ap,img:d.img})});
 const isOk=(q,a)=>a===q.ansText;
 function ord(q){const s=S.oseed[S.pool];return s?shuf(q.opts,rng(s^hashStr(q.id))):q.opts}
 const $=id=>document.getElementById(id);
 let view=[];
-const topics=()=>[...new Set(Q[S.pool].map(q=>q.d))];
+const topics=()=>[...new Set(Q[S.pool].map(q=>q.d).concat((LESSONS[S.pool]||[]).map(l=>l.t)))];
 function inDis(q){const act=S.dis.filter(d=>topics().includes(d));if(!act.length)return true;return act.includes(q.d)}
 function computeView(keepId){
   const A=S.ans[S.pool];
@@ -1009,7 +1635,7 @@ function renderCard(){
   const card=$("card");const q=view[S.idx[S.pool]];
   if(!q){card.innerHTML='<div class="empty">ไม่มีข้อในตัวกรองนี้</div>';$("pos").textContent="0 / 0";return}
   const A=S.ans[S.pool];const a=A[q.id];const done=a!=null;
-  let h=`<div class="meta"><span class="num">#${S.idx[S.pool]+1}</span><span class="topic">${q.tag}</span></div><p class="q">${q.q}</p><div class="opts">`;
+  let h=`<div class="meta"><span class="num">#${S.idx[S.pool]+1}</span><span class="topic">${q.tag}</span></div><p class="q">${q.q}</p>${figHtml(q.img)}<div class="opts">`;
   ord(q).forEach((o,k)=>{let cls="opt";if(done){if(o.ok)cls+=" correct";else if(o.text===a)cls+=" wrong"}
     h+=`<button class="${cls}" data-k="${k}" ${done?"disabled":""}><span class="k">${"ABCDE"[k]}</span><span class="ot"><span>${o.text}</span>${done?`<span class="exo">${o.exp||""}</span>`:""}</span></button>`});
   h+="</div>";
@@ -1034,6 +1660,14 @@ function renderCard(){
   $("pos").textContent=(S.idx[S.pool]+1)+" / "+view.length;
   $("prev").disabled=S.idx[S.pool]<=0;$("next").disabled=S.idx[S.pool]>=view.length-1;
 }
+
+function figHtml(n){const m=n&&IMG[n];if(!m)return"";return `<figure class="qi"><img src="img/${n}.jpg" alt="${m.tag}" loading="lazy"><span class="tag">${m.tag}</span><figcaption>${S.mode==="learn"?m.cap+" · ":""}${m.cr} · CC BY-NC-SA 3.0</figcaption></figure>`}
+function renderLearn(){const L=$("learn");const act=S.dis.filter(d=>topics().includes(d));
+  const ls=(LESSONS[S.pool]||[]).filter(l=>!act.length||act.includes(l.t));
+  if(!ls.length){L.innerHTML='<div class="empty">ยังไม่มีบทเรียนในหมวดนี้</div>';return}
+  L.innerHTML=ls.map(l=>{const nq=Q[S.pool].filter(q=>q.d===l.t).length;
+    return `<article class="lesson"><span class="lt">${l.t}</span><h3>${l.h}</h3><div>${l.b}</div>${l.img?`<div class="figs">${l.img.map(figHtml).join("")}</div>`:""}${nq?`<button class="btn go" data-t="${l.t}">✍️ ทำข้อสอบหัวข้อนี้ (${nq} ข้อ)</button>`:""}</article>`}).join("");
+  L.querySelectorAll(".go").forEach(b=>b.onclick=()=>{S.dis=S.dis.filter(d=>!topics().includes(d));S.dis.push(b.dataset.t);S.mode="quiz";S.idx[S.pool]=0;save();full();SC.scrollTop=0})}
 function renderMap(){
   const m=$("map");const A=S.ans[S.pool];
   if(m.children.length===view.length&&m.dataset.p===S.pool){view.forEach((q,k)=>{const a=A[q.id];m.children[k].className="cell"+(a!=null?(isOk(q,a)?" o":" x"):"")+(k===S.idx[S.pool]?" cur":"")});return}
@@ -1045,8 +1679,10 @@ function renderMap(){
 function full(keepId){
   document.querySelectorAll(".pbtn").forEach(b=>b.setAttribute("aria-pressed",b.dataset.p===S.pool?"true":"false"));
   $("shuffle").checked=S.shuffle;$("wrongOnly").checked=S.wrongOnly;$("unansOnly").checked=S.unansOnly;
-  computeView(keepId);renderChips();renderStats();renderCard();renderMap();
+  document.body.classList.toggle("learnmode",S.mode==="learn");document.querySelector(".apcard").style.display=S.pool[0]==="p"?"":"none";$("mLearn").setAttribute("aria-pressed",S.mode==="learn");$("mQuiz").setAttribute("aria-pressed",S.mode!=="learn");
+  computeView(keepId);renderChips();renderStats();if(S.mode==="learn")renderLearn();else{renderCard();renderMap()}
 }
+$("mLearn").onclick=()=>{S.mode="learn";save();full()};$("mQuiz").onclick=()=>{S.mode="quiz";save();full()};
 function choose(k){const q=view[S.idx[S.pool]];if(!q||S.ans[S.pool][q.id]!=null)return;const a=ord(q)[k].text;S.ans[S.pool][q.id]=a;save();
   hold(()=>{renderStats();const card=$("card");const os=ord(q);
     card.querySelectorAll(".opt").forEach((b,i)=>{const o=os[i];b.disabled=true;if(o.ok)b.classList.add("correct");else if(o.text===a)b.classList.add("wrong");
@@ -1070,7 +1706,7 @@ $("swap").onclick=()=>{S.oseed[S.pool]=((Math.random()*1e9)|0)||1;save();renderC
 $("reset").onclick=()=>{S.ans[S.pool]={};S.idx[S.pool]=0;save();full()};
 $("prev").onclick=()=>go(-1);$("next").onclick=()=>go(1);
 document.addEventListener("mousedown",e=>{if(e.target.closest("button"))e.preventDefault()});
-document.addEventListener("keydown",e=>{if(e.target.tagName==="INPUT")return;
+document.addEventListener("keydown",e=>{if(e.target.tagName==="INPUT"||S.mode==="learn")return;
   if(e.key>="1"&&e.key<="5"){const q=view[S.idx[S.pool]];if(q&&+e.key<=q.opts.length)choose(+e.key-1)}else if(e.key==="ArrowRight")go(1);else if(e.key==="ArrowLeft")go(-1)});
 function applyTheme(){if(S.theme)document.documentElement.setAttribute("data-theme",S.theme);else document.documentElement.removeAttribute("data-theme")}
 $("theme").onclick=()=>{const dark=S.theme?S.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches;S.theme=dark?"light":"dark";applyTheme();save()};

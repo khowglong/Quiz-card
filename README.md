@@ -1,3 +1,5 @@
-# Brain Tumor Approach Exam
+# Neuro Quiz Card
 
-PFexam-style quiz (117 questions, 6 sets) on the Radiology Assistant "Systematic Approach to Brain Tumors". Open via GitHub Pages.
+PFexam-style study app: learn mode (topic cards) + quiz (197 questions, 11 sets) — brain tumor approach + Neurology notes.
+
+Images: Radiopaedia.org cases, CC BY-NC-SA 3.0, contributor credited under each image.
