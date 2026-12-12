@@ -1,0 +1,1095 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Brain Tumor Approach Exam</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap">
+<style>
+
+:root{
+  --bg:#F2EFEA; --surface:#FFFFFF; --ink:#1E1A16; --muted:#6B6259; --line:#DDD5CB;
+  --accent:#A3352B; --accent-soft:#F6E4E0;
+  --ok:#17804B; --ok-soft:#E1F3E9; --bad:#C2372D; --bad-soft:#FBE6E3;
+  --sans:"IBM Plex Sans Thai","Noto Sans SC",system-ui,-apple-system,sans-serif;
+  --zh:"Noto Sans SC","PingFang SC","IBM Plex Sans Thai",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#15110F; --surface:#1F1A17; --ink:#EEE7DF; --muted:#A39789; --line:#3A312B;
+  --accent:#E8796C; --accent-soft:#3A201C; --ok:#4CC488; --ok-soft:#133426; --bad:#F07A6F; --bad-soft:#3A1C1A; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#15110F; --surface:#1F1A17; --ink:#EEE7DF; --muted:#A39789; --line:#3A312B;
+  --accent:#E8796C; --accent-soft:#3A201C; --ok:#4CC488; --ok-soft:#133426; --bad:#F07A6F; --bad-soft:#3A1C1A; color-scheme:dark}
+*{box-sizing:border-box}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+#sc{position:fixed;inset:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overflow-anchor:none;overscroll-behavior:contain;padding:calc(20px + env(safe-area-inset-top,0px)) 16px calc(48px + env(safe-area-inset-bottom,0px))}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.55}
+.wrap{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+header>div:first-child{min-width:0}
+h1{font-size:24px;margin:0;font-family:var(--zh);letter-spacing:.01em}
+.credit{margin:2px 0 0;font-size:13px;font-weight:600;color:var(--accent)}
+.sub{color:var(--muted);font-size:13px;margin:2px 0 0}
+.topright{display:flex;flex-direction:column;align-items:flex-end;gap:8px;flex:none}
+.stats{display:flex;gap:14px;font-family:var(--mono);font-size:13px;font-variant-numeric:tabular-nums}
+.stats b{font-size:18px;display:block;line-height:1.1}
+.stats .ok b{color:var(--ok)} .stats .bad b{color:var(--bad)}
+.themebtn{font-size:15px;line-height:1;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.bar{height:4px;border-radius:2px;background:var(--line);overflow:hidden;display:flex}
+.bar i{display:block;height:100%} .bar .o{background:var(--ok)} .bar .x{background:var(--bad)}
+.pool{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface)}
+.pbtn{flex:1;min-width:0;font:inherit;font-weight:600;font-size:12.5px;padding:9px 2px;border:0;background:transparent;color:var(--muted);cursor:pointer;line-height:1.3}
+.pbtn small{display:block;font-weight:500;font-size:9.5px;white-space:nowrap;font-family:var(--zh)}
+.pbtn+.pbtn{border-left:1px solid var(--line)}
+.pbtn[aria-pressed="true"]{background:var(--accent);color:var(--surface)}
+.label{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-family:var(--zh);font-size:13px;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:3px 10px;border-radius:999px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.toggles{display:flex;flex-wrap:wrap;gap:16px;align-items:center;font-size:14px}
+.toggles label{display:flex;gap:6px;align-items:center;cursor:pointer}
+.linkbtn{background:none;border:0;color:var(--muted);font:inherit;font-size:13px;text-decoration:underline;cursor:pointer;padding:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:20px;display:flex;flex-direction:column;gap:14px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.num{font-family:var(--mono);font-weight:600;font-size:13px}
+.topic{font-family:var(--zh);font-size:12.5px;background:var(--accent-soft);color:var(--accent);padding:2px 8px;border-radius:4px}
+.q{font-family:var(--zh);font-size:20px;font-weight:500;margin:0;line-height:1.5}
+.q b{font-weight:700;color:var(--accent)}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;font:inherit;font-family:var(--zh);font-size:16px;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 12px;cursor:pointer;line-height:1.6}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt:disabled{cursor:default}
+.opt .k{font-family:var(--mono);font-weight:600;min-width:1.2em;color:var(--muted);font-size:14px;padding-top:2px}
+.opt.correct{background:var(--ok-soft);border-color:var(--ok)} .opt.correct .k{color:var(--ok)}
+.opt.wrong{background:var(--bad-soft);border-color:var(--bad)} .opt.wrong .k{color:var(--bad)}
+.ot{display:flex;flex-direction:column;gap:3px}.exo{font-size:13px;line-height:1.5;color:var(--muted)}.opt.wrong .exo{color:var(--bad)}.opt.correct .exo{color:var(--ok)}
+.hlbar{display:flex;gap:8px;align-items:center;margin-left:auto}
+.sw{width:30px;height:30px;border-radius:50%;border:2px solid var(--line);cursor:pointer;padding:0;font-size:13px;line-height:1;color:var(--muted);background:var(--surface)}
+.sw[aria-pressed="true"]{border-color:var(--ink);box-shadow:0 0 0 2px var(--surface) inset}
+.sw.y{background:#FFE36E}.sw.g{background:#9EE6B0}.sw.p{background:#FFB3C7}
+.q.hlon{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.q:not(.hlon) .ph{cursor:text}
+.hltog{font:inherit;font-size:12.5px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer}
+.hltog[aria-pressed="true"]{border-color:var(--ink);color:var(--ink)}
+.ph{cursor:pointer;border-radius:4px;padding:1px 0;-webkit-tap-highlight-color:transparent;transition:background .12s}
+.ph.y{background:#FFE36E;color:#1E1A16}.ph.g{background:#9EE6B0;color:#1E1A16}.ph.p{background:#FFB3C7;color:#1E1A16}
+.hlclear{align-self:flex-start;margin-top:-8px;background:none;border:0;color:var(--muted);font:inherit;font-size:12px;text-decoration:underline;cursor:pointer;padding:4px 0}
+#gate{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:24px}
+#gate[hidden]{display:none}
+#gate form{width:100%;max-width:340px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:24px;display:flex;flex-direction:column;gap:12px}
+#gate h2{margin:0;font-family:var(--zh);font-size:22px}
+#gate input{font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+#gate .err{color:var(--bad);font-size:13px;min-height:1.2em;margin:0}
+body.locked #sc{display:none}
+.aib{font-size:11.5px;color:var(--muted);border:1px solid var(--line);padding:1px 7px;border-radius:4px}
+.ans{border-left:3px solid var(--ok);padding:6px 0 6px 12px;font-size:14px}
+.ans.badl{border-left-color:var(--bad)}
+.ans .zh{font-family:var(--zh)}
+.also{font-size:13px;color:var(--muted)}
+.also .zh{font-family:var(--zh)}
+.btn{font:inherit;font-size:14px;font-weight:500;padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.btn:disabled{opacity:.4;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.pos{font-family:var(--mono);font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.map{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:5px}
+.cell{font-family:var(--mono);font-size:11px;padding:6px 0;text-align:center;border-radius:4px;border:1px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer}
+.cell.o{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.cell.x{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+.cell.cur{outline:2px solid var(--accent);outline-offset:1px;color:var(--ink)}
+.empty{color:var(--muted);text-align:center;padding:24px 0}
+.hint{font-size:12px;color:var(--muted)}
+.ref{font-size:12px;color:var(--muted);margin:0}
+button,input,label{touch-action:manipulation}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (max-width:480px){.stats{gap:10px}.stats b{font-size:16px}h1{font-size:22px}.q{font-size:18px}.opt{font-size:15px}}
+
+
+</style>
+<style>
+:root{--accent:#2B5EA3;--accent-soft:#E2EAF6}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--accent:#7FA8E8;--accent-soft:#1C2A3E}}
+:root[data-theme="dark"]{--accent:#7FA8E8;--accent-soft:#1C2A3E}
+h1,.q,.opt,.chip,.topic,#gate h2{font-family:var(--sans)}
+.q{font-size:18px}
+.apx{background:var(--accent-soft);border-radius:8px;padding:10px 12px;font-size:14px;line-height:1.6}
+.apx b.h{display:block;color:var(--accent);font-size:12px;letter-spacing:.06em;text-transform:uppercase;font-family:var(--mono);margin-bottom:4px}
+.apx ol{margin:4px 0 0;padding-left:20px}.apx li{margin:2px 0}
+details.apcard{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 16px}
+details.apcard summary{cursor:pointer;font-weight:600;color:var(--accent)}
+.apl{margin:10px 0 0;padding-left:20px;font-size:14px}.apl li{margin:6px 0}
+.apl small{display:block;color:var(--muted);font-size:12.5px;line-height:1.5}
+.tbl{display:grid;grid-template-columns:1fr;gap:8px;margin-top:10px;font-size:13px}
+.tbl div{border-top:1px solid var(--line);padding-top:6px}.tbl b{color:var(--accent)}
+@media (min-width:600px){.tbl{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body class="locked">
+<script>
+// light lock: same password as PFexam, remembered on this device
+var TCM_USERS={"1c5p7tu":"main"},TCM_AUTH=null;
+try{TCM_AUTH=localStorage.getItem("tcm-nk-auth")}catch(e){}
+if(TCM_USERS[TCM_AUTH])document.body.className="";
+</script>
+<div id="gate" hidden><form id="gf" autocomplete="on">
+  <h2>Brain Tumor Approach</h2>
+  <p class="sub" style="margin:0">กรอกรหัสผ่านเพื่อเข้าใช้งาน</p>
+  <input id="gp" name="password" type="password" autocomplete="current-password" placeholder="รหัสผ่าน">
+  <p class="err" id="ge"></p>
+  <button class="btn primary" type="submit">เข้าใช้งาน</button>
+</form></div>
+<div id="sc"><div class="wrap">
+  <header>
+    <div>
+      <h1>Brain Tumor Approach</h1>
+      <p class="credit">KW Jirachai</p>
+      <p class="sub" style="margin:2px 0 0"><span id="sync"></span></p>
+      <p class="sub">Systematic Approach to Brain Tumors · Radiology Assistant · 117 ข้อ · 6 ชุด</p>
+    </div>
+    <div class="topright">
+      <button class="themebtn" id="theme" aria-label="สลับ dark mode" title="Dark mode">◐</button>
+      <div class="stats" aria-live="polite">
+        <div class="ok"><b id="sOk">0%</b>ถูก</div>
+        <div class="bad"><b id="sBad">0%</b>ผิด</div>
+        <div><b id="sLeft">0</b>เหลือ</div>
+      </div>
+    </div>
+  </header>
+  <div class="bar" aria-hidden="true"><i class="o" id="barO"></i><i class="x" id="barX"></i></div>
+
+  <details class="apcard">
+    <summary>🧭 Approach checklist (เปิดทบทวนก่อนทำ)</summary>
+    <ol class="apl">
+      <li><b>Age</b><small>&lt;2 y: CPP, anaplastic astro, teratoma · 1st decade: medullo, astro, ependymoma, craniopharyngioma (mets rare → neuroblastoma) · Adult: ~50% mets; GBM older</small></li>
+      <li><b>Localization</b><small>Intra vs extra-axial (CSF cleft, displaced vessels, gray between mass &amp; WM, widened SAS, broad dural base, bony reaction) · Compartment (supra/infra, sella, CPA, pineal, ventricle, skull base, cortex) · Midline crossing (GBM, radiation necrosis, meningioma, lymphoma, epidermoid, MS)</small></li>
+      <li><b>CT &amp; MR characteristics</b><small>Ca · Fat · Cyst (CSF-iso all seq, DWI) · Hyperdense CT (lymphoma, colloid, medullo) · T1 bright (blood, protein, fat, cholesterol, melanin, flow, Cu/Mn) · T2 dark (hypercellular, Ca, blood, protein, melanin, flow void) · DWI (abscess, epidermoid, infarct) · Perfusion = grade</small></li>
+      <li><b>Contrast enhancement</b><small>None (LGA, dermoid, epidermoid, arachnoid) · Homogeneous (mets, lymphoma, germinoma, macroadenoma, pilocytic/HB nodule, ganglioglioma, meningioma, schwannoma) · Patchy (mets, oligo, GBM, RT necrosis) · Ring (mets, GBM, abscess, MS, chronic hematoma)</small></li>
+      <li><b>Effect on surrounding structures</b><small>Mass effect &amp; edema · Infiltrative (glioma: little mass effect) vs expansive (mets, extra-axial)</small></li>
+      <li><b>Solitary vs multiple</b><small>Multiple → mets · lymphoma, multicentric GBM, gliomatosis · seeding · NF1/NF2/TS/VHL · SVD, septic emboli, MS</small></li>
+      <li><b>Pseudotumor?</b><small>Abscess, tumefactive MS, vascular malformation/DAVF, aneurysm (sella!), infarct with luxury perfusion, HSV encephalitis</small></li>
+    </ol>
+    <div class="tbl">
+      <div><b>Skull base</b> — chordoma (midline), chondrosarcoma (off-midline), esthesioneuroblastoma, lymphoma, mets, myeloma, paraganglioma, sinonasal Ca</div>
+      <div><b>Sella</b> — adenoma, craniopharyngioma, meningioma, Rathke, chiasmatic glioma, dermoid, epidermoid, germinoma, schwannoma, met (+ aneurysm)</div>
+      <div><b>CPA</b> — schwannoma (90%), meningioma, epidermoid, arachnoid cyst, paraganglioma, met</div>
+      <div><b>Pineal</b> — pineocytoma, germ cell, PNET, tectal glioma, meningioma, dermoid, arachnoid cyst</div>
+      <div><b>Intraventricular</b> — ependymoma, subependymoma, CPP, central neurocytoma, colloid cyst, meningioma, giant cell astro</div>
+      <div><b>4th ventricle</b> — peds: astro &gt; medullo &gt; ependymoma &gt; brainstem glioma · adult: met &gt; HB &gt; CPP &gt; dermoid/epidermoid</div>
+    </div>
+  </details>
+
+  <section style="display:flex;flex-direction:column;gap:8px">
+    <div class="pool" role="group" aria-label="ชุดข้อสอบ">
+      <button class="pbtn" data-p="p1" aria-pressed="true">ชุด 1<small>Framework</small></button>
+      <button class="pbtn" data-p="p2" aria-pressed="false">ชุด 2<small>Location</small></button>
+      <button class="pbtn" data-p="p3" aria-pressed="false">ชุด 3<small>CT/MR</small></button>
+      <button class="pbtn" data-p="p4" aria-pressed="false">ชุด 4<small>Enhance</small></button>
+      <button class="pbtn" data-p="p5" aria-pressed="false">ชุด 5<small>Region</small></button>
+      <button class="pbtn" data-p="p6" aria-pressed="false">ชุด 6<small>Cases</small></button>
+    </div>
+    <span class="label">หมวด</span>
+    <div class="chips" id="chips"></div>
+    <div class="toggles">
+      <label><input type="checkbox" id="shuffle"> สุ่มลำดับ</label>
+      <label><input type="checkbox" id="wrongOnly"> เฉพาะข้อที่ผิด</label>
+      <label><input type="checkbox" id="unansOnly"> เฉพาะข้อที่ยังไม่ทำ</label>
+      <button class="btn" id="swap" style="padding:4px 10px;font-size:13px">⇅ สลับตำแหน่งช้อยส์</button>
+      <button class="linkbtn" id="reset">ล้างคำตอบชุดนี้</button>
+      <button class="linkbtn" id="clearhl">ล้างไฮไลท์ทั้งหมด</button>
+    </div>
+  </section>
+
+  <main class="card" id="card"></main>
+
+  <div class="row">
+    <button class="btn" id="prev">← ก่อนหน้า</button>
+    <span class="pos" id="pos"></span>
+    <button class="btn primary" id="next">ถัดไป →</button>
+  </div>
+  <p class="hint">คีย์ลัด: 1–5 เลือกคำตอบ · ← → เปลี่ยนข้อ</p>
+
+  <section style="display:flex;flex-direction:column;gap:8px">
+    <span class="label">แผนที่ข้อ</span>
+    <div class="map" id="map"></div>
+  </section>
+  <p class="ref">อ้างอิง: Smithuis R, Montanera W. Systematic Approach to Brain Tumors. The Radiology Assistant (2008) — <a href="https://radiologyassistant.nl/neuroradiology/brain-tumor/systematic-approach" target="_blank" rel="noopener">radiologyassistant.nl</a> รวมข้อความจากตาราง/รูปในบทความ · คำถาม เคส และคำอธิบายเขียนโดย AI จากเนื้อหาบทความ · บทความเป็นปี 2008 (ก่อน WHO CNS5) — ชื่อ PNET/GBM multiforme ตามต้นฉบับ</p>
+</div></div>
+
+<script>
+// a = correct option is always the FIRST in o[]; order shuffled at runtime
+// o: [text, explanation]   ap: approach note shown after answering
+const DATA=[
+// ===================== p1 : APPROACH FRAMEWORK =====================
+{p:"p1",t:"Framework",q:"When analyzing a potential brain tumor, what is the <b>first</b> factor to establish?",
+ o:[["Age of the patient","Tumor แต่ละชนิดมี age group เฉพาะ → age ตัด DDx ได้มากที่สุดตั้งแต่แรก"],
+    ["Contrast enhancement pattern","สำคัญ แต่มาทีหลัง location และ tissue characteristics"],
+    ["Perfusion (rCBV)","ใช้ประเมิน grade ไม่ใช่ขั้นแรกของ approach"],
+    ["DWI signal","เป็นส่วนหนึ่งของ CT/MR characteristics ขั้นที่ 3"]],
+ ap:"Age → Localization → CT/MR characteristics → Enhancement → Effect on surroundings → Solitary/Multiple → Pseudotumor?"},
+{p:"p1",t:"Framework",q:"After age, the next step of the systematic approach is:",
+ o:[["Localization: intra- vs extra-axial, which compartment, midline crossing","Localization คือขั้นที่ 2 — intra/extra-axial, compartment (sellar, CPA, pineal, 4th ventricle…), midline crossing"],
+    ["Search for tumor mimics","ขั้นสุดท้ายของ approach (Pseudotumor?)"],
+    ["Assess mass effect and edema","Effect on surrounding structures มาหลัง enhancement"],
+    ["Solitary vs multiple","มาหลัง effect on surroundings"]],
+ ap:"Localization มี 3 คำถาม: (1) Intra- vs extra-axial (2) What compartment (3) Midline crossing"},
+{p:"p1",t:"Framework",q:"Which group of features belongs to the <b>CT and MR characteristics</b> step?",
+ o:[["Calcification, fat, cystic component, T1/T2/DWI signal","ตาม slide approach: Calcification, Fat, Cystic + T1, T2, DWI"],
+    ["Mass effect and edema","อยู่ในขั้น Effect on surrounding structures"],
+    ["Intra-/extra-axial location and midline crossing","อยู่ในขั้น Localization"],
+    ["Solitary vs multiple","เป็นขั้นแยกต่างหาก"]],
+ ap:"CT/MR step: Ca – Fat – Cyst (CT/MR) + T1, T2, DWI signal; hyperdense on CT ด้วย"},
+{p:"p1",t:"Framework",q:"Most brain tumors have which MR signal pattern?",
+ o:[["Low on T1WI, high on T2WI","Tumor ส่วนใหญ่ water content สูง → T1 low / T2 high; ดังนั้น <b>T1 high หรือ T2 low = clue</b> สำคัญ"],
+    ["High on T1WI, low on T2WI","เป็น exception ที่ช่วยให้ narrow DDx (เช่น melanoma met)"],
+    ["High on both T1WI and T2WI","pattern ของ fat หรือ subacute (extracellular methemoglobin) blood"],
+    ["Low on both T1WI and T2WI","พบใน calcification / flow void ไม่ใช่ pattern ทั่วไป"]],
+ ap:"จำ rule: T1 low + T2 high = ปกติของ tumor → มองหา exception (T1 bright, T2 dark) เพื่อ narrow DDx"},
+{p:"p1",t:"Framework",q:"Which of the following is listed as a <b>pseudotumor</b> (tumor mimic) to consider at the end of the approach?",
+ o:[["Infarct with luxury perfusion","Mimics: abscess, MS plaque, vascular malformation, aneurysm, infarct with luxury perfusion"],
+    ["Hemangioblastoma","เป็น true tumor (most common primary intra-axial infratentorial tumor in adult)"],
+    ["Germinoma","เป็น germ cell tumor จริง"],
+    ["Chordoma","เป็น skull base bone tumor จริง"]],
+ ap:"ขั้นสุดท้ายเสมอ: Pseudotumor? — abscess, tumefactive MS, vascular malformation/DAVF, aneurysm, infarct, HSV encephalitis"},
+{p:"p1",t:"Incidence",q:"In the classic distribution of CNS tumors (original article), the proportions are roughly:",
+ o:[["1/3 metastases, 1/3 gliomas, 1/3 non-glial tumors","ตามบทความ; ปัจจุบัน <b>metastases outnumber primary tumors</b> แล้วและเพิ่มขึ้นตาม cancer survival"],
+    ["2/3 gliomas, 1/3 metastases","ไม่ถูก"],
+    ["1/2 meningiomas, 1/2 gliomas","ไม่ถูก"],
+    ["90% metastases","สูงเกินจริง; ใน adult ประมาณ 50% ของ CNS lesions"]],
+ ap:"Incidence pie: Glial (astrocytoma >> oligo) / Non-glial (meningioma > schwannoma > pituitary > pineal > lymphoma) / Mets (lung, breast, melanoma, renal, colon)"},
+{p:"p1",t:"Incidence",q:"Glioblastoma accounts for approximately what proportion of all astrocytomas?",
+ o:[["50%","GBM = most common type of astrocytoma (~50%)"],
+    ["10%","ต่ำเกินไป"],
+    ["25%","25% คือ gliomas ในตาราง supratentorial adult"],
+    ["90%","90% คือ calcification rate ของ oligodendroglioma / craniopharyngioma"]],
+ ap:"Astrocytoma = most common glioma: pilocytic (low) → anaplastic (intermediate) → GBM (high, 50%)"},
+{p:"p1",t:"Incidence",q:"The most common <b>non-glial</b> primary CNS tumor is:",
+ o:[["Meningioma","Non-glial group ใหญ่และ heterogeneous — meningioma พบมากที่สุด"],
+    ["Schwannoma","อันดับรองลงมาใน pie chart"],
+    ["Pituitary adenoma","รองจาก meningioma และ schwannoma"],
+    ["Primary CNS lymphoma","ส่วนน้อยของ non-glial"]],
+ ap:"Extra-axial lesion ~80% = meningioma หรือ schwannoma"},
+{p:"p1",t:"Age",q:"In adults, about what percentage of all CNS (tumor) lesions are metastases?",
+ o:[["About 50%","Adult: ~50% ของ CNS lesions เป็น metastases"],
+    ["About 5%","ต่ำเกินไป; 5% ไม่ใช่ตัวเลขในบทความ"],
+    ["About 25%","25% คือสัดส่วน gliomas ใน supratentorial adult table"],
+    ["About 90%","สูงเกินไป"]],
+ ap:"Adult intra-axial tumor = metastasis หรือ astrocytoma ใน 75% ของ cases"},
+{p:"p1",t:"Age",q:"What proportion of brain metastases are <b>solitary</b>?",
+ o:[["50%","50% of metastases are solitary → solitary mass ใน adult ยังต้องคิด met เสมอ"],
+    ["5%","ไม่ถูก — solitary met พบบ่อยกว่านี้มาก"],
+    ["20%","ไม่ถูก"],
+    ["Almost none – metastases are nearly always multiple","ผิด — multiplicity ช่วยแต่ solitary ไม่ exclude met"]],
+ ap:"Solitary ≠ primary tumor; โดยเฉพาะ posterior fossa ให้ใส่ met ใน top 3 DDx"},
+{p:"p1",t:"Age",q:"An adult has a solitary intra-axial mass in the <b>posterior fossa</b>. Which tumor must be in the top 3 of the differential?",
+ o:[["Metastasis","Infratentorial adult: Metastases ++++ ; ต้องอยู่ top 3 เสมอ"],
+    ["Medulloblastoma","เป็น pediatric posterior fossa tumor เป็นหลัก"],
+    ["Pilocytic astrocytoma","pediatric (juvenile pilocytic) เป็นหลัก"],
+    ["Oligodendroglioma","supratentorial, cortical-based"]],
+ ap:"Adult infratentorial: Metastases ++++ → Hemangioblastoma"},
+{p:"p1",t:"Age",q:"The most common <b>primary intra-axial</b> tumor of the posterior fossa in adults is:",
+ o:[["Hemangioblastoma","Uncommon tumor แต่เป็น most common primary intra-axial infratentorial tumor ใน adult"],
+    ["Medulloblastoma","pediatric"],
+    ["Ependymoma","พบได้ แต่ไม่ใช่คำตอบในตาราง adult"],
+    ["Glioblastoma","supratentorial เป็นหลัก"]],
+ ap:"Adult infratentorial table: Metastases ++++, Hemangioblastoma"},
+{p:"p1",t:"Age",q:"Where are most pediatric brain tumors located?",
+ o:[["Infratentorial","Children: most tumors อยู่ infratentorial (posterior fossa)"],
+    ["Supratentorial cortex","ไม่ใช่ส่วนใหญ่"],
+    ["Extra-axial convexity","pattern ของ meningioma ใน adult"],
+    ["Skull base","ไม่ใช่ตำแหน่งหลัก"]],
+ ap:"Peds infratentorial: Juvenile pilocytic astro, PNET (medulloblastoma), ependymoma, brainstem astrocytoma | Peds supratentorial: astrocytoma, PXA, PNET, DNET, ganglioglioma"},
+{p:"p1",t:"Age",q:"Which tumors are characteristic under the age of 2?",
+ o:[["Choroid plexus papilloma, anaplastic astrocytoma, teratoma","Specific tumors < 2 ปี: choroid plexus papilloma, anaplastic astrocytoma, teratoma"],
+    ["Meningioma, schwannoma, pituitary adenoma","เป็น adult tumors"],
+    ["Glioblastoma, metastasis, lymphoma","เป็น older adult tumors"],
+    ["Hemangioblastoma, chordoma, colloid cyst","young–middle adult"]],
+ ap:"Age chart: CPP/teratoma (infant) → medullo, ependymoma, craniopharyngioma (1st decade) → colloid cyst, hemangioblastoma (20–40) → meningioma, mets, GBM (older)"},
+{p:"p1",t:"Age",q:"Metastases are very rare in the first decade. When they do occur, the most frequent primary is:",
+ o:[["Neuroblastoma","ตามบทความ: metastases ในเด็กส่วนใหญ่มาจาก neuroblastoma"],
+    ["Lung carcinoma","adult primary"],
+    ["Melanoma","adult primary"],
+    ["Breast carcinoma","adult primary"]],
+ ap:"1st decade: medulloblastoma, astrocytoma, ependymoma, craniopharyngioma — mets rare"},
+{p:"p1",t:"Effect",q:"Why do primary brain tumors often show <b>less mass effect than expected for their size</b>?",
+ o:[["Infiltrative growth along brain tissue","Primary (glial) tumors infiltrate → mass effect น้อยเทียบกับขนาด"],
+    ["They lack a blood-brain barrier","อธิบาย enhancement ของ extra-axial tumors ไม่ใช่ mass effect"],
+    ["They are usually calcified","calcification ไม่ได้ลด mass effect"],
+    ["They are always low grade","GBM ก็ infiltrative ได้"]],
+ ap:"Effect on surroundings: <b>Infiltrative</b> (glioma) = little mass effect | <b>Expansive</b> (metastasis, meningioma, schwannoma) = more mass effect"},
+{p:"p1",t:"Effect",q:"Which lesions typically show <b>more</b> mass effect due to expansive growth?",
+ o:[["Metastases and extra-axial tumors (meningioma, schwannoma)","Expansive growth → mass effect มาก"],
+    ["Low-grade astrocytoma","infiltrative, mass effect น้อย"],
+    ["Gliomatosis cerebri","diffuse infiltrative"],
+    ["Oligodendroglioma","infiltrating tumor, limited mass effect"]],
+ ap:"Large tumor + minimal mass effect → คิด infiltrating glioma"},
+{p:"p1",t:"Location",q:"In an adult, an <b>intra-axial</b> tumor is a metastasis or astrocytoma in about what percentage of cases?",
+ o:[["75%","Adult intra-axial = metastasis หรือ astrocytoma ~75%"],
+    ["25%","ต่ำเกินไป"],
+    ["50%","50% คือ mets ทั้งหมดใน adult CNS lesions"],
+    ["95%","สูงเกินไป"]],
+ ap:"Intra-axial adult → Met / Astrocytoma | Extra-axial → Meningioma / Schwannoma (80%)"},
+
+// ===================== p2 : LOCATION & SPREAD =====================
+{p:"p2",t:"Intra vs Extra",q:"Which finding indicates an <b>INTRA-axial</b> location?",
+ o:[["Gray matter on both sides of (surrounding) the lesion","ถ้า extra-axial gray matter ต้องถูก<b>ดันออกไป</b> ไม่ใช่ล้อมรอบ lesion"],
+    ["CSF cleft between mass and brain","sign of extra-axial"],
+    ["Displaced subarachnoid vessels","sign of extra-axial"],
+    ["Broad dural base","sign of extra-axial"]],
+ ap:"Signs of extra-axial: CSF cleft, displaced subarachnoid vessels, cortical gray between mass & WM, displaced/expanded subarachnoid space, broad dural base, bony reaction"},
+{p:"p2",t:"Intra vs Extra",q:"Cortical gray matter located <b>between the mass and the white matter</b> indicates:",
+ o:[["Extra-axial location","Mass อยู่นอกสมอง ดัน cortex เข้าไป → gray matter คั่นระหว่าง mass กับ white matter"],
+    ["Intra-axial location","ถ้า intra-axial mass จะอยู่ใน white matter หรือมี gray matter ล้อมรอบ"],
+    ["Cortical-based tumor","cortical-based tumor อยู่ใน gray matter เอง"],
+    ["Subarachnoid seeding","ไม่เกี่ยว"]],
+ ap:"Schwannoma CPA example: CSF cleft + displaced vessels + gray between lesion & WM + widened subarachnoid space"},
+{p:"p2",t:"Intra vs Extra",q:"About 80% of extra-axial lesions are:",
+ o:[["Meningioma or schwannoma","Extra-axial lesion ไม่ใช่ brain tumor แท้ แต่มาจาก lining/structure รอบสมอง — 80% = meningioma/schwannoma"],
+    ["Metastasis or astrocytoma","คู่นี้คือ adult intra-axial (75%)"],
+    ["Epidermoid or arachnoid cyst","พบได้ แต่ส่วนน้อย"],
+    ["Chordoma or chondrosarcoma","skull base bone tumors"]],
+ ap:"Step 2: Extra-axial? → think meningioma/schwannoma first"},
+{p:"p2",t:"Intra vs Extra",q:"In the cerebellopontine angle, what percentage of extra-axial tumors are schwannomas?",
+ o:[["90%","CPA region: 90% ของ extra-axial tumors = schwannoma"],
+    ["50%","ต่ำเกินไป"],
+    ["25%","ต่ำเกินไป"],
+    ["10%","ต่ำเกินไป"]],
+ ap:"CPA DDx: Schwannoma, Meningioma, Epidermoid, Arachnoid cyst, Paraganglioma, Metastasis"},
+{p:"p2",t:"Intra vs Extra",q:"A dural tail with hyperostosis of adjacent bone and homogeneous enhancement is typical of:",
+ o:[["Meningioma","Broad dural base + dural tail + hyperostosis + homogeneous enhancement = meningioma"],
+    ["Glioblastoma","intra-axial, patchy/ring enhancement"],
+    ["Low-grade astrocytoma","no enhancement"],
+    ["Epidermoid","no enhancement, DWI restriction"]],
+ ap:"Extra-axial tumors ไม่มี BBB → most enhance homogeneously; dural tail พบใน extra-axial tumor อื่นได้แต่น้อยกว่า"},
+{p:"p2",t:"Intra vs Extra",q:"Bony changes as a sign of extra-axial origin: which tumors cause <b>primary</b> bone involvement (arise from bone)?",
+ o:[["Chordoma, chondrosarcoma, metastasis","Bone tumors เอง; ส่วน meningioma ทำให้เกิด bony change แบบ <b>secondary</b> (hyperostosis)"],
+    ["Meningioma, schwannoma","bony change แบบ secondary (hyperostosis / canal widening)"],
+    ["Oligodendroglioma, ganglioglioma","intra-axial cortical tumors"],
+    ["Lymphoma, germinoma","ไม่ใช่ bone tumors"]],
+ ap:"Bony reaction = extra-axial sign: primary (chordoma, chondrosarcoma, mets) vs secondary (meningioma hyperostosis)"},
+{p:"p2",t:"Intra vs Extra",q:"A falcine mass, hypointense on T2 with adjacent edema, was presumed to be a meningioma. Gray matter is seen on its anteromedial and posteromedial sides. The final diagnosis was:",
+ o:[["Melanoma metastasis (intra-axial)","Gray matter ล้อม lesion → intra-axial; T2 dark จาก melanin → melanoma met"],
+    ["Falcine meningioma","ถ้า extra-axial gray matter ต้องถูกดันออก"],
+    ["Schwannoma","ไม่เกิดที่ falx"],
+    ["Epidermoid","T2 bright, DWI restriction"]],
+ ap:"บางครั้งแยก intra/extra ยาก → ใช้ multiplanar imaging และดูความสัมพันธ์กับ gray matter"},
+{p:"p2",t:"Local spread",q:"Astrocytomas spread along which path, making the tumor larger than seen on MR?",
+ o:[["White matter tracts (not respecting lobar boundaries)","Infiltrative growth ตาม white matter tracts → tumor จริงใหญ่กว่าที่เห็นบน MR"],
+    ["Subarachnoid space only","pattern ของ seeding"],
+    ["Along the dura","pattern ของ meningioma"],
+    ["Through the foramina of the 4th ventricle","pattern ของ ependymoma"]],
+ ap:"Local spread: Astrocytoma → WM tracts | Ependymoma (4th V) → Magendie/Luschka | Oligodendroglioma → cortex"},
+{p:"p2",t:"Local spread",q:"A child's 4th ventricle tumor extends into the cisterna magna/foramen magnum and to the cerebellopontine angle. Most typical tumor:",
+ o:[["Ependymoma","4th ventricle ependymoma ในเด็ก: ผ่าน foramen of Magendie → cisterna magna และ foramina of Luschka → CPA ('plastic tumor')"],
+    ["Pilocytic astrocytoma","cerebellar hemisphere cyst + mural nodule; ไม่ squeeze ผ่าน foramina"],
+    ["Medulloblastoma","vermis/roof of 4th V, hyperdense, seeding — แต่การยื่นผ่าน foramina เป็นลักษณะ ependymoma"],
+    ["Hemangioblastoma","adult tumor"]],
+ ap:"Ependymoma extension: prepontine area + foramen magnum (figure in article)"},
+{p:"p2",t:"Local spread",q:"Which tumor typically shows extension to the <b>cortex</b>?",
+ o:[["Oligodendroglioma","Oligodendroglioma: extension to cortex + calcification = typical"],
+    ["Meningioma","extra-axial, ไม่ใช่ intra-axial extension"],
+    ["Lymphoma","periventricular / near midline"],
+    ["Medulloblastoma","posterior fossa"]],
+ ap:"Cortical-based tumors: oligodendroglioma, ganglioglioma, DNET"},
+{p:"p2",t:"Seeding",q:"Which tumor is <b>NOT</b> listed among tumors showing subarachnoid seeding?",
+ o:[["Meningioma","Seeding list: PNET (medulloblastoma, pineoblastoma), ependymoma, GBM, lymphoma, oligodendroglioma, choroid plexus papilloma"],
+    ["PNET (medulloblastoma)","อยู่ใน list"],
+    ["Choroid plexus papilloma","อยู่ใน list"],
+    ["Lymphoma","อยู่ใน list"]],
+ ap:"Seeding tumors → ต้อง image ทั้ง brain และ spinal cord (drop mets)"},
+{p:"p2",t:"Extent",q:"A homogeneously enhancing cavernous sinus meningioma with a broad dural tail is seen in a patient with multiple cranial nerve palsies. Main lesson from this case?",
+ o:[["Review all images to define the true extent (pterygopalatine fossa, orbit, middle cranial fossa)","บทบาทสำคัญของ imaging คือ <b>extent</b>; ในเคสนี้ tumor ลามไป pterygopalatine fossa, orbit และ middle cranial fossa"],
+    ["Cavernous sinus meningiomas never extend beyond the sinus","ผิด"],
+    ["Homogeneous enhancement excludes meningioma","ผิด — homogeneous typical"],
+    ["CT is never needed","ผิด"]],
+ ap:"หลังได้ diagnosis แล้ว อย่าหยุด → ประเมิน extent และ effect on surroundings"},
+{p:"p2",t:"Midline",q:"Glioblastoma crosses the midline mainly via:",
+ o:[["The corpus callosum white matter tracts","GBM infiltrate ผ่าน corpus callosum → 'butterfly glioma'"],
+    ["The subarachnoid space","pattern ของ epidermoid"],
+    ["The meninges","pattern ของ meningioma"],
+    ["The ventricles","ไม่ใช่ทางหลัก"]],
+ ap:"Midline crossing: GBM, radiation necrosis, meningioma, lymphoma, epidermoid, MS"},
+{p:"p2",t:"Midline",q:"An <b>epidermoid</b> crosses the midline via:",
+ o:[["The subarachnoid space","Epidermoid ค่อยๆ แทรกตาม subarachnoid space/cisterns ข้ามไปอีกข้าง"],
+    ["The corpus callosum","GBM"],
+    ["The dura/meninges","meningioma"],
+    ["Hematogenous spread","ไม่ใช่"]],
+ ap:"Midline-crossing list (6): GBM, radiation necrosis, meningioma, lymphoma, epidermoid, MS"},
+{p:"p2",t:"Midline",q:"Which non-neoplastic process can cross the midline and mimic recurrent GBM?",
+ o:[["Radiation necrosis","Radiation necrosis looks like recurrent GBM and can cross midline"],
+    ["Arachnoid cyst","ไม่ใช่"],
+    ["Colloid cyst","ไม่ใช่"],
+    ["Cavernous malformation","ไม่ใช่"]],
+ ap:"Radiation necrosis: patchy enhancement + can cross midline → DDx recurrent GBM (perfusion ช่วยแยก)"},
+{p:"p2",t:"Midline",q:"Which tumor is typically located <b>near the midline</b> (periventricular/corpus callosum)?",
+ o:[["Primary CNS lymphoma","Lymphoma is usually located near the midline; homogeneous vivid enhancement"],
+    ["Oligodendroglioma","cortical"],
+    ["Chondrosarcoma","off-midline skull base"],
+    ["Schwannoma","CPA"]],
+ ap:"Midline/corpus callosum mass DDx: GBM, lymphoma, MS (tumefactive)"},
+{p:"p2",t:"Multifocal",q:"Multiple brain tumors usually indicate:",
+ o:[["Metastatic disease","Multiple tumors → think metastases first"],
+    ["Low-grade astrocytoma","single region"],
+    ["Ganglioglioma","single"],
+    ["Pilocytic astrocytoma","single"]],
+ ap:"Multifocal primary: lymphoma, multicentric GBM, gliomatosis cerebri | Seeding: medullo, ependymoma, GBM, oligo | Phakomatoses | Non-tumor: SVD, septic emboli/abscess, MS"},
+{p:"p2",t:"Multifocal",q:"Which <b>primary</b> brain tumors can be multifocal?",
+ o:[["Lymphoma, multicentric glioblastoma, gliomatosis cerebri","ตามบทความ: primary tumors ส่วนใหญ่ single region ยกเว้น 3 ตัวนี้"],
+    ["Pilocytic astrocytoma, ganglioglioma, DNET","มักเป็น solitary"],
+    ["Colloid cyst, Rathke cyst, arachnoid cyst","ไม่ใช่ tumor ส่วนใหญ่ และ single"],
+    ["Chordoma, chondrosarcoma, paraganglioma","skull base single lesions"]],
+ ap:"Solitary vs Multiple step: multiple → mets > lymphoma/multicentric GBM/gliomatosis > phakomatosis > non-tumor"},
+{p:"p2",t:"Multifocal",q:"Multiple meningiomas and a schwannoma in one patient suggest:",
+ o:[["Neurofibromatosis type II","NF2: meningiomas, (bilateral vestibular) schwannomas, ependymomas, choroid plexus papillomas"],
+    ["Neurofibromatosis type I","optic glioma, astrocytoma"],
+    ["Tuberous sclerosis","tubers, giant cell astrocytoma"],
+    ["von Hippel-Lindau","hemangioblastoma"]],
+ ap:"Phakomatoses: NF1 optic glioma/astro | NF2 meningioma, schwannoma, ependymoma, CPP | TS tubers, SEGA, ependymoma | VHL hemangioblastoma"},
+{p:"p2",t:"Multifocal",q:"Multiple hemangioblastomas suggest which syndrome?",
+ o:[["von Hippel-Lindau","VHL → hemangioblastomas"],
+    ["Neurofibromatosis type I","optic glioma"],
+    ["Neurofibromatosis type II","meningioma, schwannoma"],
+    ["Tuberous sclerosis","giant cell astrocytoma"]],
+ ap:"Multiple tumors + young patient → think phakomatosis"},
+{p:"p2",t:"Multifocal",q:"Subependymal tubers and an intraventricular giant cell astrocytoma are features of:",
+ o:[["Tuberous sclerosis","TS: subependymal tubers, intraventricular giant cell astrocytoma, ependymomas"],
+    ["Neurofibromatosis type I","optic glioma, astrocytoma"],
+    ["von Hippel-Lindau","hemangioblastoma"],
+    ["Neurofibromatosis type II","meningioma, schwannoma"]],
+ ap:"Phakomatosis table — จำเป็นคู่"},
+{p:"p2",t:"Multifocal",q:"Optic glioma is associated with:",
+ o:[["Neurofibromatosis type I","NF1: optic gliomas and astrocytomas"],
+    ["Neurofibromatosis type II","meningiomas, schwannomas, ependymomas"],
+    ["Tuberous sclerosis","SEGA"],
+    ["von Hippel-Lindau","hemangioblastoma"]],
+ ap:"NF1 = glioma (optic) | NF2 = MSME (multiple schwannoma, meningioma, ependymoma)"},
+{p:"p2",t:"Cortical",q:"The differential diagnosis of a <b>cortical-based</b> tumor includes:",
+ o:[["Oligodendroglioma, ganglioglioma, DNET","Cortical-based tumors (present with complex seizures)"],
+    ["Lymphoma, GBM, metastasis","white matter / periventricular / GM-WM junction"],
+    ["Meningioma, schwannoma, epidermoid","extra-axial"],
+    ["Medulloblastoma, ependymoma, pilocytic astrocytoma","posterior fossa pediatric"]],
+ ap:"Most intra-axial tumors = white matter; cortical tumor → Oligo / Ganglioglioma / DNET; mimics: cerebritis, HSV, infarct, post-ictal"},
+{p:"p2",t:"Cortical",q:"Patients with a cortically based tumor usually present with:",
+ o:[["Complex seizures","Cortical involvement → seizure (complex partial)"],
+    ["Hydrocephalus","pattern ของ intraventricular / posterior fossa tumors"],
+    ["Upward gaze palsy","pineal region (Parinaud)"],
+    ["Hearing loss","CPA"]],
+ ap:"Clinical clue + location: seizure → cortex; gaze palsy → pineal; hearing loss → CPA; visual loss → sella"},
+{p:"p2",t:"Cortical",q:"Which is a <b>non-tumorous</b> mimic of a cortical-based tumor?",
+ o:[["Herpes simplex encephalitis","Mimics: cerebritis, HSV encephalitis, infarction, post-ictal change"],
+    ["DNET","true tumor"],
+    ["Ganglioglioma","true tumor"],
+    ["Oligodendroglioma","true tumor"]],
+ ap:"Always ask: Pseudotumor? — especially for cortical/temporal lesions"},
+{p:"p2",t:"Cortical",q:"A DNET is best described as:",
+ o:[["A rare benign neoplasm, usually cortical and temporal","DNET: rare benign, cortical + temporal location, seizures"],
+    ["A high-grade periventricular tumor","ผิด"],
+    ["An extra-axial dural-based tumor","ผิด"],
+    ["A posterior fossa tumor of infancy","ผิด"]],
+ ap:"Cortical-based triad: oligodendroglioma, ganglioglioma, DNET"},
+
+// ===================== p3 : CT / MR CHARACTERISTICS =====================
+{p:"p3",t:"Fat",q:"Fat in an intracranial lesion appears as:",
+ o:[["Low density on CT (≈ −100 HU), high signal on T1WI and T2WI","Fat: CT −100 HU; MR high T1 + high T2; ยืนยันด้วย fat-sat หรือ chemical shift artefact"],
+    ["High density on CT, low on T1WI","pattern ของ calcification"],
+    ["Low density on CT, low on T1WI","pattern ของ CSF/cyst"],
+    ["High density on CT, high on T1WI","pattern ของ subacute blood"]],
+ ap:"High T1 → ใช้ fat suppression แยก fat จาก subacute hematoma, melanin, slow flow"},
+{p:"p3",t:"Fat",q:"When you see high signal on T1WI, which artefact indicates the presence of fat?",
+ o:[["Chemical shift artefact (in the frequency-encoding direction)","Alternating bright/dark bands ที่ขอบ lesion เฉพาะ frequency-encoding direction"],
+    ["Susceptibility blooming","บอก blood products / calcium"],
+    ["Motion artefact in phase direction","ไม่จำเพาะ"],
+    ["Flow-related enhancement","บอก slow flow"]],
+ ap:"High T1 → ถามเสมอ: fat? (chemical shift / fat-sat) blood? melanin? protein? flow?"},
+{p:"p3",t:"Fat",q:"Fat within an intracranial lesion is seen in:",
+ o:[["Lipoma, dermoid, teratoma","Fat-containing lesions = lipoma, dermoid cyst, teratoma"],
+    ["Epidermoid, arachnoid cyst, colloid cyst","ไม่มี fat"],
+    ["Meningioma, schwannoma, chordoma","ไม่มี fat"],
+    ["Lymphoma, germinoma, PNET","hypercellular"]],
+ ap:"Ruptured dermoid: fat droplets high T1 ใน subarachnoid space/ventricles + low density on CT"},
+{p:"p3",t:"Density",q:"Which tumors are typically <b>hyperdense</b> on non-contrast CT?",
+ o:[["Lymphoma, colloid cyst, medulloblastoma (PNET-MB)","Hyperdense: hypercellular (lymphoma, PNET) หรือ proteinaceous (colloid cyst)"],
+    ["Low-grade astrocytoma, epidermoid, arachnoid cyst","hypodense"],
+    ["Lipoma, dermoid, teratoma","fat = hypodense"],
+    ["Pilocytic astrocytoma, hemangioblastoma, DNET","cystic/hypodense"]],
+ ap:"Hyperdense + T2 dark = hypercellular (high N/C ratio) → lymphoma / PNET"},
+{p:"p3",t:"Calcification",q:"A calcified intra-axial tumor is found. Statistically, which tumor is <b>more likely</b>?",
+ o:[["Astrocytoma","Oligo calcify ~90% แต่ astrocytoma (Ca ~20%) พบบ่อยกว่ามาก → calcified intra-axial tumor มีโอกาสเป็น astrocytoma มากกว่า"],
+    ["Oligodendroglioma","calcify บ่อยสุด แต่ prevalence ต่ำกว่า"],
+    ["Medulloblastoma","ไม่ใช่"],
+    ["Lymphoma","แทบไม่ calcify (untreated)"]],
+ ap:"Calcified intra-axial → 'think oligodendroglioma' แต่ต้องใส่ astrocytoma ใน DDx เสมอ (prevalence)"},
+{p:"p3",t:"Calcification",q:"Which tumor pair has the highest calcification rate (~90%)?",
+ o:[["Oligodendroglioma and craniopharyngioma","Intra-axial: oligo 90% | Extra-axial: craniopharyngioma 90%"],
+    ["Astrocytoma and meningioma","20% และ 25%"],
+    ["Ependymoma and ganglioglioma","50% และ 40%"],
+    ["Choroid plexus papilloma and chordoma","25% และ (variable)"]],
+ ap:"Calcification table: Astro 20%, Oligo 90%, Mets, Ependymoma 50%, CPP 25%, Ganglioglioma 40% | Meningioma 25%, Craniopharyngioma 90%, Chordoma, Chondrosarcoma"},
+{p:"p3",t:"Calcification",q:"Approximately what percentage of ependymomas calcify?",
+ o:[["50%","Ependymoma ~50% calcify"],
+    ["90%","oligo/craniopharyngioma"],
+    ["20%","astrocytoma"],
+    ["40%","ganglioglioma"]],
+ ap:"Posterior fossa child: calcification ช่วยชี้ไป ependymoma"},
+{p:"p3",t:"Calcification",q:"What is the relationship between pineocytoma and pineal calcification?",
+ o:[["Pineocytoma does not calcify itself but 'explodes' pineal gland calcifications peripherally","ต่างจาก germinoma ที่ 'engulfs' calcification (เป็นจุดสอนเปรียบเทียบที่พบบ่อย)"],
+    ["Pineocytoma always has central dense calcification","ผิด"],
+    ["Pineocytoma never coexists with calcification","ผิด"],
+    ["Pineocytoma calcifies only after radiation","ผิด"]],
+ ap:"Pineal region: ดู pattern ของ Ca + age/sex + enhancement"},
+{p:"p3",t:"Calcification",q:"A calcified suprasellar mass causes obstructive hydrocephalus in a child. Most likely diagnosis:",
+ o:[["Craniopharyngioma","Suprasellar + calcified (90%) + cystic + child → craniopharyngioma (จาก Rathke cleft remnant)"],
+    ["Pituitary macroadenoma","ไม่ค่อย calcify, adult"],
+    ["Meningioma","adult, dural base"],
+    ["Germinoma","pineal/suprasellar แต่ Ca ไม่ใช่ลักษณะเด่นแบบนี้"]],
+ ap:"Craniopharyngioma: slow-growing extra-axial squamous epithelial, Ca + cyst + enhancing solid/rim; peak in children + 2nd small peak older adults"},
+{p:"p3",t:"Calcification",q:"Why can CT be essential even after MRI shows a sellar meningioma?",
+ o:[["Dense calcification may be missed on MR but changes surgical planning","Case: booked for decompression; CT showed densely calcified tumor → resect โดยไม่เสีย vision ไม่ได้"],
+    ["CT shows the dural tail better","ไม่ใช่"],
+    ["CT is better for enhancement","ไม่ใช่"],
+    ["MR cannot show the sella","ไม่ใช่"]],
+ ap:"Calcification: CT >> MR (small Ca ของ oligo ก็เห็นบน CT แต่ไม่เห็นบน MR)"},
+{p:"p3",t:"Cyst",q:"Which feature favors a true cyst over tumor necrosis?",
+ o:[["Content isointense to CSF on T1, T2 and FLAIR","Tumor necrosis ไม่เคย isointense กับ CSF ทุก sequence"],
+    ["Thick irregular enhancing wall","favor necrotic tumor (เช่น GBM)"],
+    ["Patchy internal enhancement","tumor"],
+    ["Low signal on FLAIR with surrounding edema","edema → tumor/infection"]],
+ ap:"Cyst checklist: morphology, fluid-fluid level, CSF-isointense T1/T2/FLAIR, DWI (restriction → epidermoid/abscess)"},
+{p:"p3",t:"Cyst",q:"Which cystic lesion is isointense to CSF on <b>all</b> sequences?",
+ o:[["Arachnoid cyst","Arachnoid cyst = CSF ทุก sequence, no enhancement, no DWI restriction"],
+    ["Epidermoid","FLAIR ไม่ suppress เต็มที่ + DWI restriction"],
+    ["Dermoid","fat signal"],
+    ["Colloid cyst","T1 bright/T2 dark ได้จาก protein/cholesterol"]],
+ ap:"Cystic mimics: epidermoid, dermoid, arachnoid, neuroenteric, neuroglial cyst, enlarged Virchow-Robin spaces"},
+{p:"p3",t:"Cyst",q:"Which is listed as a cystic lesion that can <b>simulate</b> a CNS tumor?",
+ o:[["Enlarged Virchow-Robin perivascular spaces","Mimics: epidermoid, dermoid, arachnoid, neuroenteric, neuroglial cysts และ enlarged VR spaces"],
+    ["Glioblastoma with central necrosis","เป็น tumor จริง"],
+    ["Hemangioblastoma","tumor จริง (cyst + nodule)"],
+    ["Pilocytic astrocytoma","tumor จริง"]],
+ ap:"Cyst-like lesion → ก่อนเรียก tumor ให้เช็ค CSF isointensity + DWI"},
+{p:"p3",t:"T1 bright",q:"A sellar mass in a patient with apoplexy shows high signal on T1WI. Cause of the high signal:",
+ o:[["Hemorrhage (methemoglobin) in a pituitary macroadenoma","Methemoglobin → pituitary apoplexy"],
+    ["Melanin","melanoma met"],
+    ["Fat","lipoma/dermoid"],
+    ["Cholesterol","colloid cyst"]],
+ ap:"High T1 table: Methemoglobin (apoplexy, hemorrhagic tumor/met, thrombosed aneurysm) | Protein (neuroenteric, dermoid) | Fat | Cholesterol (colloid) | Melanin | Flow | Paramagnetic cations (Cu, Mn)"},
+{p:"p3",t:"T1 bright",q:"A metastasis that is <b>high on T1WI and low on T2WI</b> without hemorrhage is most likely from:",
+ o:[["Melanoma","Melanin → T1 bright, T2 dark"],
+    ["Lung adenocarcinoma","มัก T1 low/T2 high (mucinous อาจ T2 dark)"],
+    ["Renal cell carcinoma","hemorrhagic ได้ แต่ไม่ใช่ melanin effect"],
+    ["Breast carcinoma","ไม่จำเพาะ"]],
+ ap:"T1 bright + T2 dark → melanin (melanoma) หรือ blood"},
+{p:"p3",t:"T1 bright",q:"The high T1 signal of a colloid cyst is attributed in the table to:",
+ o:[["Cholesterol","High intensity on T1 table: Cholesterol → colloid cyst"],
+    ["Melanin","melanoma"],
+    ["Methemoglobin","hemorrhage"],
+    ["Fat","lipoma/dermoid"]],
+ ap:"Colloid cyst: hyperdense CT + T1 bright + T2 dark (protein) — foramen of Monro"},
+{p:"p3",t:"T1 bright",q:"On post-contrast gradient-echo T1WI, a bright vessel-like signal is seen without a pre-contrast scan. Pitfall?",
+ o:[["Slow flow can be bright on T1 and mimic enhancement","ถ้าทำแค่ enhanced scan: high signal ≠ enhancement เสมอ → ต้องมี pre-contrast T1"],
+    ["Bright signal always means BBB breakdown","ผิด"],
+    ["Gradient echo cannot show flow","ผิด"],
+    ["Calcification is always bright on T1","Ca ส่วนใหญ่ dark; บาง matrix bright ได้"]],
+ ap:"High T1 causes ต้องแยกจาก enhancement: blood, fat, melanin, protein, Ca (บางชนิด), slow flow"},
+{p:"p3",t:"T2 dark",q:"Why are CNS lymphoma and PNET dark on T2WI?",
+ o:[["Hypercellularity with high nuclear-cytoplasmic ratio (low water content)","Dense hypercellular → T2 dark และ hyperdense CT"],
+    ["Hemosiderin deposition","paramagnetic effect — ไม่ใช่เหตุหลัก"],
+    ["Flow voids","pattern ของ hemangioblastoma/AVM"],
+    ["Fat content","fat T2 bright"]],
+ ap:"Low T2 table: Hypercellularity (lymphoma, meningioma, PNET, germinoma, GBM, oligo, mucinous adeno mets) | Ca | Blood | Protein (colloid) | Melanin | Flow void (hemangioblastoma, AVM)"},
+{p:"p3",t:"T2 dark",q:"Which tumor is <b>NOT</b> in the hypercellular (T2-dark) list?",
+ o:[["Pilocytic astrocytoma","Pilocytic = cystic + T2 bright; ไม่อยู่ใน hypercellular list"],
+    ["Germinoma","อยู่ใน list"],
+    ["Meningioma","อยู่ใน list (dense/fibrous)"],
+    ["Mucinous adenocarcinoma metastasis","อยู่ใน list (GI, lung, breast, GU)"]],
+ ap:"Hypercellular T2-dark: Lymphoma, Meningioma, PNET, Germinoma, GBM, Oligodendroglioma, Mucinous mets"},
+{p:"p3",t:"T2 dark",q:"Flow voids within a tumor on T2WI suggest:",
+ o:[["Hemangioblastoma (or a vascular malformation)","Flow voids = vessels → hemangioblastoma; non-tumor: vascular malformation"],
+    ["Epidermoid","ไม่มี flow void"],
+    ["Low-grade astrocytoma","ไม่มี"],
+    ["Colloid cyst","ไม่มี"]],
+ ap:"T2 dark: ถาม 6 ข้อ — cellular? Ca? blood? protein? melanin? flow?"},
+{p:"p3",t:"T2 dark",q:"Why can mucinous metastases be low on T2WI?",
+ o:[["They often contain calcifications (and are hypercellular)","บทความ: mucinous mets มัก T2 low เพราะมี calcification"],
+    ["They contain melanin","melanoma"],
+    ["They contain fat","ไม่ใช่"],
+    ["They always bleed","ไม่ใช่"]],
+ ap:"Mucinous adeno mets: GI, lung, breast, GU"},
+{p:"p3",t:"T2 dark",q:"Meningioma signal on T2WI is best described as:",
+ o:[["Variable – mostly intermediate; high if watery, low if dense/hypercellular or calcified","Meningioma signal varies ตาม water content, cellularity และ Ca"],
+    ["Always very high (CSF-like)","ผิด"],
+    ["Always very low","ผิด"],
+    ["Always identical to fat","ผิด"]],
+ ap:"T2-dark extra-axial mass with dural tail → meningioma (fibrous/calcified)"},
+{p:"p3",t:"DWI",q:"Restricted diffusion is typically seen in:",
+ o:[["Abscess, epidermoid cyst, acute infarction","Abscess (viscous pus), epidermoid, acute infarct (cytotoxic edema)"],
+    ["Most necrotic tumors","ส่วนใหญ่ no restriction แม้ใน necrotic/cystic part"],
+    ["Arachnoid cyst","no restriction"],
+    ["Low-grade astrocytoma","no restriction"]],
+ ap:"DWI bright: abscess / epidermoid / acute infarct (+ hypercellular tumor เช่น lymphoma ในความรู้ทั่วไป)"},
+{p:"p3",t:"DWI",q:"Two ring-enhancing lesions: one has bright DWI in the center, the other dark central DWI. Best interpretation:",
+ o:[["Bright center = abscess; dark center = necrotic metastasis (e.g., lung)","Pus viscous → restriction; tumor necrosis → no restriction"],
+    ["Bright center = metastasis; dark center = abscess","กลับกัน"],
+    ["Both are abscesses","ไม่ใช่"],
+    ["DWI cannot separate them","DWI เป็นตัวแยกหลัก"]],
+ ap:"Ring-enhancing lesion → DWI ทุกครั้ง (abscess vs met vs GBM)"},
+{p:"p3",t:"DWI",q:"Restricted diffusion in a cerebral abscess is probably due to:",
+ o:[["Viscosity of pus","บทความ: diffusion restricted จาก viscosity ของ pus"],
+    ["Cytotoxic edema","สาเหตุใน acute infarct"],
+    ["Calcification","ไม่ใช่"],
+    ["Hemosiderin","ไม่ใช่"]],
+ ap:"Abscess mimics metastasis → DWI + clinical"},
+{p:"p3",t:"Perfusion",q:"Which statement about perfusion imaging in brain tumors is correct?",
+ o:[["Perfusion reflects tumor vascularity and correlates better with grade than contrast enhancement","Perfusion ไม่ขึ้นกับ BBB breakdown แต่สะท้อน angiogenesis → correlate กับ grade ดีกว่า enhancement"],
+    ["Perfusion depends entirely on BBB breakdown","ผิด — enhancement ต่างหากที่ขึ้นกับ BBB"],
+    ["Perfusion cannot help with grading","ผิด"],
+    ["Perfusion and enhancement are always identical","ผิด"]],
+ ap:"Grade: Perfusion (rCBV) > Enhancement; ช่วยแยก recurrence vs radiation necrosis ได้"},
+
+// ===================== p4 : ENHANCEMENT =====================
+{p:"p4",t:"BBB",q:"Why do extra-axial tumors like meningioma and schwannoma enhance?",
+ o:[["They are not derived from brain cells and have no blood-brain barrier","Extra-axial ไม่มี BBB → enhance (ส่วนใหญ่ homogeneous)"],
+    ["They are always high grade","ไม่ใช่ — ส่วนใหญ่ benign"],
+    ["They are calcified","ไม่เกี่ยว"],
+    ["They have restricted diffusion","ไม่เกี่ยว"]],
+ ap:"Enhancement = BBB disruption (intra-axial) หรือ no BBB (extra-axial, pituitary, pineal, choroid plexus)"},
+{p:"p4",t:"BBB",q:"Which regions normally have <b>no</b> blood-brain barrier?",
+ o:[["Pituitary, pineal and choroid plexus regions","→ tumors ในบริเวณนี้ enhance (เช่น germinoma homogeneous)"],
+    ["Corpus callosum and internal capsule","มี BBB"],
+    ["Cerebellar hemispheres","มี BBB"],
+    ["Basal ganglia","มี BBB"]],
+ ap:"Pineal region tumor + homogeneous enhancement = expected"},
+{p:"p4",t:"BBB",q:"Which non-tumoral lesions enhance by breaking down the BBB and can simulate tumor?",
+ o:[["Infection, demyelination (MS), infarction","Contrast enhancement table: non-tumoral = infection, abscess, MS, infarction"],
+    ["Arachnoid cyst, epidermoid, dermoid","no enhancement"],
+    ["Lipoma and chronic infarct","no enhancement"],
+    ["Normal cortex","no enhancement"]],
+ ap:"Enhancing lesion list: extra-axial tumors, high-grade glioma, ganglioglioma/pilocytic, lymphoma, mets, non-tumoral (infection, abscess, MS, infarct)"},
+{p:"p4",t:"Grade",q:"In gliomas, enhancement usually indicates:",
+ o:[["Higher grade of malignancy","Glioma: enhance → higher grade; LGG เริ่ม enhance ใน follow-up = malignant transformation"],
+    ["Benign course","ผิด"],
+    ["Calcification","ไม่เกี่ยว"],
+    ["Extra-axial origin","ไม่เกี่ยว"]],
+ ap:"Glioma follow-up: new enhancement → malignant transformation"},
+{p:"p4",t:"Grade",q:"Which <b>low-grade</b> tumors enhance vividly (exceptions to the glioma rule)?",
+ o:[["Ganglioglioma and pilocytic astrocytoma","Low-grade แต่ enhance vividly"],
+    ["Glioblastoma and anaplastic astrocytoma","high grade"],
+    ["Low-grade fibrillary astrocytoma and DNET","มัก non-enhancing"],
+    ["Epidermoid and arachnoid cyst","no enhancement"]],
+ ap:"Exceptions to 'enhancement = high grade': ganglioglioma, pilocytic astrocytoma"},
+{p:"p4",t:"Extent",q:"In infiltrating gliomas, where can tumor cells be found?",
+ o:[["Beyond the enhancing margin, beyond any MR signal change and even beyond the edema","Tumor cells blend กับ normal brain ที่ BBB ยัง intact"],
+    ["Only within the enhancing rim","ผิด"],
+    ["Only within the FLAIR abnormality","ผิด — เกิน edema ได้"],
+    ["Only in the necrotic center","ผิด"]],
+ ap:"Contrast ไม่แสดง full extent ของ infiltrating glioma"},
+{p:"p4",t:"Technique",q:"Optimal timing of gadolinium for interstitial tumor enhancement:",
+ o:[["Give contrast at the start; acquire enhanced T1WI at the end (≈30 min optimal)","ยิ่งรอนาน interstitial enhancement ยิ่งดี"],
+    ["Acquire immediately (<30 s) after injection","ไม่ optimal สำหรับ interstitial enhancement"],
+    ["Wait 24 hours","นานเกินไป"],
+    ["Timing has no effect","ผิด"]],
+ ap:"Protocol tip: contrast early, post-contrast T1 last"},
+{p:"p4",t:"Pattern",q:"Which lesions show <b>no</b> enhancement?",
+ o:[["Low-grade astrocytoma, dermoid, epidermoid, arachnoid cyst","No enhancement list"],
+    ["Meningioma, schwannoma, lymphoma","homogeneous"],
+    ["GBM, oligodendroglioma, radiation necrosis","patchy"],
+    ["Abscess, metastasis, MS","ring"]],
+ ap:"Enhancement patterns: None / Homogeneous / Patchy / Ring"},
+{p:"p4",t:"Pattern",q:"Which tumor does <b>NOT</b> typically show homogeneous enhancement?",
+ o:[["Glioblastoma","GBM = patchy / ring (heterogeneous)"],
+    ["Germinoma","homogeneous (pineal, no BBB)"],
+    ["Pituitary macroadenoma","homogeneous"],
+    ["Schwannoma","homogeneous"]],
+ ap:"Homogeneous: mets, lymphoma, germinoma/pineal tumors, macroadenoma, pilocytic & hemangioblastoma (solid part), ganglioglioma, meningioma, schwannoma"},
+{p:"p4",t:"Pattern",q:"In pilocytic astrocytoma and hemangioblastoma, homogeneous enhancement applies to:",
+ o:[["Only the solid component (mural nodule)","Cyst + enhancing nodule; homogeneous เฉพาะ solid part"],
+    ["The cyst wall only","ไม่ใช่"],
+    ["The entire cyst content","cyst content ไม่ enhance"],
+    ["Neither enhances","ผิด"]],
+ ap:"Cyst + mural nodule: peds → pilocytic; adult → hemangioblastoma"},
+{p:"p4",t:"Pattern",q:"<b>Patchy</b> enhancement is seen in:",
+ o:[["Metastasis, oligodendroglioma, GBM, radiation necrosis","Patchy list"],
+    ["Meningioma, schwannoma, macroadenoma","homogeneous"],
+    ["Dermoid, epidermoid, arachnoid cyst","none"],
+    ["Pilocytic astrocytoma nodule only","homogeneous solid part"]],
+ ap:"Large hemispheric tumor + little mass effect + heterogeneous T2/FLAIR + patchy enhancement → GBM"},
+{p:"p4",t:"Pattern",q:"Which lesion is <b>NOT</b> in the ring-enhancement list?",
+ o:[["Meningioma","Ring: metastasis, GBM, abscess/infection, MS, chronic hematoma"],
+    ["Abscess","in list"],
+    ["Chronic hematoma","in list"],
+    ["Multiple sclerosis","in list (incomplete ring)"]],
+ ap:"Ring-enhancing → DWI: abscess restrict; met/GBM no; MS open ring"},
+{p:"p4",t:"Leptomeningeal",q:"Leptomeningeal metastases are usually:",
+ o:[["Not visible without intravenous contrast","Enhancement along brainstem, cerebellar folia, cranial nerves (เช่น CN V)"],
+    ["Best seen on non-contrast T1","ผิด"],
+    ["Always calcified","ผิด"],
+    ["Always DWI bright","ผิด"]],
+ ap:"Gadolinium เพิ่ม conspicuity: leptomeningeal mets, small meningiomas/schwannomas ใน NF2"},
+{p:"p4",t:"Leptomeningeal",q:"In the NF2 example, what is the value of gadolinium?",
+ o:[["Improved conspicuity – meningiomas and schwannoma become easily seen","Gd → small extra-axial tumors เห็นชัด"],
+    ["It differentiates fat from blood","fat-sat ต่างหาก"],
+    ["It measures perfusion only","ไม่ใช่"],
+    ["It shows calcification","CT ต่างหาก"]],
+ ap:"Suspected NF2 / mets → post-contrast เสมอ"},
+
+// ===================== p5 : REGION DDx =====================
+{p:"p5",t:"Skull base",q:"Classic location distinction at the skull base:",
+ o:[["Chordoma – midline (clivus); chondrosarcoma – off-midline","Exceptions มีได้แต่ rare"],
+    ["Chordoma – off-midline; chondrosarcoma – midline","กลับกัน"],
+    ["Both always midline","ผิด"],
+    ["Both always in the CPA","ผิด"]],
+ ap:"Skull base table: chordoma, chondrosarcoma, esthesioneuroblastoma, lymphoma, metastases, myeloma, paraganglioma, sinonasal carcinoma"},
+{p:"p5",t:"Skull base",q:"Midline tumor arising from the clivus: DDx in the article includes chordoma plus:",
+ o:[["Metastasis and chondrosarcoma","Midline clivus → chordoma; DDx metastasis, chondrosarcoma"],
+    ["Epidermoid and arachnoid cyst","ไม่ใช่"],
+    ["Germinoma and pineocytoma","pineal"],
+    ["Ganglioglioma and DNET","cortical"]],
+ ap:"Off-midline skull base → chondrosarcoma; DDx metastasis, paraganglioma"},
+{p:"p5",t:"Skull base",q:"Normal clivus on T1WI appears:",
+ o:[["Bright, due to fatty bone marrow","→ 'Black clivus' on T1 = marrow replacement/sclerosis"],
+    ["Dark, due to cortical bone","ผิด"],
+    ["Isointense to CSF","ผิด"],
+    ["It is invisible on MR","ผิด"]],
+ ap:"Black clivus + sclerotic clivus on CT + mass anterior to clivus → nasopharyngeal carcinoma intracranial extension"},
+{p:"p5",t:"Skull base",q:"Which tumor is <b>NOT</b> in the common skull base tumor table?",
+ o:[["Ependymoma","ependymoma = ventricular/posterior fossa"],
+    ["Esthesioneuroblastoma","in table"],
+    ["Myeloma","in table"],
+    ["Paraganglioma","in table"]],
+ ap:"Skull base tumors arise from extracranial structures (sinonasal) or skull base itself (chordoma, chondrosarcoma, fibrous dysplasia)"},
+{p:"p5",t:"Sella",q:"In the sellar/parasellar region, which lesion must <b>always</b> be kept in the differential?",
+ o:[["Aneurysm","Biopsy aneurysm = disaster → always consider aneurysm"],
+    ["Medulloblastoma","posterior fossa"],
+    ["DNET","cortical"],
+    ["Ependymoma","ventricular"]],
+ ap:"Sella table: pituitary adenoma, craniopharyngioma, meningioma, Rathke cyst, chiasmatic glioma, dermoid, epidermoid, germinoma, schwannoma, metastasis (+ aneurysm!)"},
+{p:"p5",t:"Sella",q:"A suprasellar mass with a <b>normal pituitary gland displaced inferiorly</b>. What does this exclude?",
+ o:[["Pituitary macroadenoma","ถ้าเห็น pituitary ปกติแยกต่างหาก → mass ไม่ได้มาจาก pituitary"],
+    ["Craniopharyngioma","ยังเป็นไปได้ (final dx ในเคส)"],
+    ["Meningioma","ยังเป็น DDx"],
+    ["Astrocytoma (chiasmatic/hypothalamic)","ยังเป็น DDx"]],
+ ap:"Sellar mass: first find the normal pituitary gland"},
+{p:"p5",t:"Sella",q:"Suprasellar mass: calcium on NECT, a non-enhancing T1-hyperintense (cystic) part, enhancing solid parts and hydrocephalus. Diagnosis:",
+ o:[["Craniopharyngioma","Ca + cyst (T1 bright protein/cholesterol) + enhancing solid + hydrocephalus = very specific"],
+    ["Pituitary macroadenoma","Ca rare"],
+    ["Rathke cleft cyst","no solid enhancing component"],
+    ["Germinoma","ไม่ตรง pattern"]],
+ ap:"Suprasellar 'Ca + cyst + solid' = craniopharyngioma"},
+{p:"p5",t:"CPA",q:"Which lesion is <b>NOT</b> in the common CP-angle table?",
+ o:[["Pineocytoma","pineal region"],
+    ["Epidermoid","in table"],
+    ["Paraganglioma","in table"],
+    ["Arachnoid cyst","in table"]],
+ ap:"CPA: Schwannoma (90% of extra-axial), Meningioma, Epidermoid, Arachnoid cyst, Paraganglioma, Metastasis"},
+{p:"p5",t:"CPA",q:"52-year-old with right hearing loss: cystic CPA mass with enhancing septations and enhancement in the internal acoustic canal. Most likely <b>imaging</b> diagnosis?",
+ o:[["Cystic schwannoma","IAC involvement → schwannoma most likely; แต่เคสนี้ pathology = <b>cystic meningioma</b> (uncommon) — จำว่า cystic CPA mass อาจเป็น meningioma"],
+    ["Epidermoid","ไม่ enhance, DWI restriction"],
+    ["Arachnoid cyst","no septal enhancement, CSF-like"],
+    ["Paraganglioma","jugular foramen, flow voids"]],
+ ap:"Cystic CPA lesion: schwannoma > meningioma (atypical cystic)"},
+{p:"p5",t:"Pineal",q:"12-year-old boy with upward gaze paralysis: calcified pineal region tumor with homogeneous enhancement. Most likely:",
+ o:[["Germinoma","Young boy + pineal + gaze palsy (Parinaud) + homogeneous enhancement → germinoma"],
+    ["Meningioma","adult"],
+    ["Pineocytoma","adult; explodes Ca"],
+    ["Ruptured dermoid","fat droplets, no homogeneous solid enhancement"]],
+ ap:"Pineal: Age + sex + enhancement + Ca pattern"},
+{p:"p5",t:"Pineal",q:"Which lesion is <b>NOT</b> in the pineal region table?",
+ o:[["Schwannoma","not listed for pineal"],
+    ["Tectal glioma","in table"],
+    ["PNET (pineoblastoma)","in table"],
+    ["Arachnoid cyst","in table"]],
+ ap:"Pineal: Pineocytoma, Germ cell tumors, PNET, Tectal glioma, Meningioma, Dermoid, Arachnoid cyst"},
+{p:"p5",t:"Ventricle",q:"Which tumor is <b>NOT</b> in the intraventricular tumor table?",
+ o:[["Chordoma","skull base"],
+    ["Central neurocytoma","in table"],
+    ["Subependymoma","in table"],
+    ["Colloid cyst","in table"]],
+ ap:"Intraventricular: Ependymoma, Subependymoma, Choroid plexus papilloma, Central neurocytoma, Colloid cyst, Meningioma, Giant cell astrocytoma"},
+{p:"p5",t:"Ventricle",q:"Calcified tumor in the 3rd ventricle region (article example). Diagnosis:",
+ o:[["Giant cell astrocytoma","Article: tumor 3rd ventricle + calcification → giant cell astrocytoma (TS association)"],
+    ["Colloid cyst","no Ca, hyperdense round"],
+    ["Medulloblastoma","4th ventricle"],
+    ["Schwannoma","CPA"]],
+ ap:"Intraventricular calcified + TS → (subependymal) giant cell astrocytoma near foramen of Monro"},
+{p:"p5",t:"4th ventricle",q:"In <b>children</b>, the order of frequency for 4th ventricle tumors is:",
+ o:[["Astrocytoma > medulloblastoma > ependymoma > brainstem glioma (dorsal exophytic)","ตามบทความ"],
+    ["Metastasis > hemangioblastoma > choroid plexus papilloma","adult order"],
+    ["Ependymoma > metastasis > meningioma","ผิด"],
+    ["Medulloblastoma only","ผิด"]],
+ ap:"4th V peds: Astro, Medullo (PNET-MB), Ependymoma, Brainstem glioma | adult: Mets, Hemangioblastoma, CPP, dermoid/epidermoid"},
+{p:"p5",t:"4th ventricle",q:"In <b>adults</b>, the most frequent 4th ventricle tumor is:",
+ o:[["Metastasis","Adult 4th V tumors uncommon: mets > hemangioblastoma > CPP > dermoid/epidermoid"],
+    ["Medulloblastoma","peds"],
+    ["Pilocytic astrocytoma","peds"],
+    ["Germinoma","pineal/suprasellar"]],
+ ap:"Adult posterior fossa → met first"},
+{p:"p5",t:"Mimic",q:"An enhancing mass-like lesion in the white matter/corpus callosum, often with an incomplete ring, in a young adult may be:",
+ o:[["Tumefactive multiple sclerosis","MS can present as enhancing mass (tumefactive MS) and can cross midline"],
+    ["Meningioma","extra-axial"],
+    ["Chordoma","skull base"],
+    ["Colloid cyst","foramen of Monro"]],
+ ap:"Pseudotumor list: abscess (mimics met), tumefactive MS, aneurysm (parasellar), HSV encephalitis, dural AVF"},
+{p:"p5",t:"Mimic",q:"Which mimic is shown as resembling a <b>metastasis</b> (ring enhancement in the cerebellum)?",
+ o:[["Cerebellar abscess","Abscess mimics metastasis → DWI restriction ช่วยแยก"],
+    ["Dural AV fistula","enhancing/congested vessels"],
+    ["Herpes encephalitis","temporal cortex"],
+    ["Aneurysm","parasellar"]],
+ ap:"Tumor mimics figure: cerebellar abscess, MS, aneurysm, herpes encephalitis, dural AVF"},
+{p:"p5",t:"Mimic",q:"A temporal lobe cortical T2/FLAIR lesion may mimic a cortical tumor. The mimic shown in the article is:",
+ o:[["Herpes simplex encephalitis","HSV: temporal/limbic cortex, mimics cortical-based tumor"],
+    ["Pituitary apoplexy","sellar"],
+    ["Colloid cyst","3rd ventricle"],
+    ["Arachnoid cyst","extra-axial CSF"]],
+ ap:"Cortical lesion: Oligo/Ganglioglioma/DNET vs HSV, cerebritis, infarct, post-ictal"},
+
+// ===================== p6 : CASES (full approach) =====================
+{p:"p6",t:"Case",q:"45-year-old woman, stable complex-partial seizures for 15 years. MRI: a <b>non-enhancing, cortically based</b> tumor. Most likely diagnosis?",
+ o:[["Ganglioglioma","Final dx ganglioglioma; DDx DNET, pilocytic astrocytoma"],
+    ["Glioblastoma","จะ enhance, mass effect, ไม่ stable 15 ปี"],
+    ["Metastasis","enhance, ไม่ใช่ long seizure history"],
+    ["Meningioma","extra-axial, enhancing"]],
+ ap:"<ol><li><b>Age</b>: adult middle-age</li><li><b>Location</b>: intra-axial, <b>cortical-based</b></li><li><b>Clinical</b>: long-standing complex seizure → slow-growing cortical tumor</li><li><b>Enhancement</b>: none (ganglioglioma enhance ได้แต่ไม่เสมอ)</li><li><b>DDx cortical</b>: oligodendroglioma, ganglioglioma, DNET (+pilocytic)</li><li><b>Mimics</b>: cerebritis, HSV, infarct, post-ictal</li></ol>"},
+{p:"p6",t:"Case",q:"52-year-old woman, 1-year headache and neck pain, recent tonic-clonic seizures. CT: a large <b>calcified</b> mass extending to the <b>cortex</b> with only limited mass effect. Most likely?",
+ o:[["Oligodendroglioma","Calcification + cortical extension + infiltrative (limited mass effect) = oligodendroglioma; DDx malignant astrocytoma/GBM"],
+    ["Meningioma","extra-axial, expansive mass effect"],
+    ["Metastasis","expansive, rarely calcified"],
+    ["Epidermoid","no Ca/infiltration"]],
+ ap:"<ol><li><b>Age</b>: adult</li><li><b>Location</b>: intra-axial, reaching cortex</li><li><b>CT</b>: calcification (oligo 90%)</li><li><b>Effect</b>: large but little mass effect → infiltrating</li><li><b>DDx</b>: oligodendroglioma > astrocytoma/GBM</li></ol>"},
+{p:"p6",t:"Case",q:"Adult with a diffusely infiltrating intra-axial lesion of the right temporal lobe involving cortex and much of the hemisphere, <b>minimal mass effect</b>, <b>no enhancement</b>. Most likely?",
+ o:[["Low-grade (diffuse) astrocytoma","Infiltrative + minimal mass effect + no enhancement = LGA"],
+    ["Glioblastoma","would enhance (patchy/ring)"],
+    ["Lymphoma","homogeneous vivid enhancement"],
+    ["Metastasis","expansive, enhancing"]],
+ ap:"<ol><li><b>Location</b>: intra-axial, white matter + cortex</li><li><b>Effect</b>: big lesion, little mass effect → infiltrating glioma</li><li><b>Enhancement</b>: none → low grade</li><li>Note: tumor cells extend beyond signal abnormality → complete resection ไม่ได้</li></ol>"},
+{p:"p6",t:"Case",q:"Large right hemispheric tumor with limited mass effect, <b>heterogeneous</b> T2/FLAIR, <b>patchy enhancement</b> and a cystic component with ring enhancement. Diagnosis?",
+ o:[["Glioblastoma","Infiltrative + heterogeneous + patchy/ring enhancement = GBM; 'virtually no other tumor behaves this way'"],
+    ["Low-grade astrocytoma","no enhancement"],
+    ["Meningioma","extra-axial homogeneous"],
+    ["Pilocytic astrocytoma","peds posterior fossa cyst + nodule"]],
+ ap:"<ol><li><b>Age</b>: older adult</li><li><b>Location</b>: intra-axial hemispheric (may cross corpus callosum)</li><li><b>Signal</b>: heterogeneous T2/FLAIR</li><li><b>Enhancement</b>: patchy + ring → high grade</li><li><b>Effect</b>: limited mass effect → infiltrative</li><li>Tumor extends beyond FLAIR edema</li></ol>"},
+{p:"p6",t:"Case",q:"Progressive visual loss. MRI: large mass centered on the sella with a broad dural base, extending into the sella; booked for decompression. CT then shows the tumor is <b>densely calcified</b>. Diagnosis?",
+ o:[["Calcified meningioma","Broad dural base + dense Ca; CT changed plan (cannot resect while preserving vision)"],
+    ["Pituitary macroadenoma","no dural base, Ca rare"],
+    ["Craniopharyngioma","cystic + Ca, child/older peak — but broad dural base favors meningioma"],
+    ["Germinoma","no"]],
+ ap:"<ol><li><b>Location</b>: sellar/suprasellar, extra-axial (broad dural base)</li><li><b>CT</b>: dense calcification — missed on MR</li><li><b>DDx sella</b>: adenoma, craniopharyngioma, meningioma, Rathke, glioma, aneurysm…</li><li>Lesson: get CT for Ca</li></ol>"},
+{p:"p6",t:"Case",q:"33-year-old woman: severe morning headache, reduced visual acuity/fields, papilledema. Suprasellar mass on CT; MRI shows the <b>normal pituitary displaced inferiorly</b>. Diagnosis?",
+ o:[["Craniopharyngioma","Normal separate pituitary → not macroadenoma; dx craniopharyngioma (DDx astrocytoma, meningioma)"],
+    ["Pituitary macroadenoma","excluded by normal separate gland"],
+    ["Pituitary apoplexy","no"],
+    ["Rathke cleft cyst","usually intrasellar, non-enhancing, small"]],
+ ap:"<ol><li><b>Location</b>: suprasellar</li><li><b>Key</b>: find the normal pituitary</li><li><b>Clinical</b>: raised ICP (hydrocephalus) + visual loss</li><li><b>DDx</b>: craniopharyngioma, astrocytoma (hypothalamic/chiasmatic), meningioma; always aneurysm</li></ol>"},
+{p:"p6",t:"Case",q:"58-year-old man: gradual right facial pain/numbness, recent diplopia. CT: enhancing mass anterior to the skull base and in the right cavernous sinus, <b>sclerotic clivus</b>. MRI: <b>black clivus</b> on T1, enhancement through foramen ovale. Diagnosis?",
+ o:[["Nasopharyngeal carcinoma with intracranial extension","Sclerotic/black clivus + mass anterior to clivus + perineural spread via foramen ovale"],
+    ["Chordoma","midline clival destruction, T2 very bright; not a nasopharyngeal mass"],
+    ["Cavernous sinus meningioma","unusual spread pattern"],
+    ["Pituitary macroadenoma","sellar origin"]],
+ ap:"<ol><li><b>Location</b>: skull base, extracranial origin (nasopharynx) → intracranial</li><li><b>CT</b>: sclerosis of clivus</li><li><b>T1</b>: loss of fatty marrow → black clivus</li><li><b>Spread</b>: foramen ovale (V3) → cavernous sinus</li><li><b>DDx</b>: skull base met, lymphoma, chronic infection, meningioma</li></ol>"},
+{p:"p6",t:"Case",q:"Patient presents with apoplexy. A sellar mass shows <b>high T1 signal</b>. Diagnosis?",
+ o:[["Hemorrhagic pituitary macroadenoma","Methemoglobin → T1 bright; apoplexy"],
+    ["Colloid cyst","3rd ventricle"],
+    ["Lipoma","no apoplexy; fat signal"],
+    ["Melanoma metastasis","not sellar apoplexy"]],
+ ap:"<ol><li><b>Location</b>: sella</li><li><b>T1 bright</b>: blood vs fat vs protein vs melanin → fat-sat</li><li><b>Clinical</b>: sudden headache/visual loss = apoplexy</li></ol>"},
+{p:"p6",t:"Case",q:"12-year-old boy with <b>upward gaze paralysis</b>. Pineal region tumor containing calcifications, homogeneous enhancement. Diagnosis?",
+ o:[["Germinoma","Age + sex + location + homogeneous enhancement"],
+    ["Pineocytoma","adult"],
+    ["Meningioma","adult"],
+    ["Tectal glioma","non-enhancing tectal plate"]],
+ ap:"<ol><li><b>Age/sex</b>: young boy</li><li><b>Location</b>: pineal (no BBB → enhances)</li><li><b>Clinical</b>: Parinaud</li><li><b>DDx pineal</b>: pineocytoma, germ cell, PNET, tectal glioma, meningioma, dermoid, arachnoid cyst</li></ol>"},
+{p:"p6",t:"Case",q:"Child with a 4th ventricle tumor that extends to the <b>prepontine</b> area and into the <b>foramen magnum</b>. Diagnosis?",
+ o:[["Ependymoma","Extension through foramina of Luschka/Magendie"],
+    ["Hemangioblastoma","adult"],
+    ["Meningioma","extra-axial adult"],
+    ["Oligodendroglioma","supratentorial cortical"]],
+ ap:"<ol><li><b>Age</b>: child → posterior fossa</li><li><b>Location</b>: 4th ventricle</li><li><b>Spread</b>: through foramina → ependymoma</li><li><b>Other clues</b>: Ca 50%; seeding → image spine</li></ol>"},
+{p:"p6",t:"Case",q:"42-year-old man, mild head trauma. Incidental left temporal T2 lesion, <b>no enhancement</b>, normal DWI; slight growth on follow-up. Diagnosis?",
+ o:[["Low-grade astrocytoma","Non-enhancing, slowly growing intra-axial lesion"],
+    ["Acute infarct","DWI restriction"],
+    ["Abscess","ring enhancement + DWI restriction"],
+    ["Glioblastoma","enhancing, rapid"]],
+ ap:"<ol><li><b>Location</b>: intra-axial temporal</li><li><b>Enhancement</b>: none → low grade</li><li><b>DWI</b>: normal (not infarct/abscess)</li><li><b>Follow-up</b>: growth → tumor; infiltrating cells in normal-appearing brain</li></ol>"},
+{p:"p6",t:"Case",q:"Coronal T1WI shows multiple T1-hyperintense droplets in the subarachnoid space; NECT shows fat-density foci. Diagnosis?",
+ o:[["Ruptured dermoid cyst","Fat: high T1 + low density CT, scattered after rupture"],
+    ["Subarachnoid hemorrhage","hyperdense on CT"],
+    ["Leptomeningeal metastases","enhancement, not fat"],
+    ["Epidermoid","no fat, DWI restriction"]],
+ ap:"<ol><li><b>CT/MR</b>: fat (−100 HU, T1 bright)</li><li>Confirm: fat-sat / chemical shift</li><li><b>Fat lesions</b>: lipoma, dermoid, teratoma</li></ol>"},
+{p:"p6",t:"Case",q:"Patient with multiple homogeneously enhancing extra-axial masses: two dural-based and one along a cranial nerve. Best unifying diagnosis?",
+ o:[["NF2 with meningiomas and schwannoma","Multiple meningiomas + schwannoma = NF2"],
+    ["Multiple metastases","usually intra-axial at GM-WM junction"],
+    ["Multicentric GBM","intra-axial"],
+    ["Tuberous sclerosis","tubers, SEGA"]],
+ ap:"<ol><li><b>Location</b>: extra-axial (multiple)</li><li><b>Solitary/multiple</b>: multiple → phakomatosis</li><li><b>Enhancement</b>: homogeneous (no BBB)</li><li>Gd improves conspicuity</li></ol>"},
+{p:"p6",t:"Case",q:"Off-midline skull base tumor (petroclival region) with chondroid features. Most likely?",
+ o:[["Chondrosarcoma","Off-midline → chondrosarcoma; DDx metastasis, paraganglioma"],
+    ["Chordoma","midline (clivus)"],
+    ["Pituitary adenoma","sellar"],
+    ["Medulloblastoma","4th ventricle"]],
+ ap:"<ol><li><b>Location</b>: skull base, off-midline</li><li><b>Primary bone tumor</b> (bony change = extra-axial)</li><li><b>DDx</b>: chondrosarcoma, metastasis, paraganglioma</li></ol>"},
+{p:"p6",t:"Case",q:"Ring-enhancing lesion with surrounding edema; central portion is <b>bright on DWI</b>. Most likely?",
+ o:[["Cerebral abscess","Pus viscosity → restricted diffusion"],
+    ["Necrotic lung metastasis","necrosis = no restriction"],
+    ["Glioblastoma","necrosis no restriction, thick irregular wall"],
+    ["Low-grade astrocytoma","no enhancement"]],
+ ap:"<ol><li><b>Enhancement</b>: ring → met, GBM, abscess, MS, hematoma</li><li><b>DWI</b>: central restriction → abscess</li><li><b>Pseudotumor?</b> yes</li></ol>"}
+];
+
+</script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+window.FIREBASE_CONFIG={apiKey:"AIzaSyCUuUcdLeLnYewlFa2WJpvpW5upxdGopGc",authDomain:"pfexam-461c6.firebaseapp.com",projectId:"pfexam-461c6",storageBucket:"pfexam-461c6.firebasestorage.app",messagingSenderId:"220806348589",appId:"1:220806348589:web:78f62164a6a4d4010a1da4"};
+window.CLOUD_DOC="quizcard-brain-";
+</script>
+<script>
+window.__startApp=function(){
+"use strict";
+if(!TCM_USERS[TCM_AUTH]){const g=document.getElementById("gate");g.hidden=false;
+  const hf=s=>{let h=2166136261;for(const c of s){h^=c.codePointAt(0);h=Math.imul(h,16777619)}return (h>>>0).toString(36)};
+  document.getElementById("gf").onsubmit=e=>{e.preventDefault();const k=hf("kw-tcm|"+document.getElementById("gp").value.trim());
+    if(TCM_USERS[k]){try{localStorage.setItem("tcm-nk-auth",k)}catch(_){}location.reload()}
+    else{document.getElementById("ge").textContent="รหัสผ่านไม่ถูกต้อง";document.getElementById("gp").value=""}};
+  return}
+const PS=["p1","p2","p3","p4","p5","p6"];
+const LS="quizcard-brain-v1-"+TCM_AUTH;
+function load(){let loc={},lt=0;try{loc=JSON.parse(localStorage.getItem(LS))||{};lt=loc._t||0}catch(e){}
+  const r=window.__REMOTE;if(r&&r.st&&(r.t||0)>=lt)return r.st;return loc}
+function save(){S._t=Date.now();try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}if(window.__cloud)window.__cloud.save(S)}
+const mk=v=>Object.fromEntries(PS.map(p=>[p,typeof v==="function"?v():v]));
+const S=Object.assign({pool:"p1",dis:[],shuffle:false,wrongOnly:false,unansOnly:false,ans:mk(()=>({})),idx:mk(0),oseed:mk(0),theme:null,hl:mk(()=>({})),pen:"y",hlOn:true},load());
+PS.forEach(p=>{S.ans[p]=S.ans[p]||{};S.hl[p]=S.hl[p]||{};if(S.idx[p]==null)S.idx[p]=0;if(S.oseed[p]==null)S.oseed[p]=0});
+
+function rng(seed){let a=seed>>>0;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function shuf(arr,r){const a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function hashStr(s){let h=2166136261;for(const c of s){h^=c.codePointAt(0);h=Math.imul(h,16777619)}return h>>>0}
+
+const Q={};PS.forEach(p=>Q[p]=[]);
+const cnt={};
+DATA.forEach(d=>{cnt[d.p]=(cnt[d.p]||0)+1;const id=d.p+"-"+cnt[d.p];
+  const opts=d.o.map((x,i)=>({text:x[0],exp:x[1],ok:i===0}));
+  Q[d.p].push({id,d:d.t,tag:d.t,q:d.q,opts:shuf(opts,rng(hashStr("bt"+id))),ansText:d.o[0][0],ap:d.ap})});
+const isOk=(q,a)=>a===q.ansText;
+function ord(q){const s=S.oseed[S.pool];return s?shuf(q.opts,rng(s^hashStr(q.id))):q.opts}
+const $=id=>document.getElementById(id);
+let view=[];
+const topics=()=>[...new Set(Q[S.pool].map(q=>q.d))];
+function inDis(q){const act=S.dis.filter(d=>topics().includes(d));if(!act.length)return true;return act.includes(q.d)}
+function computeView(keepId){
+  const A=S.ans[S.pool];
+  let v=Q[S.pool].filter(inDis);
+  if(S.wrongOnly) v=v.filter(q=>A[q.id]!=null&&!isOk(q,A[q.id]));
+  if(S.unansOnly) v=v.filter(q=>A[q.id]==null||q.id===keepId);
+  if(S.shuffle) v=shuf(v,rng(hashStr(S.pool)*7+13+(S._sh||0)));
+  view=v;
+  if(keepId){const k=v.findIndex(q=>q.id===keepId);if(k>=0)S.idx[S.pool]=k}
+  if(S.idx[S.pool]>=v.length)S.idx[S.pool]=Math.max(0,v.length-1);
+}
+function renderChips(){
+  const c=$("chips");const TP=topics();const act=S.dis.filter(d=>TP.includes(d));
+  c.innerHTML="";
+  const all=document.createElement("button");all.className="chip";all.textContent="ทั้งหมด";all.setAttribute("aria-pressed",act.length?"false":"true");
+  all.onclick=()=>{S.dis=S.dis.filter(d=>!TP.includes(d));S.idx[S.pool]=0;save();full()};c.appendChild(all);
+  TP.forEach(d=>{const b=document.createElement("button");b.className="chip";b.textContent=d;b.setAttribute("aria-pressed",act.includes(d)?"true":"false");
+    b.onclick=()=>{S.dis=S.dis.includes(d)?S.dis.filter(x=>x!==d):[...S.dis,d];S.idx[S.pool]=0;save();full()};c.appendChild(b)});
+}
+function renderStats(){
+  const A=S.ans[S.pool];const all=Q[S.pool].filter(inDis);let o=0,x=0;
+  all.forEach(q=>{const a=A[q.id];if(a!=null){isOk(q,a)?o++:x++}});
+  const n=all.length||1;
+  $("sOk").textContent=Math.round(o/n*100)+"%";$("sBad").textContent=Math.round(x/n*100)+"%";$("sLeft").textContent=all.length-o-x;
+  $("barO").style.width=(o/n*100)+"%";$("barX").style.width=(x/n*100)+"%";
+}
+const ansHtml=(q,a)=>{const ok=isOk(q,a);return `<div class="ans ${ok?"":"badl"}"><strong>${ok?"ถูกต้อง ✓":"ผิด ✗ "}</strong>${ok?"":`คำตอบที่ถูก: ${q.ansText}`}</div>`+(q.ap?`<div class="apx"><b class="h">🧭 Approach</b>${q.ap}</div>`:"")};
+function renderCard(){
+  const card=$("card");const q=view[S.idx[S.pool]];
+  if(!q){card.innerHTML='<div class="empty">ไม่มีข้อในตัวกรองนี้</div>';$("pos").textContent="0 / 0";return}
+  const A=S.ans[S.pool];const a=A[q.id];const done=a!=null;
+  let h=`<div class="meta"><span class="num">#${S.idx[S.pool]+1}</span><span class="topic">${q.tag}</span></div><p class="q">${q.q}</p><div class="opts">`;
+  ord(q).forEach((o,k)=>{let cls="opt";if(done){if(o.ok)cls+=" correct";else if(o.text===a)cls+=" wrong"}
+    h+=`<button class="${cls}" data-k="${k}" ${done?"disabled":""}><span class="k">${"ABCDE"[k]}</span><span class="ot"><span>${o.text}</span>${done?`<span class="exo">${o.exp||""}</span>`:""}</span></button>`});
+  h+="</div>";
+  if(done)h+=ansHtml(q,a);
+  card.innerHTML=h;
+  const meta=card.querySelector(".meta");
+  meta.insertAdjacentHTML("beforeend",`<div class="hlbar"><button class="hltog" aria-pressed="${S.hlOn}">🖍 ไฮไลท์${S.hlOn?"":" ปิด"}</button>${S.hlOn?["y","g","p"].map(c=>`<button class="sw ${c}" data-c="${c}" aria-pressed="${S.pen===c}" aria-label="สีไฮไลท์"></button>`).join(""):""}</div>`);
+  meta.querySelector(".hltog").onclick=()=>{S.hlOn=!S.hlOn;save();renderCard()};
+  const qel=card.querySelector(".q");if(S.hlOn)qel.classList.add("hlon");let pi=0;const H=(S.hl[S.pool][q.id]||{});
+  const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const parts=c.textContent.match(/[^,.;:?]+[,.;:?]?|[,.;:?]/g)||[];const fr=document.createDocumentFragment();
+      parts.forEach(t=>{const sp=document.createElement("span");sp.className="ph"+(H[pi]?" "+H[pi]:"");sp.dataset.i=pi++;sp.textContent=t;fr.appendChild(sp)});c.replaceWith(fr)}else if(c.nodeType===1)walk(c)})};
+  walk(qel);
+  if(Object.keys(H).length)qel.insertAdjacentHTML("afterend",'<button class="hlclear">ล้างไฮไลท์ข้อนี้</button>');
+  meta.querySelectorAll(".sw").forEach(b=>b.onclick=()=>{S.pen=b.dataset.c;save();meta.querySelectorAll(".sw").forEach(x=>x.setAttribute("aria-pressed",x===b))});
+  qel.onclick=e=>{if(!S.hlOn)return;const sp=e.target.closest(".ph");if(!sp)return;const m=S.hl[S.pool][q.id]=S.hl[S.pool][q.id]||{};const i=sp.dataset.i;
+    if(m[i]===S.pen)delete m[i];else m[i]=S.pen;sp.className="ph"+(m[i]?" "+m[i]:"");
+    if(!Object.keys(m).length)delete S.hl[S.pool][q.id];save();
+    let cb=card.querySelector(".hlclear");if(S.hl[S.pool][q.id]&&!cb){qel.insertAdjacentHTML("afterend",'<button class="hlclear">ล้างไฮไลท์ข้อนี้</button>');bindClear()}else if(!S.hl[S.pool][q.id]&&cb)cb.remove()};
+  const bindClear=()=>{const cb=card.querySelector(".hlclear");if(cb)cb.onclick=()=>{delete S.hl[S.pool][q.id];save();qel.querySelectorAll(".ph").forEach(x=>x.className="ph");cb.remove()}};
+  bindClear();
+  card.querySelectorAll(".opt").forEach(b=>b.onclick=()=>choose(+b.dataset.k));
+  $("pos").textContent=(S.idx[S.pool]+1)+" / "+view.length;
+  $("prev").disabled=S.idx[S.pool]<=0;$("next").disabled=S.idx[S.pool]>=view.length-1;
+}
+function renderMap(){
+  const m=$("map");const A=S.ans[S.pool];
+  if(m.children.length===view.length&&m.dataset.p===S.pool){view.forEach((q,k)=>{const a=A[q.id];m.children[k].className="cell"+(a!=null?(isOk(q,a)?" o":" x"):"")+(k===S.idx[S.pool]?" cur":"")});return}
+  m.innerHTML="";m.dataset.p=S.pool;
+  view.forEach((q,k)=>{const c=document.createElement("button");const a=A[q.id];
+    c.className="cell"+(a!=null?(isOk(q,a)?" o":" x"):"")+(k===S.idx[S.pool]?" cur":"");c.textContent=k+1;
+    c.onclick=()=>{S.idx[S.pool]=k;save();renderCard();renderMap();showCard()};m.appendChild(c)});
+}
+function full(keepId){
+  document.querySelectorAll(".pbtn").forEach(b=>b.setAttribute("aria-pressed",b.dataset.p===S.pool?"true":"false"));
+  $("shuffle").checked=S.shuffle;$("wrongOnly").checked=S.wrongOnly;$("unansOnly").checked=S.unansOnly;
+  computeView(keepId);renderChips();renderStats();renderCard();renderMap();
+}
+function choose(k){const q=view[S.idx[S.pool]];if(!q||S.ans[S.pool][q.id]!=null)return;const a=ord(q)[k].text;S.ans[S.pool][q.id]=a;save();
+  hold(()=>{renderStats();const card=$("card");const os=ord(q);
+    card.querySelectorAll(".opt").forEach((b,i)=>{const o=os[i];b.disabled=true;if(o.ok)b.classList.add("correct");else if(o.text===a)b.classList.add("wrong");
+      const e=document.createElement("span");e.className="exo";e.innerHTML=o.exp||"";b.querySelector(".ot").appendChild(e)});
+    card.insertAdjacentHTML("beforeend",ansHtml(q,a));renderMap()})}
+function go(d){const n=S.idx[S.pool]+d;if(n<0||n>=view.length)return;S.idx[S.pool]=n;save();
+  if(S.unansOnly||S.wrongOnly){full(view[n].id)}else{renderCard();renderMap()}showCard()}
+const SC=document.getElementById("sc");
+function hold(fn){const y=SC.scrollTop;fn();const r=()=>{if(Math.abs(SC.scrollTop-y)>1)SC.scrollTop=y};r();requestAnimationFrame(()=>{r();requestAnimationFrame(r)})}
+function showCard(){requestAnimationFrame(()=>requestAnimationFrame(()=>{const t=$("card").getBoundingClientRect().top;const h=SC.clientHeight;if(t<0||t>h*0.6)SC.scrollTop=SC.scrollTop+t-12}))}
+{const f=full,rc=renderCard,rm=renderMap;full=k=>hold(()=>f(k));renderCard=()=>hold(rc);renderMap=()=>hold(rm)}
+
+document.querySelectorAll(".pbtn").forEach(b=>b.onclick=()=>{S.pool=b.dataset.p;save();full()});
+$("shuffle").onchange=e=>{S.shuffle=e.target.checked;S._sh=(Math.random()*1e6)|0;S.idx[S.pool]=0;save();full()};
+$("wrongOnly").onchange=e=>{S.wrongOnly=e.target.checked;if(S.wrongOnly)S.unansOnly=false;S.idx[S.pool]=0;save();full()};
+$("unansOnly").onchange=e=>{S.unansOnly=e.target.checked;if(S.unansOnly)S.wrongOnly=false;S.idx[S.pool]=0;save();full()};
+$("swap").onclick=()=>{S.oseed[S.pool]=((Math.random()*1e9)|0)||1;save();renderCard()};
+{let armed=null;const b=$("clearhl");b.onclick=()=>{
+  if(!armed){b.textContent="แตะอีกครั้งเพื่อยืนยัน";b.style.color="var(--bad)";armed=setTimeout(()=>{armed=null;b.textContent="ล้างไฮไลท์ทั้งหมด";b.style.color=""},3000);return}
+  clearTimeout(armed);armed=null;S.hl=mk(()=>({}));save();renderCard();b.textContent="ล้างแล้ว ✓";b.style.color="";setTimeout(()=>b.textContent="ล้างไฮไลท์ทั้งหมด",1500)}}
+$("reset").onclick=()=>{S.ans[S.pool]={};S.idx[S.pool]=0;save();full()};
+$("prev").onclick=()=>go(-1);$("next").onclick=()=>go(1);
+document.addEventListener("mousedown",e=>{if(e.target.closest("button"))e.preventDefault()});
+document.addEventListener("keydown",e=>{if(e.target.tagName==="INPUT")return;
+  if(e.key>="1"&&e.key<="5"){const q=view[S.idx[S.pool]];if(q&&+e.key<=q.opts.length)choose(+e.key-1)}else if(e.key==="ArrowRight")go(1);else if(e.key==="ArrowLeft")go(-1)});
+function applyTheme(){if(S.theme)document.documentElement.setAttribute("data-theme",S.theme);else document.documentElement.removeAttribute("data-theme")}
+$("theme").onclick=()=>{const dark=S.theme?S.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches;S.theme=dark?"light":"dark";applyTheme();save()};
+applyTheme();full();
+};
+// ---------- cloud sync (Firebase Firestore, same project as PFexam, separate doc) ----------
+(function(){
+  var cfg=window.FIREBASE_CONFIG,db=null,timer=null,pending=null,DOC=(window.CLOUD_DOC||"")+TCM_AUTH;
+  function setSt(t){var e=document.getElementById("sync");if(e)e.textContent=t}
+  window.__cloud={enabled:false,save:function(st){if(!db)return;pending=st;setSt("☁ กำลังบันทึก…");clearTimeout(timer);timer=setTimeout(push,800)}};
+  function push(){if(!pending)return;var data={state:JSON.stringify(pending),updatedAt:Date.now()};pending=null;
+    db.collection("pfexam").doc(DOC).set(data).then(function(){setSt("☁ บันทึกแล้ว")}).catch(function(){setSt("☁ บันทึกไม่สำเร็จ (เก็บในเครื่องไว้)")})}
+  document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden")push()});
+  var started=false;function start(remote){if(started)return;started=true;window.__REMOTE=remote||null;window.__startApp();
+    if(db)setSt(remote?"☁ โหลดจากคลาวด์แล้ว":"☁ พร้อมบันทึก")}
+  if(!TCM_USERS[TCM_AUTH]||!cfg||!window.firebase){start(null);return}
+  try{firebase.initializeApp(cfg);db=firebase.firestore();window.__cloud.enabled=true}catch(e){start(null);return}
+  var to=setTimeout(function(){start(null);setSt("☁ ออฟไลน์ (เก็บในเครื่อง)")},5000);
+  db.collection("pfexam").doc(DOC).get().then(function(d){clearTimeout(to);var r=null;if(d.exists){try{r={st:JSON.parse(d.data().state),t:d.data().updatedAt||0}}catch(e){}}start(r)})
+    .catch(function(){clearTimeout(to);start(null);setSt("☁ เชื่อมคลาวด์ไม่ได้ (เก็บในเครื่อง)")});
+})();
+</script>
+</body>
+</html>
