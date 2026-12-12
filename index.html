@@ -163,22 +163,23 @@ if(TCM_USERS[TCM_AUTH])document.body.className="";
   <details class="apcard">
     <summary>🧭 Approach checklist (เปิดทบทวนก่อนทำ)</summary>
     <ol class="apl">
-      <li><b>Age</b><small>&lt;2 y: CPP, anaplastic astro, teratoma · 1st decade: medullo, astro, ependymoma, craniopharyngioma (mets rare → neuroblastoma) · Adult: ~50% mets; GBM older</small></li>
+      <li><b>Age</b><small>&lt;2 y: CPP, high-grade astro (old: anaplastic astro), teratoma · 1st decade: medullo (old: PNET-MB), astro, ependymoma, craniopharyngioma (mets rare → neuroblastoma) · Adult: ~50% mets; GBM older</small></li>
       <li><b>Localization</b><small>Intra vs extra-axial (CSF cleft, displaced vessels, gray between mass &amp; WM, widened SAS, broad dural base, bony reaction) · Compartment (supra/infra, sella, CPA, pineal, ventricle, skull base, cortex) · Midline crossing (GBM, radiation necrosis, meningioma, lymphoma, epidermoid, MS)</small></li>
       <li><b>CT &amp; MR characteristics</b><small>Ca · Fat · Cyst (CSF-iso all seq, DWI) · Hyperdense CT (lymphoma, colloid, medullo) · T1 bright (blood, protein, fat, cholesterol, melanin, flow, Cu/Mn) · T2 dark (hypercellular, Ca, blood, protein, melanin, flow void) · DWI (abscess, epidermoid, infarct) · Perfusion = grade</small></li>
-      <li><b>Contrast enhancement</b><small>None (LGA, dermoid, epidermoid, arachnoid) · Homogeneous (mets, lymphoma, germinoma, macroadenoma, pilocytic/HB nodule, ganglioglioma, meningioma, schwannoma) · Patchy (mets, oligo, GBM, RT necrosis) · Ring (mets, GBM, abscess, MS, chronic hematoma)</small></li>
+      <li><b>Contrast enhancement</b><small>None (astrocytoma IDH-mut gr 2 [old: LGA], dermoid, epidermoid, arachnoid) · Homogeneous (mets, lymphoma, germinoma, macroadenoma, pilocytic/HB nodule, ganglioglioma, meningioma, schwannoma) · Patchy (mets, oligo, GBM, RT necrosis) · Ring (mets, GBM, abscess, MS, chronic hematoma)</small></li>
       <li><b>Effect on surrounding structures</b><small>Mass effect &amp; edema · Infiltrative (glioma: little mass effect) vs expansive (mets, extra-axial)</small></li>
-      <li><b>Solitary vs multiple</b><small>Multiple → mets · lymphoma, multicentric GBM, gliomatosis · seeding · NF1/NF2/TS/VHL · SVD, septic emboli, MS</small></li>
+      <li><b>Solitary vs multiple</b><small>Multiple → mets · lymphoma, multicentric GBM, gliomatosis cerebri pattern · seeding · NF1/NF2-SWN/TSC/VHL · SVD, septic emboli, MS</small></li>
       <li><b>Pseudotumor?</b><small>Abscess, tumefactive MS, vascular malformation/DAVF, aneurysm (sella!), infarct with luxury perfusion, HSV encephalitis</small></li>
     </ol>
     <div class="tbl">
-      <div><b>Skull base</b> — chordoma (midline), chondrosarcoma (off-midline), esthesioneuroblastoma, lymphoma, mets, myeloma, paraganglioma, sinonasal Ca</div>
+      <div><b>Skull base</b> — chordoma (midline), chondrosarcoma (off-midline), olfactory neuroblastoma (old: esthesioneuroblastoma), lymphoma, mets, myeloma, paraganglioma, sinonasal Ca</div>
       <div><b>Sella</b> — adenoma, craniopharyngioma, meningioma, Rathke, chiasmatic glioma, dermoid, epidermoid, germinoma, schwannoma, met (+ aneurysm)</div>
       <div><b>CPA</b> — schwannoma (90%), meningioma, epidermoid, arachnoid cyst, paraganglioma, met</div>
-      <div><b>Pineal</b> — pineocytoma, germ cell, PNET, tectal glioma, meningioma, dermoid, arachnoid cyst</div>
-      <div><b>Intraventricular</b> — ependymoma, subependymoma, CPP, central neurocytoma, colloid cyst, meningioma, giant cell astro</div>
-      <div><b>4th ventricle</b> — peds: astro &gt; medullo &gt; ependymoma &gt; brainstem glioma · adult: met &gt; HB &gt; CPP &gt; dermoid/epidermoid</div>
+      <div><b>Pineal</b> — pineocytoma, germ cell, pineoblastoma (old: pineal PNET), tectal glioma, meningioma, dermoid, arachnoid cyst</div>
+      <div><b>Intraventricular</b> — ependymoma, subependymoma, CPP, central neurocytoma, colloid cyst, meningioma, SEGA (old: giant cell astro)</div>
+      <div><b>4th ventricle</b> — peds: astro &gt; medullo &gt; ependymoma &gt; brainstem glioma (incl. diffuse midline glioma, H3 K27-altered) · adult: met &gt; HB &gt; CPP &gt; dermoid/epidermoid</div>
     </div>
+    <p class="sub" style="margin:10px 0 0">ชื่อตาม WHO CNS5 (2021): GBM = glioblastoma, IDH-wildtype (old: GBM multiforme) · PNET → embryonal tumors (medulloblastoma, pineoblastoma) · low-grade/anaplastic astrocytoma → astrocytoma, IDH-mutant grade 2/3 · gliomatosis cerebri → growth pattern · NF2 → NF2-related schwannomatosis (NF2-SWN)</p>
   </details>
 
   <section style="display:flex;flex-direction:column;gap:8px">
@@ -215,7 +216,7 @@ if(TCM_USERS[TCM_AUTH])document.body.className="";
     <span class="label">แผนที่ข้อ</span>
     <div class="map" id="map"></div>
   </section>
-  <p class="ref">อ้างอิง: Smithuis R, Montanera W. Systematic Approach to Brain Tumors. The Radiology Assistant (2008) — <a href="https://radiologyassistant.nl/neuroradiology/brain-tumor/systematic-approach" target="_blank" rel="noopener">radiologyassistant.nl</a> รวมข้อความจากตาราง/รูปในบทความ · คำถาม เคส และคำอธิบายเขียนโดย AI จากเนื้อหาบทความ · บทความเป็นปี 2008 (ก่อน WHO CNS5) — ชื่อ PNET/GBM multiforme ตามต้นฉบับ</p>
+  <p class="ref">อ้างอิง: Smithuis R, Montanera W. Systematic Approach to Brain Tumors. The Radiology Assistant (2008) — <a href="https://radiologyassistant.nl/neuroradiology/brain-tumor/systematic-approach" target="_blank" rel="noopener">radiologyassistant.nl</a> รวมข้อความจากตาราง/รูปในบทความ · คำถาม เคส และคำอธิบายเขียนโดย AI จากเนื้อหาบทความ · บทความเป็นปี 2008 — ชื่อโรคปรับเป็น WHO CNS5 (2021) โดยวงเล็บชื่อเก่าไว้</p>
 </div></div>
 
 <script>
@@ -264,12 +265,12 @@ const DATA=[
     ["10%","ต่ำเกินไป"],
     ["25%","25% คือ gliomas ในตาราง supratentorial adult"],
     ["90%","90% คือ calcification rate ของ oligodendroglioma / craniopharyngioma"]],
- ap:"Astrocytoma = most common glioma: pilocytic (low) → anaplastic (intermediate) → GBM (high, 50%)"},
+ ap:"Astrocytoma = most common glioma: pilocytic (grade 1) → astrocytoma IDH-mutant grade 2–4 (old: diffuse/anaplastic astrocytoma) → glioblastoma IDH-wildtype (old: GBM multiforme, 50%)"},
 {p:"p1",t:"Incidence",q:"The most common <b>non-glial</b> primary CNS tumor is:",
  o:[["Meningioma","Non-glial group ใหญ่และ heterogeneous — meningioma พบมากที่สุด"],
     ["Schwannoma","อันดับรองลงมาใน pie chart"],
     ["Pituitary adenoma","รองจาก meningioma และ schwannoma"],
-    ["Primary CNS lymphoma","ส่วนน้อยของ non-glial"]],
+    ["Primary diffuse large B-cell lymphoma of the CNS (old: primary CNS lymphoma)","ส่วนน้อยของ non-glial"]],
  ap:"Extra-axial lesion ~80% = meningioma หรือ schwannoma"},
 {p:"p1",t:"Age",q:"In adults, about what percentage of all CNS (tumor) lesions are metastases?",
  o:[["About 50%","Adult: ~50% ของ CNS lesions เป็น metastases"],
@@ -293,16 +294,16 @@ const DATA=[
  o:[["Hemangioblastoma","Uncommon tumor แต่เป็น most common primary intra-axial infratentorial tumor ใน adult"],
     ["Medulloblastoma","pediatric"],
     ["Ependymoma","พบได้ แต่ไม่ใช่คำตอบในตาราง adult"],
-    ["Glioblastoma","supratentorial เป็นหลัก"]],
+    ["Glioblastoma, IDH-wildtype (old: glioblastoma multiforme)","supratentorial เป็นหลัก"]],
  ap:"Adult infratentorial table: Metastases ++++, Hemangioblastoma"},
 {p:"p1",t:"Age",q:"Where are most pediatric brain tumors located?",
  o:[["Infratentorial","Children: most tumors อยู่ infratentorial (posterior fossa)"],
     ["Supratentorial cortex","ไม่ใช่ส่วนใหญ่"],
     ["Extra-axial convexity","pattern ของ meningioma ใน adult"],
     ["Skull base","ไม่ใช่ตำแหน่งหลัก"]],
- ap:"Peds infratentorial: Juvenile pilocytic astro, PNET (medulloblastoma), ependymoma, brainstem astrocytoma | Peds supratentorial: astrocytoma, PXA, PNET, DNET, ganglioglioma"},
+ ap:"Peds infratentorial: pilocytic astrocytoma (old: juvenile pilocytic astrocytoma), medulloblastoma (old: PNET-MB), ependymoma, diffuse midline glioma, H3 K27-altered (old: brainstem astrocytoma) | Peds supratentorial: astrocytoma, PXA, embryonal tumor (old: PNET), DNET, ganglioglioma"},
 {p:"p1",t:"Age",q:"Which tumors are characteristic under the age of 2?",
- o:[["Choroid plexus papilloma, anaplastic astrocytoma, teratoma","Specific tumors < 2 ปี: choroid plexus papilloma, anaplastic astrocytoma, teratoma"],
+ o:[["Choroid plexus papilloma, high-grade astrocytoma (old: anaplastic astrocytoma), teratoma","Specific tumors < 2 ปี: choroid plexus papilloma, high-grade astrocytoma (old: anaplastic astrocytoma), teratoma"],
     ["Meningioma, schwannoma, pituitary adenoma","เป็น adult tumors"],
     ["Glioblastoma, metastasis, lymphoma","เป็น older adult tumors"],
     ["Hemangioblastoma, chordoma, colloid cyst","young–middle adult"]],
@@ -321,8 +322,8 @@ const DATA=[
  ap:"Effect on surroundings: <b>Infiltrative</b> (glioma) = little mass effect | <b>Expansive</b> (metastasis, meningioma, schwannoma) = more mass effect"},
 {p:"p1",t:"Effect",q:"Which lesions typically show <b>more</b> mass effect due to expansive growth?",
  o:[["Metastases and extra-axial tumors (meningioma, schwannoma)","Expansive growth → mass effect มาก"],
-    ["Low-grade astrocytoma","infiltrative, mass effect น้อย"],
-    ["Gliomatosis cerebri","diffuse infiltrative"],
+    ["Astrocytoma, IDH-mutant, grade 2 (old: low-grade astrocytoma)","infiltrative, mass effect น้อย"],
+    ["Diffuse glioma with gliomatosis cerebri pattern (old: gliomatosis cerebri)","diffuse infiltrative"],
     ["Oligodendroglioma","infiltrating tumor, limited mass effect"]],
  ap:"Large tumor + minimal mass effect → คิด infiltrating glioma"},
 {p:"p1",t:"Location",q:"In an adult, an <b>intra-axial</b> tumor is a metastasis or astrocytoma in about what percentage of cases?",
@@ -359,8 +360,8 @@ const DATA=[
  ap:"CPA DDx: Schwannoma, Meningioma, Epidermoid, Arachnoid cyst, Paraganglioma, Metastasis"},
 {p:"p2",t:"Intra vs Extra",q:"A dural tail with hyperostosis of adjacent bone and homogeneous enhancement is typical of:",
  o:[["Meningioma","Broad dural base + dural tail + hyperostosis + homogeneous enhancement = meningioma"],
-    ["Glioblastoma","intra-axial, patchy/ring enhancement"],
-    ["Low-grade astrocytoma","no enhancement"],
+    ["Glioblastoma, IDH-wildtype (old: glioblastoma multiforme)","intra-axial, patchy/ring enhancement"],
+    ["Astrocytoma, IDH-mutant, grade 2 (old: low-grade astrocytoma)","no enhancement"],
     ["Epidermoid","no enhancement, DWI restriction"]],
  ap:"Extra-axial tumors ไม่มี BBB → most enhance homogeneously; dural tail พบใน extra-axial tumor อื่นได้แต่น้อยกว่า"},
 {p:"p2",t:"Intra vs Extra",q:"Bony changes as a sign of extra-axial origin: which tumors cause <b>primary</b> bone involvement (arise from bone)?",
@@ -394,8 +395,8 @@ const DATA=[
     ["Medulloblastoma","posterior fossa"]],
  ap:"Cortical-based tumors: oligodendroglioma, ganglioglioma, DNET"},
 {p:"p2",t:"Seeding",q:"Which tumor is <b>NOT</b> listed among tumors showing subarachnoid seeding?",
- o:[["Meningioma","Seeding list: PNET (medulloblastoma, pineoblastoma), ependymoma, GBM, lymphoma, oligodendroglioma, choroid plexus papilloma"],
-    ["PNET (medulloblastoma)","อยู่ใน list"],
+ o:[["Meningioma","Seeding list: embryonal tumors (old: PNET — medulloblastoma, pineoblastoma), ependymoma, GBM, lymphoma, oligodendroglioma, choroid plexus papilloma"],
+    ["Medulloblastoma (old: PNET-MB)","อยู่ใน list"],
     ["Choroid plexus papilloma","อยู่ใน list"],
     ["Lymphoma","อยู่ใน list"]],
  ap:"Seeding tumors → ต้อง image ทั้ง brain และ spinal cord (drop mets)"},
@@ -424,47 +425,47 @@ const DATA=[
     ["Cavernous malformation","ไม่ใช่"]],
  ap:"Radiation necrosis: patchy enhancement + can cross midline → DDx recurrent GBM (perfusion ช่วยแยก)"},
 {p:"p2",t:"Midline",q:"Which tumor is typically located <b>near the midline</b> (periventricular/corpus callosum)?",
- o:[["Primary CNS lymphoma","Lymphoma is usually located near the midline; homogeneous vivid enhancement"],
+ o:[["Primary diffuse large B-cell lymphoma of the CNS (old: primary CNS lymphoma)","Lymphoma is usually located near the midline; homogeneous vivid enhancement"],
     ["Oligodendroglioma","cortical"],
     ["Chondrosarcoma","off-midline skull base"],
     ["Schwannoma","CPA"]],
  ap:"Midline/corpus callosum mass DDx: GBM, lymphoma, MS (tumefactive)"},
 {p:"p2",t:"Multifocal",q:"Multiple brain tumors usually indicate:",
  o:[["Metastatic disease","Multiple tumors → think metastases first"],
-    ["Low-grade astrocytoma","single region"],
+    ["Astrocytoma, IDH-mutant, grade 2 (old: low-grade astrocytoma)","single region"],
     ["Ganglioglioma","single"],
     ["Pilocytic astrocytoma","single"]],
- ap:"Multifocal primary: lymphoma, multicentric GBM, gliomatosis cerebri | Seeding: medullo, ependymoma, GBM, oligo | Phakomatoses | Non-tumor: SVD, septic emboli/abscess, MS"},
+ ap:"Multifocal primary: lymphoma, multicentric GBM, gliomatosis cerebri pattern | Seeding: medullo, ependymoma, GBM, oligo | Phakomatoses | Non-tumor: SVD, septic emboli/abscess, MS"},
 {p:"p2",t:"Multifocal",q:"Which <b>primary</b> brain tumors can be multifocal?",
- o:[["Lymphoma, multicentric glioblastoma, gliomatosis cerebri","ตามบทความ: primary tumors ส่วนใหญ่ single region ยกเว้น 3 ตัวนี้"],
+ o:[["Lymphoma, multicentric glioblastoma, diffuse glioma with gliomatosis cerebri pattern (old: gliomatosis cerebri)","ตามบทความ: primary tumors ส่วนใหญ่ single region ยกเว้น 3 ตัวนี้"],
     ["Pilocytic astrocytoma, ganglioglioma, DNET","มักเป็น solitary"],
     ["Colloid cyst, Rathke cyst, arachnoid cyst","ไม่ใช่ tumor ส่วนใหญ่ และ single"],
     ["Chordoma, chondrosarcoma, paraganglioma","skull base single lesions"]],
  ap:"Solitary vs Multiple step: multiple → mets > lymphoma/multicentric GBM/gliomatosis > phakomatosis > non-tumor"},
 {p:"p2",t:"Multifocal",q:"Multiple meningiomas and a schwannoma in one patient suggest:",
- o:[["Neurofibromatosis type II","NF2: meningiomas, (bilateral vestibular) schwannomas, ependymomas, choroid plexus papillomas"],
+ o:[["NF2-related schwannomatosis (old: neurofibromatosis type II)","NF2-SWN: meningiomas, (bilateral vestibular) schwannomas, ependymomas, choroid plexus papillomas"],
     ["Neurofibromatosis type I","optic glioma, astrocytoma"],
-    ["Tuberous sclerosis","tubers, giant cell astrocytoma"],
+    ["Tuberous sclerosis","tubers, SEGA (old: giant cell astrocytoma)"],
     ["von Hippel-Lindau","hemangioblastoma"]],
- ap:"Phakomatoses: NF1 optic glioma/astro | NF2 meningioma, schwannoma, ependymoma, CPP | TS tubers, SEGA, ependymoma | VHL hemangioblastoma"},
+ ap:"Phakomatoses: NF1 optic glioma/astro | NF2-SWN meningioma, schwannoma, ependymoma, CPP | TS tubers, SEGA, ependymoma | VHL hemangioblastoma"},
 {p:"p2",t:"Multifocal",q:"Multiple hemangioblastomas suggest which syndrome?",
  o:[["von Hippel-Lindau","VHL → hemangioblastomas"],
     ["Neurofibromatosis type I","optic glioma"],
-    ["Neurofibromatosis type II","meningioma, schwannoma"],
-    ["Tuberous sclerosis","giant cell astrocytoma"]],
+    ["NF2-related schwannomatosis (old: neurofibromatosis type II)","meningioma, schwannoma"],
+    ["Tuberous sclerosis","SEGA (old: giant cell astrocytoma)"]],
  ap:"Multiple tumors + young patient → think phakomatosis"},
-{p:"p2",t:"Multifocal",q:"Subependymal tubers and an intraventricular giant cell astrocytoma are features of:",
- o:[["Tuberous sclerosis","TS: subependymal tubers, intraventricular giant cell astrocytoma, ependymomas"],
+{p:"p2",t:"Multifocal",q:"Subependymal tubers and an intraventricular SEGA (old: giant cell astrocytoma) are features of:",
+ o:[["Tuberous sclerosis","TS: subependymal tubers, intraventricular SEGA (old: giant cell astrocytoma), ependymomas"],
     ["Neurofibromatosis type I","optic glioma, astrocytoma"],
     ["von Hippel-Lindau","hemangioblastoma"],
-    ["Neurofibromatosis type II","meningioma, schwannoma"]],
+    ["NF2-related schwannomatosis (old: neurofibromatosis type II)","meningioma, schwannoma"]],
  ap:"Phakomatosis table — จำเป็นคู่"},
 {p:"p2",t:"Multifocal",q:"Optic glioma is associated with:",
  o:[["Neurofibromatosis type I","NF1: optic gliomas and astrocytomas"],
-    ["Neurofibromatosis type II","meningiomas, schwannomas, ependymomas"],
+    ["NF2-related schwannomatosis (old: neurofibromatosis type II)","meningiomas, schwannomas, ependymomas"],
     ["Tuberous sclerosis","SEGA"],
     ["von Hippel-Lindau","hemangioblastoma"]],
- ap:"NF1 = glioma (optic) | NF2 = MSME (multiple schwannoma, meningioma, ependymoma)"},
+ ap:"NF1 = glioma (optic) | NF2-SWN = MSME (multiple schwannoma, meningioma, ependymoma)"},
 {p:"p2",t:"Cortical",q:"The differential diagnosis of a <b>cortical-based</b> tumor includes:",
  o:[["Oligodendroglioma, ganglioglioma, DNET","Cortical-based tumors (present with complex seizures)"],
     ["Lymphoma, GBM, metastasis","white matter / periventricular / GM-WM junction"],
@@ -507,14 +508,14 @@ const DATA=[
  o:[["Lipoma, dermoid, teratoma","Fat-containing lesions = lipoma, dermoid cyst, teratoma"],
     ["Epidermoid, arachnoid cyst, colloid cyst","ไม่มี fat"],
     ["Meningioma, schwannoma, chordoma","ไม่มี fat"],
-    ["Lymphoma, germinoma, PNET","hypercellular"]],
+    ["Lymphoma, germinoma, embryonal tumor (old: PNET)","hypercellular"]],
  ap:"Ruptured dermoid: fat droplets high T1 ใน subarachnoid space/ventricles + low density on CT"},
 {p:"p3",t:"Density",q:"Which tumors are typically <b>hyperdense</b> on non-contrast CT?",
- o:[["Lymphoma, colloid cyst, medulloblastoma (PNET-MB)","Hyperdense: hypercellular (lymphoma, PNET) หรือ proteinaceous (colloid cyst)"],
-    ["Low-grade astrocytoma, epidermoid, arachnoid cyst","hypodense"],
+ o:[["Lymphoma, colloid cyst, medulloblastoma (old: PNET-MB)","Hyperdense: hypercellular (lymphoma, embryonal tumor (old: PNET)) หรือ proteinaceous (colloid cyst)"],
+    ["Astrocytoma IDH-mutant grade 2 (old: low-grade astrocytoma), epidermoid, arachnoid cyst","hypodense"],
     ["Lipoma, dermoid, teratoma","fat = hypodense"],
     ["Pilocytic astrocytoma, hemangioblastoma, DNET","cystic/hypodense"]],
- ap:"Hyperdense + T2 dark = hypercellular (high N/C ratio) → lymphoma / PNET"},
+ ap:"Hyperdense + T2 dark = hypercellular (high N/C ratio) → lymphoma / embryonal tumor (old: PNET)"},
 {p:"p3",t:"Calcification",q:"A calcified intra-axial tumor is found. Statistically, which tumor is <b>more likely</b>?",
  o:[["Astrocytoma","Oligo calcify ~90% แต่ astrocytoma (Ca ~20%) พบบ่อยกว่ามาก → calcified intra-axial tumor มีโอกาสเป็น astrocytoma มากกว่า"],
     ["Oligodendroglioma","calcify บ่อยสุด แต่ prevalence ต่ำกว่า"],
@@ -593,22 +594,22 @@ const DATA=[
     ["Gradient echo cannot show flow","ผิด"],
     ["Calcification is always bright on T1","Ca ส่วนใหญ่ dark; บาง matrix bright ได้"]],
  ap:"High T1 causes ต้องแยกจาก enhancement: blood, fat, melanin, protein, Ca (บางชนิด), slow flow"},
-{p:"p3",t:"T2 dark",q:"Why are CNS lymphoma and PNET dark on T2WI?",
+{p:"p3",t:"T2 dark",q:"Why are CNS lymphoma and embryonal tumor (old: PNET) dark on T2WI?",
  o:[["Hypercellularity with high nuclear-cytoplasmic ratio (low water content)","Dense hypercellular → T2 dark และ hyperdense CT"],
     ["Hemosiderin deposition","paramagnetic effect — ไม่ใช่เหตุหลัก"],
     ["Flow voids","pattern ของ hemangioblastoma/AVM"],
     ["Fat content","fat T2 bright"]],
- ap:"Low T2 table: Hypercellularity (lymphoma, meningioma, PNET, germinoma, GBM, oligo, mucinous adeno mets) | Ca | Blood | Protein (colloid) | Melanin | Flow void (hemangioblastoma, AVM)"},
+ ap:"Low T2 table: Hypercellularity (lymphoma, meningioma, embryonal tumor (old: PNET), germinoma, GBM, oligo, mucinous adeno mets) | Ca | Blood | Protein (colloid) | Melanin | Flow void (hemangioblastoma, AVM)"},
 {p:"p3",t:"T2 dark",q:"Which tumor is <b>NOT</b> in the hypercellular (T2-dark) list?",
  o:[["Pilocytic astrocytoma","Pilocytic = cystic + T2 bright; ไม่อยู่ใน hypercellular list"],
     ["Germinoma","อยู่ใน list"],
     ["Meningioma","อยู่ใน list (dense/fibrous)"],
     ["Mucinous adenocarcinoma metastasis","อยู่ใน list (GI, lung, breast, GU)"]],
- ap:"Hypercellular T2-dark: Lymphoma, Meningioma, PNET, Germinoma, GBM, Oligodendroglioma, Mucinous mets"},
+ ap:"Hypercellular T2-dark: Lymphoma, Meningioma, embryonal tumor (old: PNET), Germinoma, GBM, Oligodendroglioma, Mucinous mets"},
 {p:"p3",t:"T2 dark",q:"Flow voids within a tumor on T2WI suggest:",
  o:[["Hemangioblastoma (or a vascular malformation)","Flow voids = vessels → hemangioblastoma; non-tumor: vascular malformation"],
     ["Epidermoid","ไม่มี flow void"],
-    ["Low-grade astrocytoma","ไม่มี"],
+    ["Astrocytoma, IDH-mutant, grade 2 (old: low-grade astrocytoma)","ไม่มี"],
     ["Colloid cyst","ไม่มี"]],
  ap:"T2 dark: ถาม 6 ข้อ — cellular? Ca? blood? protein? melanin? flow?"},
 {p:"p3",t:"T2 dark",q:"Why can mucinous metastases be low on T2WI?",
@@ -627,7 +628,7 @@ const DATA=[
  o:[["Abscess, epidermoid cyst, acute infarction","Abscess (viscous pus), epidermoid, acute infarct (cytotoxic edema)"],
     ["Most necrotic tumors","ส่วนใหญ่ no restriction แม้ใน necrotic/cystic part"],
     ["Arachnoid cyst","no restriction"],
-    ["Low-grade astrocytoma","no restriction"]],
+    ["Astrocytoma, IDH-mutant, grade 2 (old: low-grade astrocytoma)","no restriction"]],
  ap:"DWI bright: abscess / epidermoid / acute infarct (+ hypercellular tumor เช่น lymphoma ในความรู้ทั่วไป)"},
 {p:"p3",t:"DWI",q:"Two ring-enhancing lesions: one has bright DWI in the center, the other dark central DWI. Best interpretation:",
  o:[["Bright center = abscess; dark center = necrotic metastasis (e.g., lung)","Pus viscous → restriction; tumor necrosis → no restriction"],
@@ -675,8 +676,8 @@ const DATA=[
  ap:"Glioma follow-up: new enhancement → malignant transformation"},
 {p:"p4",t:"Grade",q:"Which <b>low-grade</b> tumors enhance vividly (exceptions to the glioma rule)?",
  o:[["Ganglioglioma and pilocytic astrocytoma","Low-grade แต่ enhance vividly"],
-    ["Glioblastoma and anaplastic astrocytoma","high grade"],
-    ["Low-grade fibrillary astrocytoma and DNET","มัก non-enhancing"],
+    ["Glioblastoma IDH-wildtype and astrocytoma IDH-mutant grade 3 (old: GBM and anaplastic astrocytoma)","high grade"],
+    ["Astrocytoma IDH-mutant grade 2 (old: low-grade fibrillary astrocytoma) and DNET","มัก non-enhancing"],
     ["Epidermoid and arachnoid cyst","no enhancement"]],
  ap:"Exceptions to 'enhancement = high grade': ganglioglioma, pilocytic astrocytoma"},
 {p:"p4",t:"Extent",q:"In infiltrating gliomas, where can tumor cells be found?",
@@ -692,13 +693,13 @@ const DATA=[
     ["Timing has no effect","ผิด"]],
  ap:"Protocol tip: contrast early, post-contrast T1 last"},
 {p:"p4",t:"Pattern",q:"Which lesions show <b>no</b> enhancement?",
- o:[["Low-grade astrocytoma, dermoid, epidermoid, arachnoid cyst","No enhancement list"],
+ o:[["Astrocytoma IDH-mutant grade 2 (old: low-grade astrocytoma), dermoid, epidermoid, arachnoid cyst","No enhancement list"],
     ["Meningioma, schwannoma, lymphoma","homogeneous"],
     ["GBM, oligodendroglioma, radiation necrosis","patchy"],
     ["Abscess, metastasis, MS","ring"]],
  ap:"Enhancement patterns: None / Homogeneous / Patchy / Ring"},
 {p:"p4",t:"Pattern",q:"Which tumor does <b>NOT</b> typically show homogeneous enhancement?",
- o:[["Glioblastoma","GBM = patchy / ring (heterogeneous)"],
+ o:[["Glioblastoma, IDH-wildtype (old: glioblastoma multiforme)","GBM = patchy / ring (heterogeneous)"],
     ["Germinoma","homogeneous (pineal, no BBB)"],
     ["Pituitary macroadenoma","homogeneous"],
     ["Schwannoma","homogeneous"]],
@@ -726,13 +727,13 @@ const DATA=[
     ["Best seen on non-contrast T1","ผิด"],
     ["Always calcified","ผิด"],
     ["Always DWI bright","ผิด"]],
- ap:"Gadolinium เพิ่ม conspicuity: leptomeningeal mets, small meningiomas/schwannomas ใน NF2"},
-{p:"p4",t:"Leptomeningeal",q:"In the NF2 example, what is the value of gadolinium?",
+ ap:"Gadolinium เพิ่ม conspicuity: leptomeningeal mets, small meningiomas/schwannomas ใน NF2-SWN"},
+{p:"p4",t:"Leptomeningeal",q:"In the NF2-SWN example, what is the value of gadolinium?",
  o:[["Improved conspicuity – meningiomas and schwannoma become easily seen","Gd → small extra-axial tumors เห็นชัด"],
     ["It differentiates fat from blood","fat-sat ต่างหาก"],
     ["It measures perfusion only","ไม่ใช่"],
     ["It shows calcification","CT ต่างหาก"]],
- ap:"Suspected NF2 / mets → post-contrast เสมอ"},
+ ap:"Suspected NF2-SWN / mets → post-contrast เสมอ"},
 
 // ===================== p5 : REGION DDx =====================
 {p:"p5",t:"Skull base",q:"Classic location distinction at the skull base:",
@@ -740,7 +741,7 @@ const DATA=[
     ["Chordoma – off-midline; chondrosarcoma – midline","กลับกัน"],
     ["Both always midline","ผิด"],
     ["Both always in the CPA","ผิด"]],
- ap:"Skull base table: chordoma, chondrosarcoma, esthesioneuroblastoma, lymphoma, metastases, myeloma, paraganglioma, sinonasal carcinoma"},
+ ap:"Skull base table: chordoma, chondrosarcoma, olfactory neuroblastoma (old: esthesioneuroblastoma), lymphoma, metastases, myeloma, paraganglioma, sinonasal carcinoma"},
 {p:"p5",t:"Skull base",q:"Midline tumor arising from the clivus: DDx in the article includes chordoma plus:",
  o:[["Metastasis and chondrosarcoma","Midline clivus → chordoma; DDx metastasis, chondrosarcoma"],
     ["Epidermoid and arachnoid cyst","ไม่ใช่"],
@@ -755,7 +756,7 @@ const DATA=[
  ap:"Black clivus + sclerotic clivus on CT + mass anterior to clivus → nasopharyngeal carcinoma intracranial extension"},
 {p:"p5",t:"Skull base",q:"Which tumor is <b>NOT</b> in the common skull base tumor table?",
  o:[["Ependymoma","ependymoma = ventricular/posterior fossa"],
-    ["Esthesioneuroblastoma","in table"],
+    ["Olfactory neuroblastoma (old: esthesioneuroblastoma)","in table"],
     ["Myeloma","in table"],
     ["Paraganglioma","in table"]],
  ap:"Skull base tumors arise from extracranial structures (sinonasal) or skull base itself (chordoma, chondrosarcoma, fibrous dysplasia)"},
@@ -798,27 +799,27 @@ const DATA=[
 {p:"p5",t:"Pineal",q:"Which lesion is <b>NOT</b> in the pineal region table?",
  o:[["Schwannoma","not listed for pineal"],
     ["Tectal glioma","in table"],
-    ["PNET (pineoblastoma)","in table"],
+    ["Pineoblastoma (old: pineal PNET)","in table"],
     ["Arachnoid cyst","in table"]],
- ap:"Pineal: Pineocytoma, Germ cell tumors, PNET, Tectal glioma, Meningioma, Dermoid, Arachnoid cyst"},
+ ap:"Pineal: Pineocytoma, Germ cell tumors, pineoblastoma (old: pineal PNET), Tectal glioma, Meningioma, Dermoid, Arachnoid cyst"},
 {p:"p5",t:"Ventricle",q:"Which tumor is <b>NOT</b> in the intraventricular tumor table?",
  o:[["Chordoma","skull base"],
     ["Central neurocytoma","in table"],
     ["Subependymoma","in table"],
     ["Colloid cyst","in table"]],
- ap:"Intraventricular: Ependymoma, Subependymoma, Choroid plexus papilloma, Central neurocytoma, Colloid cyst, Meningioma, Giant cell astrocytoma"},
+ ap:"Intraventricular: Ependymoma, Subependymoma, Choroid plexus papilloma, Central neurocytoma, Colloid cyst, Meningioma, SEGA (old: giant cell astrocytoma)"},
 {p:"p5",t:"Ventricle",q:"Calcified tumor in the 3rd ventricle region (article example). Diagnosis:",
- o:[["Giant cell astrocytoma","Article: tumor 3rd ventricle + calcification → giant cell astrocytoma (TS association)"],
+ o:[["Subependymal giant cell astrocytoma, SEGA (old: giant cell astrocytoma)","Article: tumor 3rd ventricle + calcification → SEGA (old: giant cell astrocytoma) (TS association)"],
     ["Colloid cyst","no Ca, hyperdense round"],
     ["Medulloblastoma","4th ventricle"],
     ["Schwannoma","CPA"]],
- ap:"Intraventricular calcified + TS → (subependymal) giant cell astrocytoma near foramen of Monro"},
+ ap:"Intraventricular calcified + TS → SEGA (old: giant cell astrocytoma) near foramen of Monro"},
 {p:"p5",t:"4th ventricle",q:"In <b>children</b>, the order of frequency for 4th ventricle tumors is:",
  o:[["Astrocytoma > medulloblastoma > ependymoma > brainstem glioma (dorsal exophytic)","ตามบทความ"],
     ["Metastasis > hemangioblastoma > choroid plexus papilloma","adult order"],
     ["Ependymoma > metastasis > meningioma","ผิด"],
     ["Medulloblastoma only","ผิด"]],
- ap:"4th V peds: Astro, Medullo (PNET-MB), Ependymoma, Brainstem glioma | adult: Mets, Hemangioblastoma, CPP, dermoid/epidermoid"},
+ ap:"4th V peds: Astro, Medullo (old: PNET-MB), Ependymoma, Brainstem glioma | adult: Mets, Hemangioblastoma, CPP, dermoid/epidermoid"},
 {p:"p5",t:"4th ventricle",q:"In <b>adults</b>, the most frequent 4th ventricle tumor is:",
  o:[["Metastasis","Adult 4th V tumors uncommon: mets > hemangioblastoma > CPP > dermoid/epidermoid"],
     ["Medulloblastoma","peds"],
@@ -847,7 +848,7 @@ const DATA=[
 // ===================== p6 : CASES (full approach) =====================
 {p:"p6",t:"Case",q:"45-year-old woman, stable complex-partial seizures for 15 years. MRI: a <b>non-enhancing, cortically based</b> tumor. Most likely diagnosis?",
  o:[["Ganglioglioma","Final dx ganglioglioma; DDx DNET, pilocytic astrocytoma"],
-    ["Glioblastoma","จะ enhance, mass effect, ไม่ stable 15 ปี"],
+    ["Glioblastoma, IDH-wildtype (old: glioblastoma multiforme)","จะ enhance, mass effect, ไม่ stable 15 ปี"],
     ["Metastasis","enhance, ไม่ใช่ long seizure history"],
     ["Meningioma","extra-axial, enhancing"]],
  ap:"<ol><li><b>Age</b>: adult middle-age</li><li><b>Location</b>: intra-axial, <b>cortical-based</b></li><li><b>Clinical</b>: long-standing complex seizure → slow-growing cortical tumor</li><li><b>Enhancement</b>: none (ganglioglioma enhance ได้แต่ไม่เสมอ)</li><li><b>DDx cortical</b>: oligodendroglioma, ganglioglioma, DNET (+pilocytic)</li><li><b>Mimics</b>: cerebritis, HSV, infarct, post-ictal</li></ol>"},
@@ -858,14 +859,14 @@ const DATA=[
     ["Epidermoid","no Ca/infiltration"]],
  ap:"<ol><li><b>Age</b>: adult</li><li><b>Location</b>: intra-axial, reaching cortex</li><li><b>CT</b>: calcification (oligo 90%)</li><li><b>Effect</b>: large but little mass effect → infiltrating</li><li><b>DDx</b>: oligodendroglioma > astrocytoma/GBM</li></ol>"},
 {p:"p6",t:"Case",q:"Adult with a diffusely infiltrating intra-axial lesion of the right temporal lobe involving cortex and much of the hemisphere, <b>minimal mass effect</b>, <b>no enhancement</b>. Most likely?",
- o:[["Low-grade (diffuse) astrocytoma","Infiltrative + minimal mass effect + no enhancement = LGA"],
-    ["Glioblastoma","would enhance (patchy/ring)"],
+ o:[["Astrocytoma, IDH-mutant, grade 2 (old: low-grade diffuse astrocytoma)","Infiltrative + minimal mass effect + no enhancement = astrocytoma IDH-mutant grade 2 (old: LGA)"],
+    ["Glioblastoma, IDH-wildtype (old: glioblastoma multiforme)","would enhance (patchy/ring)"],
     ["Lymphoma","homogeneous vivid enhancement"],
     ["Metastasis","expansive, enhancing"]],
  ap:"<ol><li><b>Location</b>: intra-axial, white matter + cortex</li><li><b>Effect</b>: big lesion, little mass effect → infiltrating glioma</li><li><b>Enhancement</b>: none → low grade</li><li>Note: tumor cells extend beyond signal abnormality → complete resection ไม่ได้</li></ol>"},
 {p:"p6",t:"Case",q:"Large right hemispheric tumor with limited mass effect, <b>heterogeneous</b> T2/FLAIR, <b>patchy enhancement</b> and a cystic component with ring enhancement. Diagnosis?",
- o:[["Glioblastoma","Infiltrative + heterogeneous + patchy/ring enhancement = GBM; 'virtually no other tumor behaves this way'"],
-    ["Low-grade astrocytoma","no enhancement"],
+ o:[["Glioblastoma, IDH-wildtype (old: glioblastoma multiforme)","Infiltrative + heterogeneous + patchy/ring enhancement = GBM; 'virtually no other tumor behaves this way'"],
+    ["Astrocytoma, IDH-mutant, grade 2 (old: low-grade astrocytoma)","no enhancement"],
     ["Meningioma","extra-axial homogeneous"],
     ["Pilocytic astrocytoma","peds posterior fossa cyst + nodule"]],
  ap:"<ol><li><b>Age</b>: older adult</li><li><b>Location</b>: intra-axial hemispheric (may cross corpus callosum)</li><li><b>Signal</b>: heterogeneous T2/FLAIR</li><li><b>Enhancement</b>: patchy + ring → high grade</li><li><b>Effect</b>: limited mass effect → infiltrative</li><li>Tumor extends beyond FLAIR edema</li></ol>"},
@@ -898,7 +899,7 @@ const DATA=[
     ["Pineocytoma","adult"],
     ["Meningioma","adult"],
     ["Tectal glioma","non-enhancing tectal plate"]],
- ap:"<ol><li><b>Age/sex</b>: young boy</li><li><b>Location</b>: pineal (no BBB → enhances)</li><li><b>Clinical</b>: Parinaud</li><li><b>DDx pineal</b>: pineocytoma, germ cell, PNET, tectal glioma, meningioma, dermoid, arachnoid cyst</li></ol>"},
+ ap:"<ol><li><b>Age/sex</b>: young boy</li><li><b>Location</b>: pineal (no BBB → enhances)</li><li><b>Clinical</b>: Parinaud</li><li><b>DDx pineal</b>: pineocytoma, germ cell, pineoblastoma (old: pineal PNET), tectal glioma, meningioma, dermoid, arachnoid cyst</li></ol>"},
 {p:"p6",t:"Case",q:"Child with a 4th ventricle tumor that extends to the <b>prepontine</b> area and into the <b>foramen magnum</b>. Diagnosis?",
  o:[["Ependymoma","Extension through foramina of Luschka/Magendie"],
     ["Hemangioblastoma","adult"],
@@ -906,10 +907,10 @@ const DATA=[
     ["Oligodendroglioma","supratentorial cortical"]],
  ap:"<ol><li><b>Age</b>: child → posterior fossa</li><li><b>Location</b>: 4th ventricle</li><li><b>Spread</b>: through foramina → ependymoma</li><li><b>Other clues</b>: Ca 50%; seeding → image spine</li></ol>"},
 {p:"p6",t:"Case",q:"42-year-old man, mild head trauma. Incidental left temporal T2 lesion, <b>no enhancement</b>, normal DWI; slight growth on follow-up. Diagnosis?",
- o:[["Low-grade astrocytoma","Non-enhancing, slowly growing intra-axial lesion"],
+ o:[["Astrocytoma, IDH-mutant, grade 2 (old: low-grade astrocytoma)","Non-enhancing, slowly growing intra-axial lesion"],
     ["Acute infarct","DWI restriction"],
     ["Abscess","ring enhancement + DWI restriction"],
-    ["Glioblastoma","enhancing, rapid"]],
+    ["Glioblastoma, IDH-wildtype (old: glioblastoma multiforme)","enhancing, rapid"]],
  ap:"<ol><li><b>Location</b>: intra-axial temporal</li><li><b>Enhancement</b>: none → low grade</li><li><b>DWI</b>: normal (not infarct/abscess)</li><li><b>Follow-up</b>: growth → tumor; infiltrating cells in normal-appearing brain</li></ol>"},
 {p:"p6",t:"Case",q:"Coronal T1WI shows multiple T1-hyperintense droplets in the subarachnoid space; NECT shows fat-density foci. Diagnosis?",
  o:[["Ruptured dermoid cyst","Fat: high T1 + low density CT, scattered after rupture"],
@@ -918,7 +919,7 @@ const DATA=[
     ["Epidermoid","no fat, DWI restriction"]],
  ap:"<ol><li><b>CT/MR</b>: fat (−100 HU, T1 bright)</li><li>Confirm: fat-sat / chemical shift</li><li><b>Fat lesions</b>: lipoma, dermoid, teratoma</li></ol>"},
 {p:"p6",t:"Case",q:"Patient with multiple homogeneously enhancing extra-axial masses: two dural-based and one along a cranial nerve. Best unifying diagnosis?",
- o:[["NF2 with meningiomas and schwannoma","Multiple meningiomas + schwannoma = NF2"],
+ o:[["NF2-related schwannomatosis (old: NF2) with meningiomas and schwannoma","Multiple meningiomas + schwannoma = NF2-SWN"],
     ["Multiple metastases","usually intra-axial at GM-WM junction"],
     ["Multicentric GBM","intra-axial"],
     ["Tuberous sclerosis","tubers, SEGA"]],
@@ -932,8 +933,8 @@ const DATA=[
 {p:"p6",t:"Case",q:"Ring-enhancing lesion with surrounding edema; central portion is <b>bright on DWI</b>. Most likely?",
  o:[["Cerebral abscess","Pus viscosity → restricted diffusion"],
     ["Necrotic lung metastasis","necrosis = no restriction"],
-    ["Glioblastoma","necrosis no restriction, thick irregular wall"],
-    ["Low-grade astrocytoma","no enhancement"]],
+    ["Glioblastoma, IDH-wildtype (old: glioblastoma multiforme)","necrosis no restriction, thick irregular wall"],
+    ["Astrocytoma, IDH-mutant, grade 2 (old: low-grade astrocytoma)","no enhancement"]],
  ap:"<ol><li><b>Enhancement</b>: ring → met, GBM, abscess, MS, hematoma</li><li><b>DWI</b>: central restriction → abscess</li><li><b>Pseudotumor?</b> yes</li></ol>"}
 ];
 
@@ -953,6 +954,7 @@ if(!TCM_USERS[TCM_AUTH]){const g=document.getElementById("gate");g.hidden=false;
     if(TCM_USERS[k]){try{localStorage.setItem("tcm-nk-auth",k)}catch(_){}location.reload()}
     else{document.getElementById("ge").textContent="รหัสผ่านไม่ถูกต้อง";document.getElementById("gp").value=""}};
   return}
+const RENAME={"Low-grade astrocytoma": "Astrocytoma, IDH-mutant, grade 2 (old: low-grade astrocytoma)", "Low-grade (diffuse) astrocytoma": "Astrocytoma, IDH-mutant, grade 2 (old: low-grade diffuse astrocytoma)", "Glioblastoma": "Glioblastoma, IDH-wildtype (old: glioblastoma multiforme)", "Gliomatosis cerebri": "Diffuse glioma with gliomatosis cerebri pattern (old: gliomatosis cerebri)", "Primary CNS lymphoma": "Primary diffuse large B-cell lymphoma of the CNS (old: primary CNS lymphoma)", "Neurofibromatosis type II": "NF2-related schwannomatosis (old: neurofibromatosis type II)", "PNET (medulloblastoma)": "Medulloblastoma (old: PNET-MB)", "PNET (pineoblastoma)": "Pineoblastoma (old: pineal PNET)", "Lymphoma, germinoma, PNET": "Lymphoma, germinoma, embryonal tumor (old: PNET)", "Lymphoma, colloid cyst, medulloblastoma (PNET-MB)": "Lymphoma, colloid cyst, medulloblastoma (old: PNET-MB)", "Low-grade astrocytoma, epidermoid, arachnoid cyst": "Astrocytoma IDH-mutant grade 2 (old: low-grade astrocytoma), epidermoid, arachnoid cyst", "Low-grade astrocytoma, dermoid, epidermoid, arachnoid cyst": "Astrocytoma IDH-mutant grade 2 (old: low-grade astrocytoma), dermoid, epidermoid, arachnoid cyst", "Glioblastoma and anaplastic astrocytoma": "Glioblastoma IDH-wildtype and astrocytoma IDH-mutant grade 3 (old: GBM and anaplastic astrocytoma)", "Low-grade fibrillary astrocytoma and DNET": "Astrocytoma IDH-mutant grade 2 (old: low-grade fibrillary astrocytoma) and DNET", "Choroid plexus papilloma, anaplastic astrocytoma, teratoma": "Choroid plexus papilloma, high-grade astrocytoma (old: anaplastic astrocytoma), teratoma", "Lymphoma, multicentric glioblastoma, gliomatosis cerebri": "Lymphoma, multicentric glioblastoma, diffuse glioma with gliomatosis cerebri pattern (old: gliomatosis cerebri)", "Giant cell astrocytoma": "Subependymal giant cell astrocytoma, SEGA (old: giant cell astrocytoma)", "Esthesioneuroblastoma": "Olfactory neuroblastoma (old: esthesioneuroblastoma)", "NF2 with meningiomas and schwannoma": "NF2-related schwannomatosis (old: NF2) with meningiomas and schwannoma"};
 const PS=["p1","p2","p3","p4","p5","p6"];
 const LS="quizcard-brain-v1-"+TCM_AUTH;
 function load(){let loc={},lt=0;try{loc=JSON.parse(localStorage.getItem(LS))||{};lt=loc._t||0}catch(e){}
@@ -960,7 +962,7 @@ function load(){let loc={},lt=0;try{loc=JSON.parse(localStorage.getItem(LS))||{}
 function save(){S._t=Date.now();try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}if(window.__cloud)window.__cloud.save(S)}
 const mk=v=>Object.fromEntries(PS.map(p=>[p,typeof v==="function"?v():v]));
 const S=Object.assign({pool:"p1",dis:[],shuffle:false,wrongOnly:false,unansOnly:false,ans:mk(()=>({})),idx:mk(0),oseed:mk(0),theme:null,hl:mk(()=>({})),pen:"y",hlOn:true},load());
-PS.forEach(p=>{S.ans[p]=S.ans[p]||{};S.hl[p]=S.hl[p]||{};if(S.idx[p]==null)S.idx[p]=0;if(S.oseed[p]==null)S.oseed[p]=0});
+PS.forEach(p=>{S.ans[p]=S.ans[p]||{};S.hl[p]=S.hl[p]||{};if(S.idx[p]==null)S.idx[p]=0;if(S.oseed[p]==null)S.oseed[p]=0;for(const k in S.ans[p]){const v=S.ans[p][k];if(RENAME[v])S.ans[p][k]=RENAME[v]}});
 
 function rng(seed){let a=seed>>>0;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 function shuf(arr,r){const a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
