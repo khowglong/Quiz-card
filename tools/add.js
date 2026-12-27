@@ -5,7 +5,7 @@ const D=path.join(__dirname,"../data/"),F=D+"added.js",die=m=>{console.error(m);
 const s=JSON.parse(fs.readFileSync(process.argv[2],"utf8")),rep=process.argv.includes("--replace");
 const old=fs.readFileSync(F,"utf8"),lines=old.split("\n").filter(Boolean),mine=l=>l.startsWith(`ADD({"id":${JSON.stringify(s.id)},`);
 const c={};vm.createContext(c);
-vm.runInContext(["neuro","chest","nuclear","exam","map"].map(f=>fs.readFileSync(D+f+".js","utf8")).join("\n")+"\n"+lines.filter(l=>!mine(l)).join("\n")+"\n;this.R=ROT;this.S=SETNAME;this.W=WMCASES",c);
+vm.runInContext(["neuro","chest","nuclear","imgs","exam","map"].map(f=>fs.readFileSync(D+f+".js","utf8")).join("\n")+"\n"+lines.filter(l=>!mine(l)).join("\n")+"\n;this.R=ROT;this.S=SETNAME;this.W=WMCASES",c);
 if(!/^[a-z][a-z0-9]{3,30}$/.test(s.id||""))die("id ต้องเป็น a-z0-9 ยาว 4-31 ตัว เช่น s05neonatalchest");
 if(c.S[s.id])die("id ซ้ำกับชุดเดิม: "+s.id);
 if(lines.some(mine)&&!rep)die("มีชุดนี้แล้ว ใช้ --replace ถ้าต้องการแก้");

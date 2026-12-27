@@ -147,7 +147,7 @@ details.apcard summary{cursor:pointer;font-weight:600;color:var(--accent)}
 .mode button[aria-pressed="true"]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
 figure.qi{margin:0;background:#000;border-radius:8px;overflow:hidden;position:relative}
 figure.qi img{display:block;width:100%;max-height:420px;object-fit:contain;background:#000}
-figure.qi .tag{position:absolute;top:6px;left:6px;font:600 10.5px 'JetBrains Mono',monospace;background:rgba(0,0,0,.7);color:#fff;padding:2px 6px;border-radius:4px}
+figure.qi .tag{display:block;font:600 10.5px 'JetBrains Mono',monospace;background:#111;color:#fff;padding:6px 8px 0}
 figure.qi.lt,figure.qi.lt img{background:#fff}figure.qi.lt img{max-height:640px}
 .lesson .vtw{overflow-x:auto}table.vt{border-collapse:collapse;width:100%;font-size:12.5px;min-width:640px}table.vt th,table.vt td{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left;vertical-align:top}table.vt th{font-size:11.5px;color:var(--muted,#888)}
 figure.qi figcaption{font-size:11px;color:#bbb;padding:5px 8px;background:#111}
@@ -267,12 +267,13 @@ if(TCM_USERS[TCM_AUTH])document.body.className="";
     <div class="map" id="map"></div>
   </section>
   </div>
-  <p class="ref">รูปภาพ: Radiopaedia.org (CC BY-NC-SA 3.0, ระบุผู้ส่งเคสใต้ภาพ) · เนื้อหา Neurology จาก Notion ของ KW Jirachai + ความรู้ทั่วไป (AI เขียนเพิ่ม) · อ้างอิง brain tumor: Smithuis R, Montanera W. Systematic Approach to Brain Tumors. The Radiology Assistant (2008) — <a href="https://radiologyassistant.nl/neuroradiology/brain-tumor/systematic-approach" target="_blank" rel="noopener">radiologyassistant.nl</a> รวมข้อความจากตาราง/รูปในบทความ · คำถาม เคส และคำอธิบายเขียนโดย AI จากเนื้อหาบทความ · บทความเป็นปี 2008 — ชื่อโรคปรับเป็น WHO CNS5 (2021) โดยวงเล็บชื่อเก่าไว้</p>
+  <p class="ref">รูปภาพ: บทความ open access ใน PubMed Central และ Radiopaedia.org (สิทธิ์ CC ระบุเครดิตใต้ภาพ) · เนื้อหา Neurology จาก Notion ของ KW Jirachai + ความรู้ทั่วไป (AI เขียนเพิ่ม) · อ้างอิง brain tumor: Smithuis R, Montanera W. Systematic Approach to Brain Tumors. The Radiology Assistant (2008) — <a href="https://radiologyassistant.nl/neuroradiology/brain-tumor/systematic-approach" target="_blank" rel="noopener">radiologyassistant.nl</a> รวมข้อความจากตาราง/รูปในบทความ · คำถาม เคส และคำอธิบายเขียนโดย AI จากเนื้อหาบทความ · บทความเป็นปี 2008 — ชื่อโรคปรับเป็น WHO CNS5 (2021) โดยวงเล็บชื่อเก่าไว้</p>
 </div></div>
 
 <script src="data/neuro.js"></script>
 <script src="data/chest.js"></script>
 <script src="data/nuclear.js"></script>
+<script src="data/imgs.js"></script>
 <script src="data/exam.js"></script>
 <script>
 // ไฟล์ที่เปลี่ยนทุกครั้งที่เพิ่มชุด: ใส่เวลาต่อท้ายไม่ให้เบราว์เซอร์ใช้ไฟล์เก่า
@@ -310,7 +311,7 @@ function hashStr(s){let h=2166136261;for(const c of s){h^=c.codePointAt(0);h=Mat
 
 const Q={};PS.forEach(p=>Q[p]=[]);
 const cnt={};
-EXAM.forEach(d=>{cnt[d.p]=(cnt[d.p]||0)+1;const id=d.p+"-h"+cnt[d.p];
+EXAM.forEach(d=>{cnt[d.p]=(cnt[d.p]||0)+1;const id=/_i\d\d$/.test(d.img||"")?d.img:d.p+"-h"+cnt[d.p];
   const opts=d.o.map((x,i)=>({text:x[0],exp:x[1],ok:i===0}));
   Q[d.p].push({id,d:d.t,tag:d.t,q:d.q,opts:shuf(opts,rng(hashStr("bt"+id))),ansText:d.o[0][0],ap:d.ap,img:d.img})});
 {let k=0;WMCASES.forEach(c=>{k++;if(WM_DROP.includes(k))return;Q.w.push({id:"w-"+k,kind:"case",d:c.t,tag:c.t,q:c.q,imgs:c.img.map(x=>x[0]),c1:c.c1,c2:c.c2,c3:c.c3,ans:c.ans,ddx:c.ddx,opts:[]})})}
