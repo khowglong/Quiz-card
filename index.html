@@ -239,7 +239,7 @@ if(TCM_USERS[TCM_AUTH])document.body.className="";
   <section style="display:flex;flex-direction:column;gap:8px">
     <div class="mode"><button id="mLearn">เรียน</button><button id="mQuiz">ข้อสอบ</button></div>
     <div class="pool" id="sets" role="group" aria-label="ชุดข้อสอบ"></div>
-    <span class="label">หมวด</span>
+    <span class="label" id="chipl">หมวด</span>
     <div class="chips" id="chips"></div>
     <div class="toggles quizonly">
       <label><input type="checkbox" id="shuffle"> สุ่มลำดับ</label>
@@ -327,7 +327,7 @@ function computeView(keepId){
 }
 function renderChips(){
   const c=$("chips");const TP=topics();const act=S.dis.filter(d=>TP.includes(d));
-  c.innerHTML="";
+  c.innerHTML="";c.style.display=$("chipl").style.display=TP.length>1?"":"none";
   const all=document.createElement("button");all.className="chip";all.textContent="ทั้งหมด";all.setAttribute("aria-pressed",act.length?"false":"true");
   all.onclick=()=>{S.dis=S.dis.filter(d=>!TP.includes(d));S.idx[S.pool]=0;save();full()};c.appendChild(all);
   TP.forEach(d=>{const b=document.createElement("button");b.className="chip";b.textContent=d;b.setAttribute("aria-pressed",act.includes(d)?"true":"false");

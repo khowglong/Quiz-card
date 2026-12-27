@@ -2,7 +2,7 @@
 DATA.push(...[
 {
 "p": "cs",
-"t": "Rotation 1",
+"t": "Chest signs",
 "q": "<b>Air bronchogram sign</b> บอกถึงอะไร?",
 "o": [
 [
@@ -10,23 +10,23 @@ DATA.push(...[
 "bronchi ดำ (มีลม) แตกแขนงอยู่ใน opacity ขาว"
 ],
 [
-"LLL collapse",
-"Flat waist sign"
+"Bronchial rupture",
+"Fallen lung sign"
 ],
 [
-"Mass อยู่ posterior mediastinum",
-"Cervicothoracic sign"
+"Subcarinal lymphadenopathy",
+"Doughnut sign"
 ],
 [
-"Enlarged pulmonary artery ไม่ใช่ mass",
-"Hilum convergence sign"
+"Sarcoidosis",
+"1-2-3 (Garland triad) sign"
 ]
 ],
 "ap": "<b>Air bronchogram sign</b>: bronchi ดำ (มีลม) แตกแขนงอยู่ใน opacity ขาว → Airspace disease (pneumonia, edema, ARDS, lymphoma)"
 },
 {
 "p": "cs",
-"t": "Rotation 1",
+"t": "Chest signs",
 "q": "<b>Air crescent sign</b> บอกถึงอะไร?",
 "o": [
 [
@@ -34,23 +34,23 @@ DATA.push(...[
 "เสี้ยวอากาศล้อมรอบ mass ใน cavity"
 ],
 [
-"Upper lobe volume loss",
-"Juxtaphrenic peak sign"
+"RLL collapse",
+"Upper triangle sign"
 ],
 [
-"Mass อยู่ posterior mediastinum",
-"Cervicothoracic sign"
+"Extrapulmonary/pleural-based lesion",
+"Incomplete sharp margin sign"
 ],
 [
-"Airspace disease (pneumonia, edema, ARDS, lymphoma)",
-"Air bronchogram sign"
+"Septic emboli, hematogenous metastasis, AVM",
+"Feeding vessel sign"
 ]
 ],
 "ap": "<b>Air crescent sign</b>: เสี้ยวอากาศล้อมรอบ mass ใน cavity → Aspergilloma หรือ angioinvasive aspergillosis ระยะฟื้นตัว"
 },
 {
 "p": "cs",
-"t": "Rotation 1",
+"t": "Chest signs",
 "q": "<b>Bulging fissure sign</b> บอกถึงอะไร?",
 "o": [
 [
@@ -58,23 +58,23 @@ DATA.push(...[
 "lobar consolidation ดัน fissure ให้โป่งออก มักเป็น RUL"
 ],
 [
-"Bronchial rupture",
-"Fallen lung sign"
+"Mass ไม่ได้อยู่ที่ hilum (อยู่ anterior หรือ posterior mediastinum)",
+"Hilum overlay sign"
+],
+[
+"Enlarged pulmonary artery ไม่ใช่ mass",
+"Hilum convergence sign"
 ],
 [
 "Central obstructing carcinoma",
 "Golden S sign"
-],
-[
-"Pericardial effusion",
-"Oreo cookie sign"
 ]
 ],
 "ap": "<b>Bulging fissure sign</b>: lobar consolidation ดัน fissure ให้โป่งออก มักเป็น RUL → Exudate ปริมาณมาก, classic คือ Klebsiella pneumonia"
 },
 {
 "p": "cs",
-"t": "Rotation 1",
+"t": "Chest signs",
 "q": "<b>Continuous diaphragm sign</b> บอกถึงอะไร?",
 "o": [
 [
@@ -82,23 +82,23 @@ DATA.push(...[
 "เห็น diaphragm เป็นเส้นต่อเนื่องข้าม midline ใต้หัวใจ"
 ],
 [
-"Lower lobe pathology (pneumonia, effusion)",
-"Spine sign"
+"Rounded atelectasis",
+"Comet tail sign"
 ],
 [
-"Exudate ปริมาณมาก, classic คือ Klebsiella pneumonia",
-"Bulging fissure sign"
+"Invasive aspergillosis",
+"CT halo sign"
 ],
 [
-"Bronchial rupture",
-"Fallen lung sign"
+"Extrapulmonary/pleural-based lesion",
+"Incomplete sharp margin sign"
 ]
 ],
 "ap": "<b>Continuous diaphragm sign</b>: เห็น diaphragm เป็นเส้นต่อเนื่องข้าม midline ใต้หัวใจ → Pneumomediastinum"
 },
 {
 "p": "cs",
-"t": "Rotation 1",
+"t": "Chest signs",
 "q": "<b>Cervicothoracic sign</b> บอกถึงอะไร?",
 "o": [
 [
@@ -106,23 +106,23 @@ DATA.push(...[
 "mediastinal mass ที่เห็นขอบชัดเหนือระดับ clavicle"
 ],
 [
-"LLL collapse",
-"Flat waist sign"
+"Exudate ปริมาณมาก, classic คือ Klebsiella pneumonia",
+"Bulging fissure sign"
 ],
 [
-"Aspergilloma หรือ angioinvasive aspergillosis ระยะฟื้นตัว",
-"Air crescent sign"
+"Pulmonary embolism",
+"Westermark sign"
 ],
 [
-"ABPA, bronchial atresia",
-"Gloved finger sign"
+"Enlarged pulmonary artery ไม่ใช่ mass",
+"Hilum convergence sign"
 ]
 ],
 "ap": "<b>Cervicothoracic sign</b>: mediastinal mass ที่เห็นขอบชัดเหนือระดับ clavicle → Mass อยู่ posterior mediastinum"
 },
 {
 "p": "cs",
-"t": "Rotation 1",
+"t": "Chest signs",
 "q": "<b>Deep sulcus sign</b> บอกถึงอะไร?",
 "o": [
 [
@@ -130,23 +130,23 @@ DATA.push(...[
 "supine CXR: costophrenic sulcus ลึกและดำผิดปกติ"
 ],
 [
-"Exudate ปริมาณมาก, classic คือ Klebsiella pneumonia",
-"Bulging fissure sign"
+"LUL collapse",
+"Luftsichel sign"
 ],
 [
-"Mass อยู่ posterior mediastinum",
-"Cervicothoracic sign"
+"Bronchiectasis",
+"Tram track sign"
 ],
 [
-"Upper lobe volume loss",
-"Juxtaphrenic peak sign"
+"Adenocarcinoma, LCH, metastasis",
+"Cheerios sign"
 ]
 ],
 "ap": "<b>Deep sulcus sign</b>: supine CXR: costophrenic sulcus ลึกและดำผิดปกติ → Pneumothorax"
 },
 {
 "p": "cs",
-"t": "Rotation 1",
+"t": "Chest signs",
 "q": "<b>Fallen lung sign</b> บอกถึงอะไร?",
 "o": [
 [
@@ -154,23 +154,23 @@ DATA.push(...[
 "collapsed lung ตกลงด้านล่าง-ด้านข้าง ไม่หดเข้า hilum"
 ],
 [
-"Pneumomediastinum",
-"Continuous diaphragm sign"
+"CTD-associated ILD",
+"Anterior upper lobe sign"
 ],
 [
-"LLL collapse",
-"Flat waist sign"
+"Lower lobe pathology (pneumonia, effusion)",
+"Spine sign"
 ],
 [
-"ใช้ localize เช่น RML บัง right heart border",
-"Silhouette sign"
+"Extrapulmonary/pleural-based lesion",
+"Incomplete sharp margin sign"
 ]
 ],
 "ap": "<b>Fallen lung sign</b>: collapsed lung ตกลงด้านล่าง-ด้านข้าง ไม่หดเข้า hilum → Bronchial rupture"
 },
 {
 "p": "cs",
-"t": "Rotation 1",
+"t": "Chest signs",
 "q": "<b>Gloved finger sign</b> บอกถึงอะไร?",
 "o": [
 [
@@ -178,23 +178,23 @@ DATA.push(...[
 "tubular branching opacity จาก mucoid impaction ใน dilated bronchi"
 ],
 [
-"LUL collapse",
-"Luftsichel sign"
+"Mass ไม่ได้อยู่ที่ hilum (อยู่ anterior หรือ posterior mediastinum)",
+"Hilum overlay sign"
 ],
 [
-"Pneumomediastinum",
-"Continuous diaphragm sign"
+"Lower lobe pathology (pneumonia, effusion)",
+"Spine sign"
 ],
 [
-"Central obstructing carcinoma",
-"Golden S sign"
+"Pneumothorax",
+"Deep sulcus sign"
 ]
 ],
 "ap": "<b>Gloved finger sign</b>: tubular branching opacity จาก mucoid impaction ใน dilated bronchi → ABPA, bronchial atresia"
 },
 {
 "p": "cs",
-"t": "Rotation 1",
+"t": "Chest signs",
 "q": "<b>Golden S sign</b> บอกถึงอะไร?",
 "o": [
 [
@@ -202,23 +202,23 @@ DATA.push(...[
 "RUL collapse ร่วมกับ central mass ทำให้ minor fissure โค้งเป็น reverse S"
 ],
 [
-"Pneumomediastinum",
-"Continuous diaphragm sign"
+"Enlarged pulmonary artery ไม่ใช่ mass",
+"Hilum convergence sign"
 ],
 [
-"Pericardial effusion",
-"Oreo cookie sign"
+"LLL collapse",
+"Flat waist sign"
 ],
 [
-"Mass ไม่ได้อยู่ที่ hilum (อยู่ anterior หรือ posterior mediastinum)",
-"Hilum overlay sign"
+"Exudate ปริมาณมาก, classic คือ Klebsiella pneumonia",
+"Bulging fissure sign"
 ]
 ],
 "ap": "<b>Golden S sign</b>: RUL collapse ร่วมกับ central mass ทำให้ minor fissure โค้งเป็น reverse S → Central obstructing carcinoma"
 },
 {
 "p": "cs",
-"t": "Rotation 1",
+"t": "Chest signs",
 "q": "<b>Hampton hump sign</b> บอกถึงอะไร?",
 "o": [
 [
@@ -226,23 +226,23 @@ DATA.push(...[
 "wedge-shaped opacity ฐานชิด pleura"
 ],
 [
-"Pneumothorax",
-"Deep sulcus sign"
+"Pericardial effusion",
+"Oreo cookie sign"
 ],
 [
-"ใช้ localize เช่น RML บัง right heart border",
-"Silhouette sign"
+"Empyema",
+"Split pleura sign"
 ],
 [
-"Lower lobe pathology (pneumonia, effusion)",
-"Spine sign"
+"Adenocarcinoma, LCH, metastasis",
+"Cheerios sign"
 ]
 ],
 "ap": "<b>Hampton hump sign</b>: wedge-shaped opacity ฐานชิด pleura → Pulmonary infarction จาก PE"
 },
 {
 "p": "cs",
-"t": "Rotation 1",
+"t": "Chest signs",
 "q": "<b>Hilum overlay sign</b> บอกถึงอะไร?",
 "o": [
 [
@@ -250,12 +250,12 @@ DATA.push(...[
 "ยังเห็น hilar vessels ชัดผ่าน \"mass\""
 ],
 [
-"LUL collapse",
-"Luftsichel sign"
+"Recurrent respiratory papillomatosis ลามลงปอด",
+"Swiss cheese sign"
 ],
 [
-"Bronchial rupture",
-"Fallen lung sign"
+"Bronchiectasis",
+"Tram track sign"
 ],
 [
 "Enlarged pulmonary artery ไม่ใช่ mass",
@@ -266,7 +266,7 @@ DATA.push(...[
 },
 {
 "p": "cs",
-"t": "Rotation 1",
+"t": "Chest signs",
 "q": "<b>Hilum convergence sign</b> บอกถึงอะไร?",
 "o": [
 [
@@ -278,19 +278,19 @@ DATA.push(...[
 "Cervicothoracic sign"
 ],
 [
-"Pericardial effusion",
-"Oreo cookie sign"
+"Exudate ปริมาณมาก, classic คือ Klebsiella pneumonia",
+"Bulging fissure sign"
 ],
 [
-"Asbestos-related pleural disease",
-"Holly leaf sign"
+"Subcarinal lymphadenopathy",
+"Doughnut sign"
 ]
 ],
 "ap": "<b>Hilum convergence sign</b>: pulmonary vessels วิ่งเข้าหาขอบ \"mass\" → Enlarged pulmonary artery ไม่ใช่ mass"
 },
 {
 "p": "cs",
-"t": "Rotation 1",
+"t": "Chest signs",
 "q": "<b>Luftsichel sign</b> บอกถึงอะไร?",
 "o": [
 [
@@ -298,23 +298,23 @@ DATA.push(...[
 "crescent lucency ข้าง aortic arch จาก superior segment LLL ที่ hyperinflated"
 ],
 [
-"Lower lobe pathology (pneumonia, effusion)",
-"Spine sign"
+"Recurrent respiratory papillomatosis ลามลงปอด",
+"Swiss cheese sign"
 ],
 [
-"Bronchiectasis",
-"Tram track sign"
+"Pneumomediastinum",
+"Continuous diaphragm sign"
 ],
 [
-"Pericardial effusion",
-"Oreo cookie sign"
+"Ruptured hydatid cyst",
+"Water lily sign"
 ]
 ],
 "ap": "<b>Luftsichel sign</b>: crescent lucency ข้าง aortic arch จาก superior segment LLL ที่ hyperinflated → LUL collapse"
 },
 {
 "p": "cs",
-"t": "Rotation 1",
+"t": "Chest signs",
 "q": "<b>Silhouette sign</b> บอกถึงอะไร?",
 "o": [
 [
@@ -322,23 +322,23 @@ DATA.push(...[
 "ขอบโครงสร้างปกติหายไปเพราะ lesion density เท่ากันอยู่ติดกัน"
 ],
 [
-"Lower lobe pathology (pneumonia, effusion)",
-"Spine sign"
+"Enlarged pulmonary artery ไม่ใช่ mass",
+"Hilum convergence sign"
 ],
 [
-"Bronchial rupture",
-"Fallen lung sign"
+"Sarcoidosis",
+"Galaxy sign"
 ],
 [
-"Airspace disease (pneumonia, edema, ARDS, lymphoma)",
-"Air bronchogram sign"
+"Subcarinal lymphadenopathy",
+"Doughnut sign"
 ]
 ],
 "ap": "<b>Silhouette sign</b>: ขอบโครงสร้างปกติหายไปเพราะ lesion density เท่ากันอยู่ติดกัน → ใช้ localize เช่น RML บัง right heart border"
 },
 {
 "p": "cs",
-"t": "Rotation 1",
+"t": "Chest signs",
 "q": "<b>Juxtaphrenic peak sign</b> บอกถึงอะไร?",
 "o": [
 [
@@ -346,23 +346,23 @@ DATA.push(...[
 "peak เล็กแหลมที่ dome of diaphragm"
 ],
 [
-"Pneumothorax",
-"Deep sulcus sign"
+"Rounded atelectasis",
+"Comet tail sign"
 ],
 [
-"Asbestos-related pleural disease",
-"Holly leaf sign"
+"Pulmonary embolism",
+"Westermark sign"
 ],
 [
-"Enlarged pulmonary artery ไม่ใช่ mass",
-"Hilum convergence sign"
+"Bronchiectasis",
+"Signet ring sign"
 ]
 ],
 "ap": "<b>Juxtaphrenic peak sign</b>: peak เล็กแหลมที่ dome of diaphragm → Upper lobe volume loss"
 },
 {
 "p": "cs",
-"t": "Rotation 1",
+"t": "Chest signs",
 "q": "<b>Tram track sign</b> บอกถึงอะไร?",
 "o": [
 [
@@ -370,23 +370,23 @@ DATA.push(...[
 "CXR: เส้นขนานคู่จากผนัง bronchus หนา ไม่ taper"
 ],
 [
-"Mass อยู่ posterior mediastinum",
-"Cervicothoracic sign"
+"Acute PE",
+"Polo mint sign"
 ],
 [
-"LUL collapse",
-"Luftsichel sign"
+"Upper lobe volume loss",
+"Juxtaphrenic peak sign"
 ],
 [
-"Enlarged pulmonary artery ไม่ใช่ mass",
-"Hilum convergence sign"
+"LLL collapse",
+"Flat waist sign"
 ]
 ],
 "ap": "<b>Tram track sign</b>: CXR: เส้นขนานคู่จากผนัง bronchus หนา ไม่ taper → Bronchiectasis"
 },
 {
 "p": "cs",
-"t": "Rotation 1",
+"t": "Chest signs",
 "q": "<b>Spine sign</b> บอกถึงอะไร?",
 "o": [
 [
@@ -394,12 +394,12 @@ DATA.push(...[
 "lateral CXR: vertebral bodies ขาวขึ้นเมื่อไล่ลงล่าง"
 ],
 [
-"LUL collapse",
-"Luftsichel sign"
+"Hypersensitivity pneumonitis",
+"Headcheese (three-density) sign"
 ],
 [
-"Mass อยู่ posterior mediastinum",
-"Cervicothoracic sign"
+"Subcarinal lymphadenopathy",
+"Doughnut sign"
 ],
 [
 "Mass ไม่ได้อยู่ที่ hilum (อยู่ anterior หรือ posterior mediastinum)",
@@ -410,7 +410,7 @@ DATA.push(...[
 },
 {
 "p": "cs",
-"t": "Rotation 1",
+"t": "Chest signs",
 "q": "<b>Flat waist sign</b> บอกถึงอะไร?",
 "o": [
 [
@@ -418,28 +418,32 @@ DATA.push(...[
 "left heart border/waist แบนราบจาก cardiac rotation"
 ],
 [
-"Exudate ปริมาณมาก, classic คือ Klebsiella pneumonia",
-"Bulging fissure sign"
+"Hypersensitivity pneumonitis",
+"Headcheese (three-density) sign"
 ],
 [
-"ใช้ localize เช่น RML บัง right heart border",
-"Silhouette sign"
+"Bronchiectasis",
+"Signet ring sign"
 ],
 [
-"Upper lobe volume loss",
-"Juxtaphrenic peak sign"
+"Invasive mucinous adenocarcinoma, lymphoma, lipoid pneumonia",
+"CT angiogram sign"
 ]
 ],
 "ap": "<b>Flat waist sign</b>: left heart border/waist แบนราบจาก cardiac rotation → LLL collapse"
 },
 {
 "p": "cs",
-"t": "Rotation 1",
+"t": "Chest signs",
 "q": "<b>Doughnut sign</b> บอกถึงอะไร?",
 "o": [
 [
 "Subcarinal lymphadenopathy",
 "lateral CXR: ring density ใต้ carina"
+],
+[
+"Extrapulmonary/pleural-based lesion",
+"Incomplete sharp margin sign"
 ],
 [
 "LUL collapse",
@@ -448,22 +452,234 @@ DATA.push(...[
 [
 "Lower lobe pathology (pneumonia, effusion)",
 "Spine sign"
-],
-[
-"Pericardial effusion",
-"Oreo cookie sign"
 ]
 ],
 "ap": "<b>Doughnut sign</b>: lateral CXR: ring density ใต้ carina → Subcarinal lymphadenopathy"
 },
 {
 "p": "cs",
-"t": "Rotation 1",
+"t": "Chest signs",
 "q": "<b>Oreo cookie sign</b> บอกถึงอะไร?",
 "o": [
 [
 "Pericardial effusion",
 "lateral CXR: แถบน้ำแทรกระหว่าง epicardial fat กับ pericardial fat"
+],
+[
+"Invasive mucinous adenocarcinoma, lymphoma, lipoid pneumonia",
+"CT angiogram sign"
+],
+[
+"ใช้ localize เช่น RML บัง right heart border",
+"Silhouette sign"
+],
+[
+"Hypersensitivity pneumonitis",
+"Headcheese (three-density) sign"
+]
+],
+"ap": "<b>Oreo cookie sign</b>: lateral CXR: แถบน้ำแทรกระหว่าง epicardial fat กับ pericardial fat → Pericardial effusion"
+},
+{
+"p": "cs",
+"t": "Chest signs",
+"q": "<b>Holly leaf sign</b> บอกถึงอะไร?",
+"o": [
+[
+"Asbestos-related pleural disease",
+"calcified pleural plaque ขอบหยักหนาบน CXR"
+],
+[
+"ABPA, bronchial atresia",
+"Gloved finger sign"
+],
+[
+"COP, mucormycosis, pulmonary infarction, TB",
+"Reverse halo (atoll) sign"
+],
+[
+"Invasive mucinous adenocarcinoma, lymphoma, lipoid pneumonia",
+"CT angiogram sign"
+]
+],
+"ap": "<b>Holly leaf sign</b>: calcified pleural plaque ขอบหยักหนาบน CXR → Asbestos-related pleural disease"
+},
+{
+"p": "cs",
+"t": "Chest signs",
+"q": "<b>CT angiogram sign</b> บอกถึงอะไร?",
+"o": [
+[
+"Invasive mucinous adenocarcinoma, lymphoma, lipoid pneumonia",
+"enhancing vessels วิ่งผ่าน consolidation ที่ attenuation ต่ำ"
+],
+[
+"Bronchiectasis",
+"Signet ring sign"
+],
+[
+"Sarcoidosis",
+"1-2-3 (Garland triad) sign"
+],
+[
+"Pneumothorax",
+"Deep sulcus sign"
+]
+],
+"ap": "<b>CT angiogram sign</b>: enhancing vessels วิ่งผ่าน consolidation ที่ attenuation ต่ำ → Invasive mucinous adenocarcinoma, lymphoma, lipoid pneumonia"
+},
+{
+"p": "cs",
+"t": "Chest signs",
+"q": "<b>CT halo sign</b> บอกถึงอะไร?",
+"o": [
+[
+"Invasive aspergillosis",
+"GGO ล้อมรอบ nodule (hemorrhage)"
+],
+[
+"Pneumothorax",
+"Deep sulcus sign"
+],
+[
+"Bronchiectasis",
+"Tram track sign"
+],
+[
+"ใช้ localize เช่น RML บัง right heart border",
+"Silhouette sign"
+]
+],
+"ap": "<b>CT halo sign</b>: GGO ล้อมรอบ nodule (hemorrhage) → Invasive aspergillosis"
+},
+{
+"p": "cs",
+"t": "Chest signs",
+"q": "<b>Reverse halo (atoll) sign</b> บอกถึงอะไร?",
+"o": [
+[
+"COP, mucormycosis, pulmonary infarction, TB",
+"GGO ตรงกลาง มี ring consolidation ล้อม"
+],
+[
+"Sarcoidosis",
+"1-2-3 (Garland triad) sign"
+],
+[
+"Pericardial effusion",
+"Oreo cookie sign"
+],
+[
+"Recurrent respiratory papillomatosis ลามลงปอด",
+"Swiss cheese sign"
+]
+],
+"ap": "<b>Reverse halo (atoll) sign</b>: GGO ตรงกลาง มี ring consolidation ล้อม → COP, mucormycosis, pulmonary infarction, TB"
+},
+{
+"p": "cs",
+"t": "Chest signs",
+"q": "<b>Upper triangle sign</b> บอกถึงอะไร?",
+"o": [
+[
+"RLL collapse",
+"triangular opacity ที่ right upper mediastinum จาก mediastinal shift"
+],
+[
+"Invasive aspergillosis",
+"CT halo sign"
+],
+[
+"Mass อยู่ posterior mediastinum",
+"Cervicothoracic sign"
+],
+[
+"ใช้ localize เช่น RML บัง right heart border",
+"Silhouette sign"
+]
+],
+"ap": "<b>Upper triangle sign</b>: triangular opacity ที่ right upper mediastinum จาก mediastinal shift → RLL collapse"
+},
+{
+"p": "cs",
+"t": "Chest signs",
+"q": "<b>Westermark sign</b> บอกถึงอะไร?",
+"o": [
+[
+"Pulmonary embolism",
+"ปอดดำหรือ vascularity ลดลงเฉพาะส่วน (regional oligemia)"
+],
+[
+"Aspergilloma หรือ angioinvasive aspergillosis ระยะฟื้นตัว",
+"Air crescent sign"
+],
+[
+"Mass อยู่ posterior mediastinum",
+"Cervicothoracic sign"
+],
+[
+"Ruptured hydatid cyst",
+"Water lily sign"
+]
+],
+"ap": "<b>Westermark sign</b>: ปอดดำหรือ vascularity ลดลงเฉพาะส่วน (regional oligemia) → Pulmonary embolism"
+},
+{
+"p": "cs",
+"t": "Chest signs",
+"q": "<b>Comet tail sign</b> บอกถึงอะไร?",
+"o": [
+[
+"Rounded atelectasis",
+"vessels/bronchi โค้งเข้าหา subpleural mass"
+],
+[
+"CTD-associated ILD",
+"Straight edge sign"
+],
+[
+"Invasive aspergillosis",
+"CT halo sign"
+],
+[
+"Recurrent respiratory papillomatosis ลามลงปอด",
+"Swiss cheese sign"
+]
+],
+"ap": "<b>Comet tail sign</b>: vessels/bronchi โค้งเข้าหา subpleural mass → Rounded atelectasis"
+},
+{
+"p": "cs",
+"t": "Chest signs",
+"q": "<b>Signet ring sign</b> บอกถึงอะไร?",
+"o": [
+[
+"Bronchiectasis",
+"CT: dilated bronchus ใหญ่กว่า pulmonary artery ที่วิ่งคู่กัน"
+],
+[
+"LUL collapse",
+"Luftsichel sign"
+],
+[
+"Sarcoidosis",
+"Galaxy sign"
+],
+[
+"Pulmonary embolism",
+"Westermark sign"
+]
+],
+"ap": "<b>Signet ring sign</b>: CT: dilated bronchus ใหญ่กว่า pulmonary artery ที่วิ่งคู่กัน → Bronchiectasis"
+},
+{
+"p": "cs",
+"t": "Chest signs",
+"q": "<b>Split pleura sign</b> บอกถึงอะไร?",
+"o": [
+[
+"Empyema",
+"CECT: visceral และ parietal pleura หนาและ enhance แยกจากกันด้วย fluid"
 ],
 [
 "Asbestos-related pleural disease",
@@ -474,231 +690,15 @@ DATA.push(...[
 "Cervicothoracic sign"
 ],
 [
-"Pulmonary infarction จาก PE",
-"Hampton hump sign"
-]
-],
-"ap": "<b>Oreo cookie sign</b>: lateral CXR: แถบน้ำแทรกระหว่าง epicardial fat กับ pericardial fat → Pericardial effusion"
-},
-{
-"p": "cs",
-"t": "Rotation 1",
-"q": "<b>Holly leaf sign</b> บอกถึงอะไร?",
-"o": [
-[
-"Asbestos-related pleural disease",
-"calcified pleural plaque ขอบหยักหนาบน CXR"
-],
-[
-"Mass อยู่ posterior mediastinum",
-"Cervicothoracic sign"
-],
-[
-"Exudate ปริมาณมาก, classic คือ Klebsiella pneumonia",
-"Bulging fissure sign"
-],
-[
-"Airspace disease (pneumonia, edema, ARDS, lymphoma)",
-"Air bronchogram sign"
-]
-],
-"ap": "<b>Holly leaf sign</b>: calcified pleural plaque ขอบหยักหนาบน CXR → Asbestos-related pleural disease"
-},
-{
-"p": "cs",
-"t": "Rotation 2",
-"q": "<b>CT angiogram sign</b> บอกถึงอะไร?",
-"o": [
-[
-"Invasive mucinous adenocarcinoma, lymphoma, lipoid pneumonia",
-"enhancing vessels วิ่งผ่าน consolidation ที่ attenuation ต่ำ"
-],
-[
-"Pulmonary embolism",
-"Westermark sign"
-],
-[
-"Invasive aspergillosis",
-"CT halo sign"
-],
-[
-"Hypersensitivity pneumonitis",
-"Headcheese (three-density) sign"
-]
-],
-"ap": "<b>CT angiogram sign</b>: enhancing vessels วิ่งผ่าน consolidation ที่ attenuation ต่ำ → Invasive mucinous adenocarcinoma, lymphoma, lipoid pneumonia"
-},
-{
-"p": "cs",
-"t": "Rotation 2",
-"q": "<b>CT halo sign</b> บอกถึงอะไร?",
-"o": [
-[
-"Invasive aspergillosis",
-"GGO ล้อมรอบ nodule (hemorrhage)"
-],
-[
-"Acute PE",
-"Polo mint sign"
-],
-[
-"Pulmonary embolism",
-"Westermark sign"
-],
-[
-"Adenocarcinoma, LCH, metastasis",
-"Cheerios sign"
-]
-],
-"ap": "<b>CT halo sign</b>: GGO ล้อมรอบ nodule (hemorrhage) → Invasive aspergillosis"
-},
-{
-"p": "cs",
-"t": "Rotation 2",
-"q": "<b>Reverse halo (atoll) sign</b> บอกถึงอะไร?",
-"o": [
-[
-"COP, mucormycosis, pulmonary infarction, TB",
-"GGO ตรงกลาง มี ring consolidation ล้อม"
-],
-[
-"Septic emboli, hematogenous metastasis, AVM",
-"Feeding vessel sign"
-],
-[
-"RLL collapse",
-"Upper triangle sign"
-],
-[
-"Invasive aspergillosis",
-"CT halo sign"
-]
-],
-"ap": "<b>Reverse halo (atoll) sign</b>: GGO ตรงกลาง มี ring consolidation ล้อม → COP, mucormycosis, pulmonary infarction, TB"
-},
-{
-"p": "cs",
-"t": "Rotation 2",
-"q": "<b>Upper triangle sign</b> บอกถึงอะไร?",
-"o": [
-[
-"RLL collapse",
-"triangular opacity ที่ right upper mediastinum จาก mediastinal shift"
-],
-[
-"Pulmonary embolism",
-"Westermark sign"
-],
-[
-"Invasive mucinous adenocarcinoma, lymphoma, lipoid pneumonia",
-"CT angiogram sign"
-],
-[
-"Rounded atelectasis",
-"Comet tail sign"
-]
-],
-"ap": "<b>Upper triangle sign</b>: triangular opacity ที่ right upper mediastinum จาก mediastinal shift → RLL collapse"
-},
-{
-"p": "cs",
-"t": "Rotation 2",
-"q": "<b>Westermark sign</b> บอกถึงอะไร?",
-"o": [
-[
-"Pulmonary embolism",
-"ปอดดำหรือ vascularity ลดลงเฉพาะส่วน (regional oligemia)"
-],
-[
-"Bronchiectasis",
-"Signet ring sign"
-],
-[
-"Invasive aspergillosis",
-"CT halo sign"
-],
-[
-"Extrapulmonary/pleural-based lesion",
-"Incomplete sharp margin sign"
-]
-],
-"ap": "<b>Westermark sign</b>: ปอดดำหรือ vascularity ลดลงเฉพาะส่วน (regional oligemia) → Pulmonary embolism"
-},
-{
-"p": "cs",
-"t": "Rotation 2",
-"q": "<b>Comet tail sign</b> บอกถึงอะไร?",
-"o": [
-[
-"Rounded atelectasis",
-"vessels/bronchi โค้งเข้าหา subpleural mass"
-],
-[
-"Hypersensitivity pneumonitis",
-"Headcheese (three-density) sign"
-],
-[
-"Septic emboli, hematogenous metastasis, AVM",
-"Feeding vessel sign"
-],
-[
-"RLL collapse",
-"Upper triangle sign"
-]
-],
-"ap": "<b>Comet tail sign</b>: vessels/bronchi โค้งเข้าหา subpleural mass → Rounded atelectasis"
-},
-{
-"p": "cs",
-"t": "Rotation 2",
-"q": "<b>Signet ring sign</b> บอกถึงอะไร?",
-"o": [
-[
-"Bronchiectasis",
-"CT: dilated bronchus ใหญ่กว่า pulmonary artery ที่วิ่งคู่กัน"
-],
-[
-"Pulmonary embolism",
-"Westermark sign"
-],
-[
-"Invasive aspergillosis",
-"CT halo sign"
-],
-[
-"Acute PE",
-"Polo mint sign"
-]
-],
-"ap": "<b>Signet ring sign</b>: CT: dilated bronchus ใหญ่กว่า pulmonary artery ที่วิ่งคู่กัน → Bronchiectasis"
-},
-{
-"p": "cs",
-"t": "Rotation 2",
-"q": "<b>Split pleura sign</b> บอกถึงอะไร?",
-"o": [
-[
-"Empyema",
-"CECT: visceral และ parietal pleura หนาและ enhance แยกจากกันด้วย fluid"
-],
-[
-"Hypersensitivity pneumonitis",
-"Headcheese (three-density) sign"
-],
-[
-"Invasive aspergillosis",
-"CT halo sign"
-],
-[
-"Adenocarcinoma, LCH, metastasis",
-"Cheerios sign"
+"Pericardial effusion",
+"Oreo cookie sign"
 ]
 ],
 "ap": "<b>Split pleura sign</b>: CECT: visceral และ parietal pleura หนาและ enhance แยกจากกันด้วย fluid → Empyema"
 },
 {
 "p": "cs",
-"t": "Rotation 2",
+"t": "Chest signs",
 "q": "<b>Incomplete sharp margin sign</b> บอกถึงอะไร?",
 "o": [
 [
@@ -706,23 +706,23 @@ DATA.push(...[
 "lesion ขอบชัดด้านหนึ่ง อีกด้านจางหาย"
 ],
 [
-"Hypersensitivity pneumonitis",
-"Headcheese (three-density) sign"
-],
-[
-"COP, mucormycosis, pulmonary infarction, TB",
-"Reverse halo (atoll) sign"
+"Lower lobe pathology (pneumonia, effusion)",
+"Spine sign"
 ],
 [
 "Acute PE",
 "Polo mint sign"
+],
+[
+"Central obstructing carcinoma",
+"Golden S sign"
 ]
 ],
 "ap": "<b>Incomplete sharp margin sign</b>: lesion ขอบชัดด้านหนึ่ง อีกด้านจางหาย → Extrapulmonary/pleural-based lesion"
 },
 {
 "p": "cs",
-"t": "Rotation 2",
+"t": "Chest signs",
 "q": "<b>Cheerios sign</b> บอกถึงอะไร?",
 "o": [
 [
@@ -730,23 +730,23 @@ DATA.push(...[
 "nodule ที่มี central lucency"
 ],
 [
-"Bronchiectasis",
-"Signet ring sign"
+"Pneumothorax",
+"Deep sulcus sign"
 ],
 [
-"Pulmonary embolism",
-"Westermark sign"
+"CTD-associated ILD",
+"Straight edge sign"
 ],
 [
-"Rounded atelectasis",
-"Comet tail sign"
+"Subcarinal lymphadenopathy",
+"Doughnut sign"
 ]
 ],
 "ap": "<b>Cheerios sign</b>: nodule ที่มี central lucency → Adenocarcinoma, LCH, metastasis"
 },
 {
 "p": "cs",
-"t": "Rotation 2",
+"t": "Chest signs",
 "q": "<b>Feeding vessel sign</b> บอกถึงอะไร?",
 "o": [
 [
@@ -754,23 +754,23 @@ DATA.push(...[
 "vessel วิ่งเข้าหา nodule โดยตรง"
 ],
 [
+"LUL collapse",
+"Luftsichel sign"
+],
+[
+"Airspace disease (pneumonia, edema, ARDS, lymphoma)",
+"Air bronchogram sign"
+],
+[
 "Bronchiectasis",
-"Signet ring sign"
-],
-[
-"Pulmonary embolism",
-"Westermark sign"
-],
-[
-"Acute PE",
-"Polo mint sign"
+"Tram track sign"
 ]
 ],
 "ap": "<b>Feeding vessel sign</b>: vessel วิ่งเข้าหา nodule โดยตรง → Septic emboli, hematogenous metastasis, AVM"
 },
 {
 "p": "cs",
-"t": "Rotation 2",
+"t": "Chest signs",
 "q": "<b>Headcheese (three-density) sign</b> บอกถึงอะไร?",
 "o": [
 [
@@ -778,23 +778,23 @@ DATA.push(...[
 "GGO + normal lung + lucent air trapping ปนกัน"
 ],
 [
-"Rounded atelectasis",
-"Comet tail sign"
+"ใช้ localize เช่น RML บัง right heart border",
+"Silhouette sign"
 ],
 [
-"RLL collapse",
-"Upper triangle sign"
+"Subcarinal lymphadenopathy",
+"Doughnut sign"
 ],
 [
-"Adenocarcinoma, LCH, metastasis",
-"Cheerios sign"
+"Recurrent respiratory papillomatosis ลามลงปอด",
+"Swiss cheese sign"
 ]
 ],
 "ap": "<b>Headcheese (three-density) sign</b>: GGO + normal lung + lucent air trapping ปนกัน → Hypersensitivity pneumonitis"
 },
 {
 "p": "cs",
-"t": "Rotation 2",
+"t": "Chest signs",
 "q": "<b>Polo mint sign</b> บอกถึงอะไร?",
 "o": [
 [
@@ -806,19 +806,19 @@ DATA.push(...[
 "Incomplete sharp margin sign"
 ],
 [
-"Bronchiectasis",
-"Signet ring sign"
+"Pneumomediastinum",
+"Continuous diaphragm sign"
 ],
 [
-"RLL collapse",
-"Upper triangle sign"
+"Subcarinal lymphadenopathy",
+"Doughnut sign"
 ]
 ],
 "ap": "<b>Polo mint sign</b>: CTPA axial: central filling defect มี contrast ล้อมรอบ → Acute PE"
 },
 {
 "p": "cs",
-"t": "Rotation 3",
+"t": "Chest signs",
 "q": "<b>1-2-3 (Garland triad) sign</b> บอกถึงอะไร?",
 "o": [
 [
@@ -826,23 +826,23 @@ DATA.push(...[
 "right paratracheal + bilateral hilar adenopathy"
 ],
 [
-"Recurrent respiratory papillomatosis ลามลงปอด",
-"Swiss cheese sign"
+"Mass อยู่ posterior mediastinum",
+"Cervicothoracic sign"
 ],
 [
-"CTD-associated ILD",
-"Straight edge sign"
+"Empyema",
+"Split pleura sign"
 ],
 [
-"Ruptured hydatid cyst",
-"Water lily sign"
+"Pneumomediastinum",
+"Continuous diaphragm sign"
 ]
 ],
 "ap": "<b>1-2-3 (Garland triad) sign</b>: right paratracheal + bilateral hilar adenopathy → Sarcoidosis"
 },
 {
 "p": "cs",
-"t": "Rotation 3",
+"t": "Chest signs",
 "q": "<b>Galaxy sign</b> บอกถึงอะไร?",
 "o": [
 [
@@ -850,23 +850,23 @@ DATA.push(...[
 "mass จาก micronodules รวมตัวกัน มี satellite nodules รอบขอบ"
 ],
 [
-"CTD-associated ILD",
-"Anterior upper lobe sign"
+"LLL collapse",
+"Flat waist sign"
 ],
 [
-"Ruptured hydatid cyst",
-"Water lily sign"
+"Bronchiectasis",
+"Signet ring sign"
 ],
 [
-"Recurrent respiratory papillomatosis ลามลงปอด",
-"Swiss cheese sign"
+"Airspace disease (pneumonia, edema, ARDS, lymphoma)",
+"Air bronchogram sign"
 ]
 ],
 "ap": "<b>Galaxy sign</b>: mass จาก micronodules รวมตัวกัน มี satellite nodules รอบขอบ → Sarcoidosis"
 },
 {
 "p": "cs",
-"t": "Rotation 3",
+"t": "Chest signs",
 "q": "<b>Water lily sign</b> บอกถึงอะไร?",
 "o": [
 [
@@ -874,23 +874,23 @@ DATA.push(...[
 "membrane ยับย่นลอยบนผิวน้ำใน cyst"
 ],
 [
-"CTD-associated ILD",
-"Straight edge sign"
+"Exudate ปริมาณมาก, classic คือ Klebsiella pneumonia",
+"Bulging fissure sign"
 ],
 [
-"Recurrent respiratory papillomatosis ลามลงปอด",
-"Swiss cheese sign"
+"Subcarinal lymphadenopathy",
+"Doughnut sign"
 ],
 [
 "Sarcoidosis",
-"1-2-3 (Garland triad) sign"
+"Galaxy sign"
 ]
 ],
 "ap": "<b>Water lily sign</b>: membrane ยับย่นลอยบนผิวน้ำใน cyst → Ruptured hydatid cyst"
 },
 {
 "p": "cs",
-"t": "Rotation 3",
+"t": "Chest signs",
 "q": "<b>Swiss cheese sign</b> บอกถึงอะไร?",
 "o": [
 [
@@ -898,23 +898,23 @@ DATA.push(...[
 "multiple cystic/cavitary lucencies กระจายในปอด"
 ],
 [
+"Pulmonary infarction จาก PE",
+"Hampton hump sign"
+],
+[
+"Pneumomediastinum",
+"Continuous diaphragm sign"
+],
+[
 "CTD-associated ILD",
-"Straight edge sign"
-],
-[
-"Sarcoidosis",
-"Galaxy sign"
-],
-[
-"Ruptured hydatid cyst",
-"Water lily sign"
+"Anterior upper lobe sign"
 ]
 ],
 "ap": "<b>Swiss cheese sign</b>: multiple cystic/cavitary lucencies กระจายในปอด → Recurrent respiratory papillomatosis ลามลงปอด"
 },
 {
 "p": "cs",
-"t": "Rotation 3",
+"t": "Chest signs",
 "q": "<b>Straight edge sign</b> บอกถึงอะไร?",
 "o": [
 [
@@ -922,23 +922,23 @@ DATA.push(...[
 "fibrosis จำกัดที่ lung bases ขอบบนตัดตรง ไม่ลามขึ้น"
 ],
 [
-"Sarcoidosis",
-"Galaxy sign"
+"LLL collapse",
+"Flat waist sign"
 ],
 [
-"Ruptured hydatid cyst",
-"Water lily sign"
+"Invasive mucinous adenocarcinoma, lymphoma, lipoid pneumonia",
+"CT angiogram sign"
 ],
 [
-"Recurrent respiratory papillomatosis ลามลงปอด",
-"Swiss cheese sign"
+"Extrapulmonary/pleural-based lesion",
+"Incomplete sharp margin sign"
 ]
 ],
 "ap": "<b>Straight edge sign</b>: fibrosis จำกัดที่ lung bases ขอบบนตัดตรง ไม่ลามขึ้น → CTD-associated ILD"
 },
 {
 "p": "cs",
-"t": "Rotation 3",
+"t": "Chest signs",
 "q": "<b>Anterior upper lobe sign</b> บอกถึงอะไร?",
 "o": [
 [
@@ -950,19 +950,19 @@ DATA.push(...[
 "1-2-3 (Garland triad) sign"
 ],
 [
-"Recurrent respiratory papillomatosis ลามลงปอด",
-"Swiss cheese sign"
+"Asbestos-related pleural disease",
+"Holly leaf sign"
 ],
 [
-"Ruptured hydatid cyst",
-"Water lily sign"
+"Pneumomediastinum",
+"Continuous diaphragm sign"
 ]
 ],
 "ap": "<b>Anterior upper lobe sign</b>: fibrosis เด่นที่ anterior upper lobe ร่วมกับ lower lobe → CTD-associated ILD"
 },
 {
 "p": "cs",
-"t": "Rotation 1",
+"t": "Chest signs",
 "q": "bronchi ดำ (มีลม) แตกแขนงอยู่ใน opacity ขาว คือ sign ใด?",
 "o": [
 [
@@ -970,23 +970,23 @@ DATA.push(...[
 "Airspace disease (pneumonia, edema, ARDS, lymphoma)"
 ],
 [
-"Gloved finger sign",
-"tubular branching opacity จาก mucoid impaction ใน dilated bronchi"
+"Holly leaf sign",
+"calcified pleural plaque ขอบหยักหนาบน CXR"
 ],
 [
-"Hilum overlay sign",
-"ยังเห็น hilar vessels ชัดผ่าน \"mass\""
+"Juxtaphrenic peak sign",
+"peak เล็กแหลมที่ dome of diaphragm"
 ],
 [
-"Hilum convergence sign",
-"pulmonary vessels วิ่งเข้าหาขอบ \"mass\""
+"Luftsichel sign",
+"crescent lucency ข้าง aortic arch จาก superior segment LLL ที่ hyperinflated"
 ]
 ],
 "ap": "<b>Air bronchogram sign</b> → Airspace disease (pneumonia, edema, ARDS, lymphoma)"
 },
 {
 "p": "cs",
-"t": "Rotation 1",
+"t": "Chest signs",
 "q": "เสี้ยวอากาศล้อมรอบ mass ใน cavity คือ sign ใด?",
 "o": [
 [
@@ -994,23 +994,23 @@ DATA.push(...[
 "Aspergilloma หรือ angioinvasive aspergillosis ระยะฟื้นตัว"
 ],
 [
+"Polo mint sign",
+"CTPA axial: central filling defect มี contrast ล้อมรอบ"
+],
+[
+"Upper triangle sign",
+"triangular opacity ที่ right upper mediastinum จาก mediastinal shift"
+],
+[
 "Cervicothoracic sign",
 "mediastinal mass ที่เห็นขอบชัดเหนือระดับ clavicle"
-],
-[
-"Bulging fissure sign",
-"lobar consolidation ดัน fissure ให้โป่งออก มักเป็น RUL"
-],
-[
-"Juxtaphrenic peak sign",
-"peak เล็กแหลมที่ dome of diaphragm"
 ]
 ],
 "ap": "<b>Air crescent sign</b> → Aspergilloma หรือ angioinvasive aspergillosis ระยะฟื้นตัว"
 },
 {
 "p": "cs",
-"t": "Rotation 1",
+"t": "Chest signs",
 "q": "lobar consolidation ดัน fissure ให้โป่งออก มักเป็น RUL คือ sign ใด?",
 "o": [
 [
@@ -1018,23 +1018,23 @@ DATA.push(...[
 "Exudate ปริมาณมาก, classic คือ Klebsiella pneumonia"
 ],
 [
-"Doughnut sign",
-"lateral CXR: ring density ใต้ carina"
+"Hilum overlay sign",
+"ยังเห็น hilar vessels ชัดผ่าน \"mass\""
 ],
 [
-"Hilum convergence sign",
-"pulmonary vessels วิ่งเข้าหาขอบ \"mass\""
+"Incomplete sharp margin sign",
+"lesion ขอบชัดด้านหนึ่ง อีกด้านจางหาย"
 ],
 [
-"Holly leaf sign",
-"calcified pleural plaque ขอบหยักหนาบน CXR"
+"CT halo sign",
+"GGO ล้อมรอบ nodule (hemorrhage)"
 ]
 ],
 "ap": "<b>Bulging fissure sign</b> → Exudate ปริมาณมาก, classic คือ Klebsiella pneumonia"
 },
 {
 "p": "cs",
-"t": "Rotation 1",
+"t": "Chest signs",
 "q": "เห็น diaphragm เป็นเส้นต่อเนื่องข้าม midline ใต้หัวใจ คือ sign ใด?",
 "o": [
 [
@@ -1042,23 +1042,23 @@ DATA.push(...[
 "Pneumomediastinum"
 ],
 [
-"Gloved finger sign",
-"tubular branching opacity จาก mucoid impaction ใน dilated bronchi"
+"Feeding vessel sign",
+"vessel วิ่งเข้าหา nodule โดยตรง"
 ],
 [
-"Hampton hump sign",
-"wedge-shaped opacity ฐานชิด pleura"
+"Anterior upper lobe sign",
+"fibrosis เด่นที่ anterior upper lobe ร่วมกับ lower lobe"
 ],
 [
-"Hilum convergence sign",
-"pulmonary vessels วิ่งเข้าหาขอบ \"mass\""
+"Air crescent sign",
+"เสี้ยวอากาศล้อมรอบ mass ใน cavity"
 ]
 ],
 "ap": "<b>Continuous diaphragm sign</b> → Pneumomediastinum"
 },
 {
 "p": "cs",
-"t": "Rotation 1",
+"t": "Chest signs",
 "q": "mediastinal mass ที่เห็นขอบชัดเหนือระดับ clavicle คือ sign ใด?",
 "o": [
 [
@@ -1066,23 +1066,23 @@ DATA.push(...[
 "Mass อยู่ posterior mediastinum"
 ],
 [
-"Air crescent sign",
-"เสี้ยวอากาศล้อมรอบ mass ใน cavity"
+"Galaxy sign",
+"mass จาก micronodules รวมตัวกัน มี satellite nodules รอบขอบ"
+],
+[
+"Oreo cookie sign",
+"lateral CXR: แถบน้ำแทรกระหว่าง epicardial fat กับ pericardial fat"
 ],
 [
 "Golden S sign",
 "RUL collapse ร่วมกับ central mass ทำให้ minor fissure โค้งเป็น reverse S"
-],
-[
-"Continuous diaphragm sign",
-"เห็น diaphragm เป็นเส้นต่อเนื่องข้าม midline ใต้หัวใจ"
 ]
 ],
 "ap": "<b>Cervicothoracic sign</b> → Mass อยู่ posterior mediastinum"
 },
 {
 "p": "cs",
-"t": "Rotation 1",
+"t": "Chest signs",
 "q": "supine CXR: costophrenic sulcus ลึกและดำผิดปกติ คือ sign ใด?",
 "o": [
 [
@@ -1090,23 +1090,23 @@ DATA.push(...[
 "Pneumothorax"
 ],
 [
-"Doughnut sign",
-"lateral CXR: ring density ใต้ carina"
+"Straight edge sign",
+"fibrosis จำกัดที่ lung bases ขอบบนตัดตรง ไม่ลามขึ้น"
 ],
 [
-"Flat waist sign",
-"left heart border/waist แบนราบจาก cardiac rotation"
+"Anterior upper lobe sign",
+"fibrosis เด่นที่ anterior upper lobe ร่วมกับ lower lobe"
 ],
 [
-"Gloved finger sign",
-"tubular branching opacity จาก mucoid impaction ใน dilated bronchi"
+"Oreo cookie sign",
+"lateral CXR: แถบน้ำแทรกระหว่าง epicardial fat กับ pericardial fat"
 ]
 ],
 "ap": "<b>Deep sulcus sign</b> → Pneumothorax"
 },
 {
 "p": "cs",
-"t": "Rotation 1",
+"t": "Chest signs",
 "q": "collapsed lung ตกลงด้านล่าง-ด้านข้าง ไม่หดเข้า hilum คือ sign ใด?",
 "o": [
 [
@@ -1114,23 +1114,23 @@ DATA.push(...[
 "Bronchial rupture"
 ],
 [
-"Bulging fissure sign",
-"lobar consolidation ดัน fissure ให้โป่งออก มักเป็น RUL"
-],
-[
-"Air bronchogram sign",
-"bronchi ดำ (มีลม) แตกแขนงอยู่ใน opacity ขาว"
-],
-[
 "Juxtaphrenic peak sign",
 "peak เล็กแหลมที่ dome of diaphragm"
+],
+[
+"Spine sign",
+"lateral CXR: vertebral bodies ขาวขึ้นเมื่อไล่ลงล่าง"
+],
+[
+"Oreo cookie sign",
+"lateral CXR: แถบน้ำแทรกระหว่าง epicardial fat กับ pericardial fat"
 ]
 ],
 "ap": "<b>Fallen lung sign</b> → Bronchial rupture"
 },
 {
 "p": "cs",
-"t": "Rotation 1",
+"t": "Chest signs",
 "q": "tubular branching opacity จาก mucoid impaction ใน dilated bronchi คือ sign ใด?",
 "o": [
 [
@@ -1138,23 +1138,23 @@ DATA.push(...[
 "ABPA, bronchial atresia"
 ],
 [
-"Juxtaphrenic peak sign",
-"peak เล็กแหลมที่ dome of diaphragm"
+"Westermark sign",
+"ปอดดำหรือ vascularity ลดลงเฉพาะส่วน (regional oligemia)"
 ],
 [
-"Cervicothoracic sign",
-"mediastinal mass ที่เห็นขอบชัดเหนือระดับ clavicle"
+"1-2-3 (Garland triad) sign",
+"right paratracheal + bilateral hilar adenopathy"
 ],
 [
-"Fallen lung sign",
-"collapsed lung ตกลงด้านล่าง-ด้านข้าง ไม่หดเข้า hilum"
+"Doughnut sign",
+"lateral CXR: ring density ใต้ carina"
 ]
 ],
 "ap": "<b>Gloved finger sign</b> → ABPA, bronchial atresia"
 },
 {
 "p": "cs",
-"t": "Rotation 1",
+"t": "Chest signs",
 "q": "RUL collapse ร่วมกับ central mass ทำให้ minor fissure โค้งเป็น reverse S คือ sign ใด?",
 "o": [
 [
@@ -1162,23 +1162,23 @@ DATA.push(...[
 "Central obstructing carcinoma"
 ],
 [
-"Hilum overlay sign",
-"ยังเห็น hilar vessels ชัดผ่าน \"mass\""
+"Air bronchogram sign",
+"bronchi ดำ (มีลม) แตกแขนงอยู่ใน opacity ขาว"
 ],
 [
-"Hampton hump sign",
-"wedge-shaped opacity ฐานชิด pleura"
+"Incomplete sharp margin sign",
+"lesion ขอบชัดด้านหนึ่ง อีกด้านจางหาย"
 ],
 [
-"Fallen lung sign",
-"collapsed lung ตกลงด้านล่าง-ด้านข้าง ไม่หดเข้า hilum"
+"Silhouette sign",
+"ขอบโครงสร้างปกติหายไปเพราะ lesion density เท่ากันอยู่ติดกัน"
 ]
 ],
 "ap": "<b>Golden S sign</b> → Central obstructing carcinoma"
 },
 {
 "p": "cs",
-"t": "Rotation 1",
+"t": "Chest signs",
 "q": "wedge-shaped opacity ฐานชิด pleura คือ sign ใด?",
 "o": [
 [
@@ -1186,28 +1186,104 @@ DATA.push(...[
 "Pulmonary infarction จาก PE"
 ],
 [
-"Deep sulcus sign",
-"supine CXR: costophrenic sulcus ลึกและดำผิดปกติ"
+"CT halo sign",
+"GGO ล้อมรอบ nodule (hemorrhage)"
 ],
 [
-"Golden S sign",
-"RUL collapse ร่วมกับ central mass ทำให้ minor fissure โค้งเป็น reverse S"
+"Upper triangle sign",
+"triangular opacity ที่ right upper mediastinum จาก mediastinal shift"
 ],
 [
-"Oreo cookie sign",
-"lateral CXR: แถบน้ำแทรกระหว่าง epicardial fat กับ pericardial fat"
+"Bulging fissure sign",
+"lobar consolidation ดัน fissure ให้โป่งออก มักเป็น RUL"
 ]
 ],
 "ap": "<b>Hampton hump sign</b> → Pulmonary infarction จาก PE"
 },
 {
 "p": "cs",
-"t": "Rotation 1",
+"t": "Chest signs",
 "q": "ยังเห็น hilar vessels ชัดผ่าน \"mass\" คือ sign ใด?",
 "o": [
 [
 "Hilum overlay sign",
 "Mass ไม่ได้อยู่ที่ hilum (อยู่ anterior หรือ posterior mediastinum)"
+],
+[
+"Galaxy sign",
+"mass จาก micronodules รวมตัวกัน มี satellite nodules รอบขอบ"
+],
+[
+"Juxtaphrenic peak sign",
+"peak เล็กแหลมที่ dome of diaphragm"
+],
+[
+"Air crescent sign",
+"เสี้ยวอากาศล้อมรอบ mass ใน cavity"
+]
+],
+"ap": "<b>Hilum overlay sign</b> → Mass ไม่ได้อยู่ที่ hilum (อยู่ anterior หรือ posterior mediastinum)"
+},
+{
+"p": "cs",
+"t": "Chest signs",
+"q": "pulmonary vessels วิ่งเข้าหาขอบ \"mass\" คือ sign ใด?",
+"o": [
+[
+"Hilum convergence sign",
+"Enlarged pulmonary artery ไม่ใช่ mass"
+],
+[
+"Hampton hump sign",
+"wedge-shaped opacity ฐานชิด pleura"
+],
+[
+"Air crescent sign",
+"เสี้ยวอากาศล้อมรอบ mass ใน cavity"
+],
+[
+"Spine sign",
+"lateral CXR: vertebral bodies ขาวขึ้นเมื่อไล่ลงล่าง"
+]
+],
+"ap": "<b>Hilum convergence sign</b> → Enlarged pulmonary artery ไม่ใช่ mass"
+},
+{
+"p": "cs",
+"t": "Chest signs",
+"q": "crescent lucency ข้าง aortic arch จาก superior segment LLL ที่ hyperinflated คือ sign ใด?",
+"o": [
+[
+"Luftsichel sign",
+"LUL collapse"
+],
+[
+"Upper triangle sign",
+"triangular opacity ที่ right upper mediastinum จาก mediastinal shift"
+],
+[
+"Air bronchogram sign",
+"bronchi ดำ (มีลม) แตกแขนงอยู่ใน opacity ขาว"
+],
+[
+"Air crescent sign",
+"เสี้ยวอากาศล้อมรอบ mass ใน cavity"
+]
+],
+"ap": "<b>Luftsichel sign</b> → LUL collapse"
+},
+{
+"p": "cs",
+"t": "Chest signs",
+"q": "ขอบโครงสร้างปกติหายไปเพราะ lesion density เท่ากันอยู่ติดกัน คือ sign ใด?",
+"o": [
+[
+"Silhouette sign",
+"ใช้ localize เช่น RML บัง right heart border"
+],
+[
+"Gloved finger sign",
+"tubular branching opacity จาก mucoid impaction ใน dilated bronchi"
 ],
 [
 "Flat waist sign",
@@ -1216,89 +1292,13 @@ DATA.push(...[
 [
 "Continuous diaphragm sign",
 "เห็น diaphragm เป็นเส้นต่อเนื่องข้าม midline ใต้หัวใจ"
-],
-[
-"Hilum convergence sign",
-"pulmonary vessels วิ่งเข้าหาขอบ \"mass\""
-]
-],
-"ap": "<b>Hilum overlay sign</b> → Mass ไม่ได้อยู่ที่ hilum (อยู่ anterior หรือ posterior mediastinum)"
-},
-{
-"p": "cs",
-"t": "Rotation 1",
-"q": "pulmonary vessels วิ่งเข้าหาขอบ \"mass\" คือ sign ใด?",
-"o": [
-[
-"Hilum convergence sign",
-"Enlarged pulmonary artery ไม่ใช่ mass"
-],
-[
-"Tram track sign",
-"CXR: เส้นขนานคู่จากผนัง bronchus หนา ไม่ taper"
-],
-[
-"Fallen lung sign",
-"collapsed lung ตกลงด้านล่าง-ด้านข้าง ไม่หดเข้า hilum"
-],
-[
-"Hilum overlay sign",
-"ยังเห็น hilar vessels ชัดผ่าน \"mass\""
-]
-],
-"ap": "<b>Hilum convergence sign</b> → Enlarged pulmonary artery ไม่ใช่ mass"
-},
-{
-"p": "cs",
-"t": "Rotation 1",
-"q": "crescent lucency ข้าง aortic arch จาก superior segment LLL ที่ hyperinflated คือ sign ใด?",
-"o": [
-[
-"Luftsichel sign",
-"LUL collapse"
-],
-[
-"Holly leaf sign",
-"calcified pleural plaque ขอบหยักหนาบน CXR"
-],
-[
-"Hampton hump sign",
-"wedge-shaped opacity ฐานชิด pleura"
-],
-[
-"Hilum convergence sign",
-"pulmonary vessels วิ่งเข้าหาขอบ \"mass\""
-]
-],
-"ap": "<b>Luftsichel sign</b> → LUL collapse"
-},
-{
-"p": "cs",
-"t": "Rotation 1",
-"q": "ขอบโครงสร้างปกติหายไปเพราะ lesion density เท่ากันอยู่ติดกัน คือ sign ใด?",
-"o": [
-[
-"Silhouette sign",
-"ใช้ localize เช่น RML บัง right heart border"
-],
-[
-"Fallen lung sign",
-"collapsed lung ตกลงด้านล่าง-ด้านข้าง ไม่หดเข้า hilum"
-],
-[
-"Air bronchogram sign",
-"bronchi ดำ (มีลม) แตกแขนงอยู่ใน opacity ขาว"
-],
-[
-"Spine sign",
-"lateral CXR: vertebral bodies ขาวขึ้นเมื่อไล่ลงล่าง"
 ]
 ],
 "ap": "<b>Silhouette sign</b> → ใช้ localize เช่น RML บัง right heart border"
 },
 {
 "p": "cs",
-"t": "Rotation 1",
+"t": "Chest signs",
 "q": "peak เล็กแหลมที่ dome of diaphragm คือ sign ใด?",
 "o": [
 [
@@ -1306,23 +1306,23 @@ DATA.push(...[
 "Upper lobe volume loss"
 ],
 [
-"Fallen lung sign",
-"collapsed lung ตกลงด้านล่าง-ด้านข้าง ไม่หดเข้า hilum"
+"Reverse halo (atoll) sign",
+"GGO ตรงกลาง มี ring consolidation ล้อม"
 ],
 [
-"Gloved finger sign",
-"tubular branching opacity จาก mucoid impaction ใน dilated bronchi"
+"Air bronchogram sign",
+"bronchi ดำ (มีลม) แตกแขนงอยู่ใน opacity ขาว"
 ],
 [
-"Deep sulcus sign",
-"supine CXR: costophrenic sulcus ลึกและดำผิดปกติ"
+"Headcheese (three-density) sign",
+"GGO + normal lung + lucent air trapping ปนกัน"
 ]
 ],
 "ap": "<b>Juxtaphrenic peak sign</b> → Upper lobe volume loss"
 },
 {
 "p": "cs",
-"t": "Rotation 1",
+"t": "Chest signs",
 "q": "CXR: เส้นขนานคู่จากผนัง bronchus หนา ไม่ taper คือ sign ใด?",
 "o": [
 [
@@ -1330,23 +1330,23 @@ DATA.push(...[
 "Bronchiectasis"
 ],
 [
-"Holly leaf sign",
-"calcified pleural plaque ขอบหยักหนาบน CXR"
+"Continuous diaphragm sign",
+"เห็น diaphragm เป็นเส้นต่อเนื่องข้าม midline ใต้หัวใจ"
 ],
 [
-"Golden S sign",
-"RUL collapse ร่วมกับ central mass ทำให้ minor fissure โค้งเป็น reverse S"
+"CT halo sign",
+"GGO ล้อมรอบ nodule (hemorrhage)"
 ],
 [
-"Air crescent sign",
-"เสี้ยวอากาศล้อมรอบ mass ใน cavity"
+"Cervicothoracic sign",
+"mediastinal mass ที่เห็นขอบชัดเหนือระดับ clavicle"
 ]
 ],
 "ap": "<b>Tram track sign</b> → Bronchiectasis"
 },
 {
 "p": "cs",
-"t": "Rotation 1",
+"t": "Chest signs",
 "q": "lateral CXR: vertebral bodies ขาวขึ้นเมื่อไล่ลงล่าง คือ sign ใด?",
 "o": [
 [
@@ -1354,23 +1354,23 @@ DATA.push(...[
 "Lower lobe pathology (pneumonia, effusion)"
 ],
 [
-"Cervicothoracic sign",
-"mediastinal mass ที่เห็นขอบชัดเหนือระดับ clavicle"
+"Comet tail sign",
+"vessels/bronchi โค้งเข้าหา subpleural mass"
 ],
 [
-"Silhouette sign",
-"ขอบโครงสร้างปกติหายไปเพราะ lesion density เท่ากันอยู่ติดกัน"
+"Swiss cheese sign",
+"multiple cystic/cavitary lucencies กระจายในปอด"
 ],
 [
-"Oreo cookie sign",
-"lateral CXR: แถบน้ำแทรกระหว่าง epicardial fat กับ pericardial fat"
+"Hampton hump sign",
+"wedge-shaped opacity ฐานชิด pleura"
 ]
 ],
 "ap": "<b>Spine sign</b> → Lower lobe pathology (pneumonia, effusion)"
 },
 {
 "p": "cs",
-"t": "Rotation 1",
+"t": "Chest signs",
 "q": "left heart border/waist แบนราบจาก cardiac rotation คือ sign ใด?",
 "o": [
 [
@@ -1378,23 +1378,23 @@ DATA.push(...[
 "LLL collapse"
 ],
 [
-"Tram track sign",
-"CXR: เส้นขนานคู่จากผนัง bronchus หนา ไม่ taper"
+"Deep sulcus sign",
+"supine CXR: costophrenic sulcus ลึกและดำผิดปกติ"
 ],
 [
-"Holly leaf sign",
-"calcified pleural plaque ขอบหยักหนาบน CXR"
+"Comet tail sign",
+"vessels/bronchi โค้งเข้าหา subpleural mass"
 ],
 [
-"Doughnut sign",
-"lateral CXR: ring density ใต้ carina"
+"Hilum convergence sign",
+"pulmonary vessels วิ่งเข้าหาขอบ \"mass\""
 ]
 ],
 "ap": "<b>Flat waist sign</b> → LLL collapse"
 },
 {
 "p": "cs",
-"t": "Rotation 1",
+"t": "Chest signs",
 "q": "lateral CXR: ring density ใต้ carina คือ sign ใด?",
 "o": [
 [
@@ -1402,23 +1402,23 @@ DATA.push(...[
 "Subcarinal lymphadenopathy"
 ],
 [
-"Cervicothoracic sign",
-"mediastinal mass ที่เห็นขอบชัดเหนือระดับ clavicle"
+"Galaxy sign",
+"mass จาก micronodules รวมตัวกัน มี satellite nodules รอบขอบ"
 ],
 [
-"Juxtaphrenic peak sign",
-"peak เล็กแหลมที่ dome of diaphragm"
+"Holly leaf sign",
+"calcified pleural plaque ขอบหยักหนาบน CXR"
 ],
 [
-"Bulging fissure sign",
-"lobar consolidation ดัน fissure ให้โป่งออก มักเป็น RUL"
+"Upper triangle sign",
+"triangular opacity ที่ right upper mediastinum จาก mediastinal shift"
 ]
 ],
 "ap": "<b>Doughnut sign</b> → Subcarinal lymphadenopathy"
 },
 {
 "p": "cs",
-"t": "Rotation 1",
+"t": "Chest signs",
 "q": "lateral CXR: แถบน้ำแทรกระหว่าง epicardial fat กับ pericardial fat คือ sign ใด?",
 "o": [
 [
@@ -1426,23 +1426,23 @@ DATA.push(...[
 "Pericardial effusion"
 ],
 [
-"Spine sign",
-"lateral CXR: vertebral bodies ขาวขึ้นเมื่อไล่ลงล่าง"
+"Hilum overlay sign",
+"ยังเห็น hilar vessels ชัดผ่าน \"mass\""
 ],
 [
-"Air bronchogram sign",
-"bronchi ดำ (มีลม) แตกแขนงอยู่ใน opacity ขาว"
+"Doughnut sign",
+"lateral CXR: ring density ใต้ carina"
 ],
 [
-"Tram track sign",
-"CXR: เส้นขนานคู่จากผนัง bronchus หนา ไม่ taper"
+"Comet tail sign",
+"vessels/bronchi โค้งเข้าหา subpleural mass"
 ]
 ],
 "ap": "<b>Oreo cookie sign</b> → Pericardial effusion"
 },
 {
 "p": "cs",
-"t": "Rotation 1",
+"t": "Chest signs",
 "q": "calcified pleural plaque ขอบหยักหนาบน CXR คือ sign ใด?",
 "o": [
 [
@@ -1450,23 +1450,23 @@ DATA.push(...[
 "Asbestos-related pleural disease"
 ],
 [
-"Flat waist sign",
-"left heart border/waist แบนราบจาก cardiac rotation"
-],
-[
-"Spine sign",
-"lateral CXR: vertebral bodies ขาวขึ้นเมื่อไล่ลงล่าง"
+"Polo mint sign",
+"CTPA axial: central filling defect มี contrast ล้อมรอบ"
 ],
 [
 "Fallen lung sign",
 "collapsed lung ตกลงด้านล่าง-ด้านข้าง ไม่หดเข้า hilum"
+],
+[
+"Cervicothoracic sign",
+"mediastinal mass ที่เห็นขอบชัดเหนือระดับ clavicle"
 ]
 ],
 "ap": "<b>Holly leaf sign</b> → Asbestos-related pleural disease"
 },
 {
 "p": "cs",
-"t": "Rotation 2",
+"t": "Chest signs",
 "q": "enhancing vessels วิ่งผ่าน consolidation ที่ attenuation ต่ำ คือ sign ใด?",
 "o": [
 [
@@ -1474,23 +1474,23 @@ DATA.push(...[
 "Invasive mucinous adenocarcinoma, lymphoma, lipoid pneumonia"
 ],
 [
-"Polo mint sign",
-"CTPA axial: central filling defect มี contrast ล้อมรอบ"
+"Straight edge sign",
+"fibrosis จำกัดที่ lung bases ขอบบนตัดตรง ไม่ลามขึ้น"
 ],
 [
-"Signet ring sign",
-"CT: dilated bronchus ใหญ่กว่า pulmonary artery ที่วิ่งคู่กัน"
+"Swiss cheese sign",
+"multiple cystic/cavitary lucencies กระจายในปอด"
 ],
 [
-"Headcheese (three-density) sign",
-"GGO + normal lung + lucent air trapping ปนกัน"
+"Water lily sign",
+"membrane ยับย่นลอยบนผิวน้ำใน cyst"
 ]
 ],
 "ap": "<b>CT angiogram sign</b> → Invasive mucinous adenocarcinoma, lymphoma, lipoid pneumonia"
 },
 {
 "p": "cs",
-"t": "Rotation 2",
+"t": "Chest signs",
 "q": "GGO ล้อมรอบ nodule (hemorrhage) คือ sign ใด?",
 "o": [
 [
@@ -1498,23 +1498,23 @@ DATA.push(...[
 "Invasive aspergillosis"
 ],
 [
-"Comet tail sign",
-"vessels/bronchi โค้งเข้าหา subpleural mass"
+"Straight edge sign",
+"fibrosis จำกัดที่ lung bases ขอบบนตัดตรง ไม่ลามขึ้น"
 ],
 [
-"Split pleura sign",
-"CECT: visceral และ parietal pleura หนาและ enhance แยกจากกันด้วย fluid"
+"Polo mint sign",
+"CTPA axial: central filling defect มี contrast ล้อมรอบ"
 ],
 [
-"Incomplete sharp margin sign",
-"lesion ขอบชัดด้านหนึ่ง อีกด้านจางหาย"
+"Hampton hump sign",
+"wedge-shaped opacity ฐานชิด pleura"
 ]
 ],
 "ap": "<b>CT halo sign</b> → Invasive aspergillosis"
 },
 {
 "p": "cs",
-"t": "Rotation 2",
+"t": "Chest signs",
 "q": "GGO ตรงกลาง มี ring consolidation ล้อม คือ sign ใด?",
 "o": [
 [
@@ -1522,23 +1522,23 @@ DATA.push(...[
 "COP, mucormycosis, pulmonary infarction, TB"
 ],
 [
-"Split pleura sign",
-"CECT: visceral และ parietal pleura หนาและ enhance แยกจากกันด้วย fluid"
+"Air crescent sign",
+"เสี้ยวอากาศล้อมรอบ mass ใน cavity"
 ],
 [
-"Feeding vessel sign",
-"vessel วิ่งเข้าหา nodule โดยตรง"
+"Straight edge sign",
+"fibrosis จำกัดที่ lung bases ขอบบนตัดตรง ไม่ลามขึ้น"
 ],
 [
-"Cheerios sign",
-"nodule ที่มี central lucency"
+"Flat waist sign",
+"left heart border/waist แบนราบจาก cardiac rotation"
 ]
 ],
 "ap": "<b>Reverse halo (atoll) sign</b> → COP, mucormycosis, pulmonary infarction, TB"
 },
 {
 "p": "cs",
-"t": "Rotation 2",
+"t": "Chest signs",
 "q": "triangular opacity ที่ right upper mediastinum จาก mediastinal shift คือ sign ใด?",
 "o": [
 [
@@ -1546,23 +1546,23 @@ DATA.push(...[
 "RLL collapse"
 ],
 [
-"Polo mint sign",
-"CTPA axial: central filling defect มี contrast ล้อมรอบ"
+"Deep sulcus sign",
+"supine CXR: costophrenic sulcus ลึกและดำผิดปกติ"
 ],
 [
-"Cheerios sign",
-"nodule ที่มี central lucency"
+"Reverse halo (atoll) sign",
+"GGO ตรงกลาง มี ring consolidation ล้อม"
 ],
 [
-"Signet ring sign",
-"CT: dilated bronchus ใหญ่กว่า pulmonary artery ที่วิ่งคู่กัน"
+"Air crescent sign",
+"เสี้ยวอากาศล้อมรอบ mass ใน cavity"
 ]
 ],
 "ap": "<b>Upper triangle sign</b> → RLL collapse"
 },
 {
 "p": "cs",
-"t": "Rotation 2",
+"t": "Chest signs",
 "q": "ปอดดำหรือ vascularity ลดลงเฉพาะส่วน (regional oligemia) คือ sign ใด?",
 "o": [
 [
@@ -1570,23 +1570,23 @@ DATA.push(...[
 "Pulmonary embolism"
 ],
 [
-"Upper triangle sign",
-"triangular opacity ที่ right upper mediastinum จาก mediastinal shift"
+"Juxtaphrenic peak sign",
+"peak เล็กแหลมที่ dome of diaphragm"
 ],
 [
-"Cheerios sign",
-"nodule ที่มี central lucency"
+"Feeding vessel sign",
+"vessel วิ่งเข้าหา nodule โดยตรง"
 ],
 [
-"Split pleura sign",
-"CECT: visceral และ parietal pleura หนาและ enhance แยกจากกันด้วย fluid"
+"Cervicothoracic sign",
+"mediastinal mass ที่เห็นขอบชัดเหนือระดับ clavicle"
 ]
 ],
 "ap": "<b>Westermark sign</b> → Pulmonary embolism"
 },
 {
 "p": "cs",
-"t": "Rotation 2",
+"t": "Chest signs",
 "q": "vessels/bronchi โค้งเข้าหา subpleural mass คือ sign ใด?",
 "o": [
 [
@@ -1594,23 +1594,23 @@ DATA.push(...[
 "Rounded atelectasis"
 ],
 [
-"CT angiogram sign",
-"enhancing vessels วิ่งผ่าน consolidation ที่ attenuation ต่ำ"
+"Luftsichel sign",
+"crescent lucency ข้าง aortic arch จาก superior segment LLL ที่ hyperinflated"
 ],
 [
 "Cheerios sign",
 "nodule ที่มี central lucency"
 ],
 [
-"Upper triangle sign",
-"triangular opacity ที่ right upper mediastinum จาก mediastinal shift"
+"Polo mint sign",
+"CTPA axial: central filling defect มี contrast ล้อมรอบ"
 ]
 ],
 "ap": "<b>Comet tail sign</b> → Rounded atelectasis"
 },
 {
 "p": "cs",
-"t": "Rotation 2",
+"t": "Chest signs",
 "q": "CT: dilated bronchus ใหญ่กว่า pulmonary artery ที่วิ่งคู่กัน คือ sign ใด?",
 "o": [
 [
@@ -1618,23 +1618,23 @@ DATA.push(...[
 "Bronchiectasis"
 ],
 [
-"Feeding vessel sign",
-"vessel วิ่งเข้าหา nodule โดยตรง"
+"Oreo cookie sign",
+"lateral CXR: แถบน้ำแทรกระหว่าง epicardial fat กับ pericardial fat"
 ],
 [
-"CT angiogram sign",
-"enhancing vessels วิ่งผ่าน consolidation ที่ attenuation ต่ำ"
+"1-2-3 (Garland triad) sign",
+"right paratracheal + bilateral hilar adenopathy"
 ],
 [
-"Reverse halo (atoll) sign",
-"GGO ตรงกลาง มี ring consolidation ล้อม"
+"CT halo sign",
+"GGO ล้อมรอบ nodule (hemorrhage)"
 ]
 ],
 "ap": "<b>Signet ring sign</b> → Bronchiectasis"
 },
 {
 "p": "cs",
-"t": "Rotation 2",
+"t": "Chest signs",
 "q": "CECT: visceral และ parietal pleura หนาและ enhance แยกจากกันด้วย fluid คือ sign ใด?",
 "o": [
 [
@@ -1642,23 +1642,23 @@ DATA.push(...[
 "Empyema"
 ],
 [
-"Incomplete sharp margin sign",
-"lesion ขอบชัดด้านหนึ่ง อีกด้านจางหาย"
+"Fallen lung sign",
+"collapsed lung ตกลงด้านล่าง-ด้านข้าง ไม่หดเข้า hilum"
 ],
 [
-"Reverse halo (atoll) sign",
-"GGO ตรงกลาง มี ring consolidation ล้อม"
+"Swiss cheese sign",
+"multiple cystic/cavitary lucencies กระจายในปอด"
 ],
 [
-"CT angiogram sign",
-"enhancing vessels วิ่งผ่าน consolidation ที่ attenuation ต่ำ"
+"Galaxy sign",
+"mass จาก micronodules รวมตัวกัน มี satellite nodules รอบขอบ"
 ]
 ],
 "ap": "<b>Split pleura sign</b> → Empyema"
 },
 {
 "p": "cs",
-"t": "Rotation 2",
+"t": "Chest signs",
 "q": "lesion ขอบชัดด้านหนึ่ง อีกด้านจางหาย คือ sign ใด?",
 "o": [
 [
@@ -1666,23 +1666,23 @@ DATA.push(...[
 "Extrapulmonary/pleural-based lesion"
 ],
 [
-"Split pleura sign",
-"CECT: visceral และ parietal pleura หนาและ enhance แยกจากกันด้วย fluid"
+"CT angiogram sign",
+"enhancing vessels วิ่งผ่าน consolidation ที่ attenuation ต่ำ"
 ],
 [
-"Signet ring sign",
-"CT: dilated bronchus ใหญ่กว่า pulmonary artery ที่วิ่งคู่กัน"
+"CT halo sign",
+"GGO ล้อมรอบ nodule (hemorrhage)"
 ],
 [
-"Polo mint sign",
-"CTPA axial: central filling defect มี contrast ล้อมรอบ"
+"Juxtaphrenic peak sign",
+"peak เล็กแหลมที่ dome of diaphragm"
 ]
 ],
 "ap": "<b>Incomplete sharp margin sign</b> → Extrapulmonary/pleural-based lesion"
 },
 {
 "p": "cs",
-"t": "Rotation 2",
+"t": "Chest signs",
 "q": "nodule ที่มี central lucency คือ sign ใด?",
 "o": [
 [
@@ -1690,23 +1690,23 @@ DATA.push(...[
 "Adenocarcinoma, LCH, metastasis"
 ],
 [
-"Reverse halo (atoll) sign",
-"GGO ตรงกลาง มี ring consolidation ล้อม"
+"Gloved finger sign",
+"tubular branching opacity จาก mucoid impaction ใน dilated bronchi"
 ],
 [
-"Upper triangle sign",
-"triangular opacity ที่ right upper mediastinum จาก mediastinal shift"
+"Water lily sign",
+"membrane ยับย่นลอยบนผิวน้ำใน cyst"
 ],
 [
-"Polo mint sign",
-"CTPA axial: central filling defect มี contrast ล้อมรอบ"
+"Signet ring sign",
+"CT: dilated bronchus ใหญ่กว่า pulmonary artery ที่วิ่งคู่กัน"
 ]
 ],
 "ap": "<b>Cheerios sign</b> → Adenocarcinoma, LCH, metastasis"
 },
 {
 "p": "cs",
-"t": "Rotation 2",
+"t": "Chest signs",
 "q": "vessel วิ่งเข้าหา nodule โดยตรง คือ sign ใด?",
 "o": [
 [
@@ -1714,23 +1714,23 @@ DATA.push(...[
 "Septic emboli, hematogenous metastasis, AVM"
 ],
 [
+"Anterior upper lobe sign",
+"fibrosis เด่นที่ anterior upper lobe ร่วมกับ lower lobe"
+],
+[
+"Holly leaf sign",
+"calcified pleural plaque ขอบหยักหนาบน CXR"
+],
+[
 "Comet tail sign",
 "vessels/bronchi โค้งเข้าหา subpleural mass"
-],
-[
-"CT angiogram sign",
-"enhancing vessels วิ่งผ่าน consolidation ที่ attenuation ต่ำ"
-],
-[
-"Incomplete sharp margin sign",
-"lesion ขอบชัดด้านหนึ่ง อีกด้านจางหาย"
 ]
 ],
 "ap": "<b>Feeding vessel sign</b> → Septic emboli, hematogenous metastasis, AVM"
 },
 {
 "p": "cs",
-"t": "Rotation 2",
+"t": "Chest signs",
 "q": "GGO + normal lung + lucent air trapping ปนกัน คือ sign ใด?",
 "o": [
 [
@@ -1738,23 +1738,23 @@ DATA.push(...[
 "Hypersensitivity pneumonitis"
 ],
 [
-"Cheerios sign",
-"nodule ที่มี central lucency"
-],
-[
-"CT angiogram sign",
-"enhancing vessels วิ่งผ่าน consolidation ที่ attenuation ต่ำ"
+"Westermark sign",
+"ปอดดำหรือ vascularity ลดลงเฉพาะส่วน (regional oligemia)"
 ],
 [
 "Comet tail sign",
 "vessels/bronchi โค้งเข้าหา subpleural mass"
+],
+[
+"Swiss cheese sign",
+"multiple cystic/cavitary lucencies กระจายในปอด"
 ]
 ],
 "ap": "<b>Headcheese (three-density) sign</b> → Hypersensitivity pneumonitis"
 },
 {
 "p": "cs",
-"t": "Rotation 2",
+"t": "Chest signs",
 "q": "CTPA axial: central filling defect มี contrast ล้อมรอบ คือ sign ใด?",
 "o": [
 [
@@ -1762,23 +1762,23 @@ DATA.push(...[
 "Acute PE"
 ],
 [
-"Cheerios sign",
-"nodule ที่มี central lucency"
+"Bulging fissure sign",
+"lobar consolidation ดัน fissure ให้โป่งออก มักเป็น RUL"
 ],
 [
-"Comet tail sign",
-"vessels/bronchi โค้งเข้าหา subpleural mass"
+"Anterior upper lobe sign",
+"fibrosis เด่นที่ anterior upper lobe ร่วมกับ lower lobe"
 ],
 [
-"Upper triangle sign",
-"triangular opacity ที่ right upper mediastinum จาก mediastinal shift"
+"Spine sign",
+"lateral CXR: vertebral bodies ขาวขึ้นเมื่อไล่ลงล่าง"
 ]
 ],
 "ap": "<b>Polo mint sign</b> → Acute PE"
 },
 {
 "p": "cs",
-"t": "Rotation 3",
+"t": "Chest signs",
 "q": "right paratracheal + bilateral hilar adenopathy คือ sign ใด?",
 "o": [
 [
@@ -1790,19 +1790,19 @@ DATA.push(...[
 "fibrosis จำกัดที่ lung bases ขอบบนตัดตรง ไม่ลามขึ้น"
 ],
 [
-"Swiss cheese sign",
-"multiple cystic/cavitary lucencies กระจายในปอด"
+"Continuous diaphragm sign",
+"เห็น diaphragm เป็นเส้นต่อเนื่องข้าม midline ใต้หัวใจ"
 ],
 [
-"Anterior upper lobe sign",
-"fibrosis เด่นที่ anterior upper lobe ร่วมกับ lower lobe"
+"Comet tail sign",
+"vessels/bronchi โค้งเข้าหา subpleural mass"
 ]
 ],
 "ap": "<b>1-2-3 (Garland triad) sign</b> → Sarcoidosis"
 },
 {
 "p": "cs",
-"t": "Rotation 3",
+"t": "Chest signs",
 "q": "mass จาก micronodules รวมตัวกัน มี satellite nodules รอบขอบ คือ sign ใด?",
 "o": [
 [
@@ -1810,23 +1810,23 @@ DATA.push(...[
 "Sarcoidosis"
 ],
 [
-"Anterior upper lobe sign",
-"fibrosis เด่นที่ anterior upper lobe ร่วมกับ lower lobe"
+"Polo mint sign",
+"CTPA axial: central filling defect มี contrast ล้อมรอบ"
 ],
 [
-"Straight edge sign",
-"fibrosis จำกัดที่ lung bases ขอบบนตัดตรง ไม่ลามขึ้น"
+"Air bronchogram sign",
+"bronchi ดำ (มีลม) แตกแขนงอยู่ใน opacity ขาว"
 ],
 [
-"Swiss cheese sign",
-"multiple cystic/cavitary lucencies กระจายในปอด"
+"Luftsichel sign",
+"crescent lucency ข้าง aortic arch จาก superior segment LLL ที่ hyperinflated"
 ]
 ],
 "ap": "<b>Galaxy sign</b> → Sarcoidosis"
 },
 {
 "p": "cs",
-"t": "Rotation 3",
+"t": "Chest signs",
 "q": "membrane ยับย่นลอยบนผิวน้ำใน cyst คือ sign ใด?",
 "o": [
 [
@@ -1834,23 +1834,23 @@ DATA.push(...[
 "Ruptured hydatid cyst"
 ],
 [
-"Swiss cheese sign",
-"multiple cystic/cavitary lucencies กระจายในปอด"
+"Silhouette sign",
+"ขอบโครงสร้างปกติหายไปเพราะ lesion density เท่ากันอยู่ติดกัน"
 ],
 [
-"Galaxy sign",
-"mass จาก micronodules รวมตัวกัน มี satellite nodules รอบขอบ"
+"CT halo sign",
+"GGO ล้อมรอบ nodule (hemorrhage)"
 ],
 [
-"Anterior upper lobe sign",
-"fibrosis เด่นที่ anterior upper lobe ร่วมกับ lower lobe"
+"Bulging fissure sign",
+"lobar consolidation ดัน fissure ให้โป่งออก มักเป็น RUL"
 ]
 ],
 "ap": "<b>Water lily sign</b> → Ruptured hydatid cyst"
 },
 {
 "p": "cs",
-"t": "Rotation 3",
+"t": "Chest signs",
 "q": "multiple cystic/cavitary lucencies กระจายในปอด คือ sign ใด?",
 "o": [
 [
@@ -1858,23 +1858,23 @@ DATA.push(...[
 "Recurrent respiratory papillomatosis ลามลงปอด"
 ],
 [
-"Anterior upper lobe sign",
-"fibrosis เด่นที่ anterior upper lobe ร่วมกับ lower lobe"
+"Deep sulcus sign",
+"supine CXR: costophrenic sulcus ลึกและดำผิดปกติ"
 ],
 [
-"Galaxy sign",
-"mass จาก micronodules รวมตัวกัน มี satellite nodules รอบขอบ"
+"Hampton hump sign",
+"wedge-shaped opacity ฐานชิด pleura"
 ],
 [
-"Water lily sign",
-"membrane ยับย่นลอยบนผิวน้ำใน cyst"
+"Gloved finger sign",
+"tubular branching opacity จาก mucoid impaction ใน dilated bronchi"
 ]
 ],
 "ap": "<b>Swiss cheese sign</b> → Recurrent respiratory papillomatosis ลามลงปอด"
 },
 {
 "p": "cs",
-"t": "Rotation 3",
+"t": "Chest signs",
 "q": "fibrosis จำกัดที่ lung bases ขอบบนตัดตรง ไม่ลามขึ้น คือ sign ใด?",
 "o": [
 [
@@ -1882,23 +1882,23 @@ DATA.push(...[
 "CTD-associated ILD"
 ],
 [
-"Galaxy sign",
-"mass จาก micronodules รวมตัวกัน มี satellite nodules รอบขอบ"
+"Continuous diaphragm sign",
+"เห็น diaphragm เป็นเส้นต่อเนื่องข้าม midline ใต้หัวใจ"
 ],
 [
-"Water lily sign",
-"membrane ยับย่นลอยบนผิวน้ำใน cyst"
+"Incomplete sharp margin sign",
+"lesion ขอบชัดด้านหนึ่ง อีกด้านจางหาย"
 ],
 [
-"1-2-3 (Garland triad) sign",
-"right paratracheal + bilateral hilar adenopathy"
+"Deep sulcus sign",
+"supine CXR: costophrenic sulcus ลึกและดำผิดปกติ"
 ]
 ],
 "ap": "<b>Straight edge sign</b> → CTD-associated ILD"
 },
 {
 "p": "cs",
-"t": "Rotation 3",
+"t": "Chest signs",
 "q": "fibrosis เด่นที่ anterior upper lobe ร่วมกับ lower lobe คือ sign ใด?",
 "o": [
 [
@@ -1906,16 +1906,16 @@ DATA.push(...[
 "CTD-associated ILD"
 ],
 [
-"1-2-3 (Garland triad) sign",
-"right paratracheal + bilateral hilar adenopathy"
+"Golden S sign",
+"RUL collapse ร่วมกับ central mass ทำให้ minor fissure โค้งเป็น reverse S"
 ],
 [
-"Swiss cheese sign",
-"multiple cystic/cavitary lucencies กระจายในปอด"
+"Fallen lung sign",
+"collapsed lung ตกลงด้านล่าง-ด้านข้าง ไม่หดเข้า hilum"
 ],
 [
-"Water lily sign",
-"membrane ยับย่นลอยบนผิวน้ำใน cyst"
+"Cervicothoracic sign",
+"mediastinal mass ที่เห็นขอบชัดเหนือระดับ clavicle"
 ]
 ],
 "ap": "<b>Anterior upper lobe sign</b> → CTD-associated ILD"
@@ -1923,18 +1923,8 @@ DATA.push(...[
 ]);
 LESSONS.cs=[
 {
-"t": "Rotation 1",
-"h": "Chest signs: rotation 1",
-"b": "<table><tr><th>Sign</th><th>เห็นอะไร</th><th>บอกถึง</th></tr><tr><td><b>Air bronchogram</b></td><td>bronchi ดำ (มีลม) แตกแขนงอยู่ใน opacity ขาว</td><td>Airspace disease (pneumonia, edema, ARDS, lymphoma)</td></tr><tr><td><b>Air crescent</b></td><td>เสี้ยวอากาศล้อมรอบ mass ใน cavity</td><td>Aspergilloma หรือ angioinvasive aspergillosis ระยะฟื้นตัว</td></tr><tr><td><b>Bulging fissure</b></td><td>lobar consolidation ดัน fissure ให้โป่งออก มักเป็น RUL</td><td>Exudate ปริมาณมาก, classic คือ Klebsiella pneumonia</td></tr><tr><td><b>Continuous diaphragm</b></td><td>เห็น diaphragm เป็นเส้นต่อเนื่องข้าม midline ใต้หัวใจ</td><td>Pneumomediastinum</td></tr><tr><td><b>Cervicothoracic</b></td><td>mediastinal mass ที่เห็นขอบชัดเหนือระดับ clavicle</td><td>Mass อยู่ posterior mediastinum</td></tr><tr><td><b>Deep sulcus</b></td><td>supine CXR: costophrenic sulcus ลึกและดำผิดปกติ</td><td>Pneumothorax</td></tr><tr><td><b>Fallen lung</b></td><td>collapsed lung ตกลงด้านล่าง-ด้านข้าง ไม่หดเข้า hilum</td><td>Bronchial rupture</td></tr><tr><td><b>Gloved finger</b></td><td>tubular branching opacity จาก mucoid impaction ใน dilated bronchi</td><td>ABPA, bronchial atresia</td></tr><tr><td><b>Golden S</b></td><td>RUL collapse ร่วมกับ central mass ทำให้ minor fissure โค้งเป็น reverse S</td><td>Central obstructing carcinoma</td></tr><tr><td><b>Hampton hump</b></td><td>wedge-shaped opacity ฐานชิด pleura</td><td>Pulmonary infarction จาก PE</td></tr><tr><td><b>Hilum overlay</b></td><td>ยังเห็น hilar vessels ชัดผ่าน \"mass\"</td><td>Mass ไม่ได้อยู่ที่ hilum (อยู่ anterior หรือ posterior mediastinum)</td></tr><tr><td><b>Hilum convergence</b></td><td>pulmonary vessels วิ่งเข้าหาขอบ \"mass\"</td><td>Enlarged pulmonary artery ไม่ใช่ mass</td></tr><tr><td><b>Luftsichel</b></td><td>crescent lucency ข้าง aortic arch จาก superior segment LLL ที่ hyperinflated</td><td>LUL collapse</td></tr><tr><td><b>Silhouette</b></td><td>ขอบโครงสร้างปกติหายไปเพราะ lesion density เท่ากันอยู่ติดกัน</td><td>ใช้ localize เช่น RML บัง right heart border</td></tr><tr><td><b>Juxtaphrenic peak</b></td><td>peak เล็กแหลมที่ dome of diaphragm</td><td>Upper lobe volume loss</td></tr><tr><td><b>Tram track</b></td><td>CXR: เส้นขนานคู่จากผนัง bronchus หนา ไม่ taper</td><td>Bronchiectasis</td></tr><tr><td><b>Spine</b></td><td>lateral CXR: vertebral bodies ขาวขึ้นเมื่อไล่ลงล่าง</td><td>Lower lobe pathology (pneumonia, effusion)</td></tr><tr><td><b>Flat waist</b></td><td>left heart border/waist แบนราบจาก cardiac rotation</td><td>LLL collapse</td></tr><tr><td><b>Doughnut</b></td><td>lateral CXR: ring density ใต้ carina</td><td>Subcarinal lymphadenopathy</td></tr><tr><td><b>Oreo cookie</b></td><td>lateral CXR: แถบน้ำแทรกระหว่าง epicardial fat กับ pericardial fat</td><td>Pericardial effusion</td></tr><tr><td><b>Holly leaf</b></td><td>calcified pleural plaque ขอบหยักหนาบน CXR</td><td>Asbestos-related pleural disease</td></tr></table>"
-},
-{
-"t": "Rotation 2",
-"h": "Chest signs: rotation 2",
-"b": "<table><tr><th>Sign</th><th>เห็นอะไร</th><th>บอกถึง</th></tr><tr><td><b>CT angiogram</b></td><td>enhancing vessels วิ่งผ่าน consolidation ที่ attenuation ต่ำ</td><td>Invasive mucinous adenocarcinoma, lymphoma, lipoid pneumonia</td></tr><tr><td><b>CT halo</b></td><td>GGO ล้อมรอบ nodule (hemorrhage)</td><td>Invasive aspergillosis</td></tr><tr><td><b>Reverse halo (atoll)</b></td><td>GGO ตรงกลาง มี ring consolidation ล้อม</td><td>COP, mucormycosis, pulmonary infarction, TB</td></tr><tr><td><b>Upper triangle</b></td><td>triangular opacity ที่ right upper mediastinum จาก mediastinal shift</td><td>RLL collapse</td></tr><tr><td><b>Westermark</b></td><td>ปอดดำหรือ vascularity ลดลงเฉพาะส่วน (regional oligemia)</td><td>Pulmonary embolism</td></tr><tr><td><b>Comet tail</b></td><td>vessels/bronchi โค้งเข้าหา subpleural mass</td><td>Rounded atelectasis</td></tr><tr><td><b>Signet ring</b></td><td>CT: dilated bronchus ใหญ่กว่า pulmonary artery ที่วิ่งคู่กัน</td><td>Bronchiectasis</td></tr><tr><td><b>Split pleura</b></td><td>CECT: visceral และ parietal pleura หนาและ enhance แยกจากกันด้วย fluid</td><td>Empyema</td></tr><tr><td><b>Incomplete sharp margin</b></td><td>lesion ขอบชัดด้านหนึ่ง อีกด้านจางหาย</td><td>Extrapulmonary/pleural-based lesion</td></tr><tr><td><b>Cheerios</b></td><td>nodule ที่มี central lucency</td><td>Adenocarcinoma, LCH, metastasis</td></tr><tr><td><b>Feeding vessel</b></td><td>vessel วิ่งเข้าหา nodule โดยตรง</td><td>Septic emboli, hematogenous metastasis, AVM</td></tr><tr><td><b>Headcheese (three-density)</b></td><td>GGO + normal lung + lucent air trapping ปนกัน</td><td>Hypersensitivity pneumonitis</td></tr><tr><td><b>Polo mint</b></td><td>CTPA axial: central filling defect มี contrast ล้อมรอบ</td><td>Acute PE</td></tr></table>"
-},
-{
-"t": "Rotation 3",
-"h": "Chest signs: rotation 3",
-"b": "<table><tr><th>Sign</th><th>เห็นอะไร</th><th>บอกถึง</th></tr><tr><td><b>1-2-3 (Garland triad)</b></td><td>right paratracheal + bilateral hilar adenopathy</td><td>Sarcoidosis</td></tr><tr><td><b>Galaxy</b></td><td>mass จาก micronodules รวมตัวกัน มี satellite nodules รอบขอบ</td><td>Sarcoidosis</td></tr><tr><td><b>Water lily</b></td><td>membrane ยับย่นลอยบนผิวน้ำใน cyst</td><td>Ruptured hydatid cyst</td></tr><tr><td><b>Swiss cheese</b></td><td>multiple cystic/cavitary lucencies กระจายในปอด</td><td>Recurrent respiratory papillomatosis ลามลงปอด</td></tr><tr><td><b>Straight edge</b></td><td>fibrosis จำกัดที่ lung bases ขอบบนตัดตรง ไม่ลามขึ้น</td><td>CTD-associated ILD</td></tr><tr><td><b>Anterior upper lobe</b></td><td>fibrosis เด่นที่ anterior upper lobe ร่วมกับ lower lobe</td><td>CTD-associated ILD</td></tr></table>"
+"t": "Chest signs",
+"h": "Chest signs 40 ตัว",
+"b": "<table><tr><th>Sign</th><th>เห็นอะไร</th><th>บอกถึง</th></tr><tr><td><b>1-2-3 (Garland triad)</b></td><td>right paratracheal + bilateral hilar adenopathy</td><td>Sarcoidosis</td></tr><tr><td><b>Air bronchogram</b></td><td>bronchi ดำ (มีลม) แตกแขนงอยู่ใน opacity ขาว</td><td>Airspace disease (pneumonia, edema, ARDS, lymphoma)</td></tr><tr><td><b>Air crescent</b></td><td>เสี้ยวอากาศล้อมรอบ mass ใน cavity</td><td>Aspergilloma หรือ angioinvasive aspergillosis ระยะฟื้นตัว</td></tr><tr><td><b>Anterior upper lobe</b></td><td>fibrosis เด่นที่ anterior upper lobe ร่วมกับ lower lobe</td><td>CTD-associated ILD</td></tr><tr><td><b>Bulging fissure</b></td><td>lobar consolidation ดัน fissure ให้โป่งออก มักเป็น RUL</td><td>Exudate ปริมาณมาก, classic คือ Klebsiella pneumonia</td></tr><tr><td><b>Cervicothoracic</b></td><td>mediastinal mass ที่เห็นขอบชัดเหนือระดับ clavicle</td><td>Mass อยู่ posterior mediastinum</td></tr><tr><td><b>Cheerios</b></td><td>nodule ที่มี central lucency</td><td>Adenocarcinoma, LCH, metastasis</td></tr><tr><td><b>Comet tail</b></td><td>vessels/bronchi โค้งเข้าหา subpleural mass</td><td>Rounded atelectasis</td></tr><tr><td><b>Continuous diaphragm</b></td><td>เห็น diaphragm เป็นเส้นต่อเนื่องข้าม midline ใต้หัวใจ</td><td>Pneumomediastinum</td></tr><tr><td><b>CT angiogram</b></td><td>enhancing vessels วิ่งผ่าน consolidation ที่ attenuation ต่ำ</td><td>Invasive mucinous adenocarcinoma, lymphoma, lipoid pneumonia</td></tr><tr><td><b>CT halo</b></td><td>GGO ล้อมรอบ nodule (hemorrhage)</td><td>Invasive aspergillosis</td></tr><tr><td><b>Deep sulcus</b></td><td>supine CXR: costophrenic sulcus ลึกและดำผิดปกติ</td><td>Pneumothorax</td></tr><tr><td><b>Doughnut</b></td><td>lateral CXR: ring density ใต้ carina</td><td>Subcarinal lymphadenopathy</td></tr><tr><td><b>Fallen lung</b></td><td>collapsed lung ตกลงด้านล่าง-ด้านข้าง ไม่หดเข้า hilum</td><td>Bronchial rupture</td></tr><tr><td><b>Feeding vessel</b></td><td>vessel วิ่งเข้าหา nodule โดยตรง</td><td>Septic emboli, hematogenous metastasis, AVM</td></tr><tr><td><b>Flat waist</b></td><td>left heart border/waist แบนราบจาก cardiac rotation</td><td>LLL collapse</td></tr><tr><td><b>Galaxy</b></td><td>mass จาก micronodules รวมตัวกัน มี satellite nodules รอบขอบ</td><td>Sarcoidosis</td></tr><tr><td><b>Gloved finger</b></td><td>tubular branching opacity จาก mucoid impaction ใน dilated bronchi</td><td>ABPA, bronchial atresia</td></tr><tr><td><b>Golden S</b></td><td>RUL collapse ร่วมกับ central mass ทำให้ minor fissure โค้งเป็น reverse S</td><td>Central obstructing carcinoma</td></tr><tr><td><b>Hampton hump</b></td><td>wedge-shaped opacity ฐานชิด pleura</td><td>Pulmonary infarction จาก PE</td></tr><tr><td><b>Headcheese (three-density)</b></td><td>GGO + normal lung + lucent air trapping ปนกัน</td><td>Hypersensitivity pneumonitis</td></tr><tr><td><b>Hilum convergence</b></td><td>pulmonary vessels วิ่งเข้าหาขอบ \"mass\"</td><td>Enlarged pulmonary artery ไม่ใช่ mass</td></tr><tr><td><b>Hilum overlay</b></td><td>ยังเห็น hilar vessels ชัดผ่าน \"mass\"</td><td>Mass ไม่ได้อยู่ที่ hilum (อยู่ anterior หรือ posterior mediastinum)</td></tr><tr><td><b>Holly leaf</b></td><td>calcified pleural plaque ขอบหยักหนาบน CXR</td><td>Asbestos-related pleural disease</td></tr><tr><td><b>Incomplete sharp margin</b></td><td>lesion ขอบชัดด้านหนึ่ง อีกด้านจางหาย</td><td>Extrapulmonary/pleural-based lesion</td></tr><tr><td><b>Juxtaphrenic peak</b></td><td>peak เล็กแหลมที่ dome of diaphragm</td><td>Upper lobe volume loss</td></tr><tr><td><b>Luftsichel</b></td><td>crescent lucency ข้าง aortic arch จาก superior segment LLL ที่ hyperinflated</td><td>LUL collapse</td></tr><tr><td><b>Oreo cookie</b></td><td>lateral CXR: แถบน้ำแทรกระหว่าง epicardial fat กับ pericardial fat</td><td>Pericardial effusion</td></tr><tr><td><b>Polo mint</b></td><td>CTPA axial: central filling defect มี contrast ล้อมรอบ</td><td>Acute PE</td></tr><tr><td><b>Reverse halo (atoll)</b></td><td>GGO ตรงกลาง มี ring consolidation ล้อม</td><td>COP, mucormycosis, pulmonary infarction, TB</td></tr><tr><td><b>Signet ring</b></td><td>CT: dilated bronchus ใหญ่กว่า pulmonary artery ที่วิ่งคู่กัน</td><td>Bronchiectasis</td></tr><tr><td><b>Silhouette</b></td><td>ขอบโครงสร้างปกติหายไปเพราะ lesion density เท่ากันอยู่ติดกัน</td><td>ใช้ localize เช่น RML บัง right heart border</td></tr><tr><td><b>Spine</b></td><td>lateral CXR: vertebral bodies ขาวขึ้นเมื่อไล่ลงล่าง</td><td>Lower lobe pathology (pneumonia, effusion)</td></tr><tr><td><b>Split pleura</b></td><td>CECT: visceral และ parietal pleura หนาและ enhance แยกจากกันด้วย fluid</td><td>Empyema</td></tr><tr><td><b>Straight edge</b></td><td>fibrosis จำกัดที่ lung bases ขอบบนตัดตรง ไม่ลามขึ้น</td><td>CTD-associated ILD</td></tr><tr><td><b>Swiss cheese</b></td><td>multiple cystic/cavitary lucencies กระจายในปอด</td><td>Recurrent respiratory papillomatosis ลามลงปอด</td></tr><tr><td><b>Tram track</b></td><td>CXR: เส้นขนานคู่จากผนัง bronchus หนา ไม่ taper</td><td>Bronchiectasis</td></tr><tr><td><b>Upper triangle</b></td><td>triangular opacity ที่ right upper mediastinum จาก mediastinal shift</td><td>RLL collapse</td></tr><tr><td><b>Water lily</b></td><td>membrane ยับย่นลอยบนผิวน้ำใน cyst</td><td>Ruptured hydatid cyst</td></tr><tr><td><b>Westermark</b></td><td>ปอดดำหรือ vascularity ลดลงเฉพาะส่วน (regional oligemia)</td><td>Pulmonary embolism</td></tr></table>"
 }
 ];
