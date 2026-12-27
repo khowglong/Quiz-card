@@ -3,3 +3,10 @@ const ROT=[["01", "Chest", [["1", "CXR interpretation"], ["2", "CXR basics (เ�
 const SETNAME={"p1": "Brain tumors", "v": "Vascular", "c": "CSF & CCJ", "d": "Dementia & MS", "w": "WM cases", "o": "Orbit & CN", "h": "Head & neck", "a": "Arteries", "n": "Veins", "cs": "Chest signs", "nm": "Thyroid & parathyroid"};
 const NEWSETS=["cs","nm"];
 const CHANGELOG=[{"d": "27 ธ.ค. 2026", "x": ["จัดเป็น 12 rotation เลขหัวข้อตรงกับ Notion", "เขียนข้อสอบใหม่ให้ยากขึ้น เหลือ lecture ละ 15 ข้อ", "Brain tumors รวม 6 ชุดเดิมเป็นชุดเดียว", "ความยาวช้อยส์ใกล้กัน เดาจากข้อที่ยาวที่สุดไม่ได้", "เพิ่ม 01 Chest > 3 Chest signs และ 10 Nuclear Medicine > 1 NM overview", "หน้าแรกใหม่ มีความคืบหน้าและข้อที่ผิดแยกตามหัวข้อ"]}];
+// ชุดที่เพิ่มภายหลังอยู่ใน data/added.js (เขียนด้วย tools/add.js เท่านั้น)
+// {id, rot:"05", no:"2", topic:"ชื่อหัวข้อ", name:"ชื่อชุด", date:"2026-12-27", lessons:[{t,h,b}], q:[{t,q,ap,o:[[ข้อความ,เหตุผล] x4]}]}
+const ADD=s=>{const r=ROT.find(x=>x[0]===s.rot);let t=r[2].find(x=>x[0]===s.no);
+  if(!t){t=[s.no,s.topic,[]];r[2].push(t);r[2].sort((a,b)=>a[0]-b[0])}
+  if(!t[2])t[2]=[];t[2].push(s.id);SETNAME[s.id]=s.name;NEWSETS.push(s.id);LESSONS[s.id]=s.lessons;s.q.forEach(q=>EXAM.push({p:s.id,...q}));
+  const d=new Date(s.date+"T00:00:00").toLocaleDateString("th-TH-u-ca-gregory",{day:"numeric",month:"short",year:"numeric"}),x=`เพิ่ม ${r[0]} ${r[1]} > ${t[0]} ${t[1]}: ${s.name} ${s.q.length} ข้อ`,c=CHANGELOG.find(e=>e.d===d);
+  c?c.x.unshift(x):CHANGELOG.unshift({d,x:[x]})};

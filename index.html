@@ -275,6 +275,7 @@ if(TCM_USERS[TCM_AUTH])document.body.className="";
 <script src="data/nuclear.js"></script>
 <script src="data/exam.js"></script>
 <script src="data/map.js"></script>
+<script src="data/added.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
@@ -291,7 +292,7 @@ if(!TCM_USERS[TCM_AUTH]){const g=document.getElementById("gate");g.hidden=false;
     else{document.getElementById("ge").textContent="รหัสผ่านไม่ถูกต้อง";document.getElementById("gp").value=""}};
   return}
 const RENAME={"Low-grade astrocytoma": "Astrocytoma, IDH-mutant, grade 2 (old: low-grade astrocytoma)", "Low-grade (diffuse) astrocytoma": "Astrocytoma, IDH-mutant, grade 2 (old: low-grade diffuse astrocytoma)", "Glioblastoma": "Glioblastoma, IDH-wildtype (old: glioblastoma multiforme)", "Gliomatosis cerebri": "Diffuse glioma with gliomatosis cerebri pattern (old: gliomatosis cerebri)", "Primary CNS lymphoma": "Primary diffuse large B-cell lymphoma of the CNS (old: primary CNS lymphoma)", "Neurofibromatosis type II": "NF2-related schwannomatosis (old: neurofibromatosis type II)", "PNET (medulloblastoma)": "Medulloblastoma (old: PNET-MB)", "PNET (pineoblastoma)": "Pineoblastoma (old: pineal PNET)", "Lymphoma, germinoma, PNET": "Lymphoma, germinoma, embryonal tumor (old: PNET)", "Lymphoma, colloid cyst, medulloblastoma (PNET-MB)": "Lymphoma, colloid cyst, medulloblastoma (old: PNET-MB)", "Low-grade astrocytoma, epidermoid, arachnoid cyst": "Astrocytoma IDH-mutant grade 2 (old: low-grade astrocytoma), epidermoid, arachnoid cyst", "Low-grade astrocytoma, dermoid, epidermoid, arachnoid cyst": "Astrocytoma IDH-mutant grade 2 (old: low-grade astrocytoma), dermoid, epidermoid, arachnoid cyst", "Glioblastoma and anaplastic astrocytoma": "Glioblastoma IDH-wildtype and astrocytoma IDH-mutant grade 3 (old: GBM and anaplastic astrocytoma)", "Low-grade fibrillary astrocytoma and DNET": "Astrocytoma IDH-mutant grade 2 (old: low-grade fibrillary astrocytoma) and DNET", "Choroid plexus papilloma, anaplastic astrocytoma, teratoma": "Choroid plexus papilloma, high-grade astrocytoma (old: anaplastic astrocytoma), teratoma", "Lymphoma, multicentric glioblastoma, gliomatosis cerebri": "Lymphoma, multicentric glioblastoma, diffuse glioma with gliomatosis cerebri pattern (old: gliomatosis cerebri)", "Giant cell astrocytoma": "Subependymal giant cell astrocytoma, SEGA (old: giant cell astrocytoma)", "Esthesioneuroblastoma": "Olfactory neuroblastoma (old: esthesioneuroblastoma)", "NF2 with meningiomas and schwannoma": "NF2-related schwannomatosis (old: NF2) with meningiomas and schwannoma"};
-const PS=["p1","v","c","d","o","h","a","n","w","cs","nm"];
+const PS=ROT.flatMap(r=>r[2].flatMap(t=>t[2]||[]));
 const LS="quizcard-brain-v1-"+TCM_AUTH;
 function load(){let loc={},lt=0;try{loc=JSON.parse(localStorage.getItem(LS))||{};lt=loc._t||0}catch(e){}
   const r=window.__REMOTE;if(r&&r.st&&(r.t||0)>=lt)return r.st;return loc}
