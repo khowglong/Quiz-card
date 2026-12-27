@@ -274,8 +274,10 @@ if(TCM_USERS[TCM_AUTH])document.body.className="";
 <script src="data/chest.js"></script>
 <script src="data/nuclear.js"></script>
 <script src="data/exam.js"></script>
-<script src="data/map.js"></script>
-<script src="data/added.js"></script>
+<script>
+// ไฟล์ที่เปลี่ยนทุกครั้งที่เพิ่มชุด: ใส่เวลาต่อท้ายไม่ให้เบราว์เซอร์ใช้ไฟล์เก่า
+["map","added"].forEach(f=>document.write('<script src="data/'+f+'.js?t='+Math.floor(Date.now()/6e4)+'"><\/script>'));
+</script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
