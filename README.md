@@ -7,6 +7,7 @@
 - `data/neuro.js`, `data/chest.js`, `data/nuclear.js` บทเรียนและรูป
 - `data/imgs.js` รูปข้อสอบจากบทความ open access พร้อมเครดิต
 - `data/exam.js` ข้อสอบ
+- `tools/overview.py` ทำแผ่น overview 1 หน้า สำหรับวางบนสุดของหน้า Notion (วิธีใช้อยู่หัวไฟล์)
 - `pdf/` ตัวลดขนาด PDF ก่อนส่งเข้าบอท LINE ทำงานในเครื่องผู้ใช้ ใช้ [pdf-lib](https://pdf-lib.js.org) (MIT)
 
 ## กติกาออกข้อสอบ
