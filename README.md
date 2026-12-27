@@ -6,6 +6,7 @@
 - `data/map.js` สารบัญ rotation, ชื่อชุด, รายการอัปเดต
 - `data/neuro.js`, `data/chest.js`, `data/nuclear.js` บทเรียนและรูป
 - `data/exam.js` ข้อสอบ
+- `pdf/` ตัวลดขนาด PDF ก่อนส่งเข้าบอท LINE ทำงานในเครื่องผู้ใช้ ใช้ [pdf-lib](https://pdf-lib.js.org) (MIT)
 
 ## กติกาออกข้อสอบ
 

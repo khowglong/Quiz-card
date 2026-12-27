@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ลดขนาด PDF</title>
+<style>
+:root{--bg:#f2efea;--card:#fff;--ink:#1d1a15;--mut:#6b655c;--line:#dcd6cc;--blue:#2a5da8;--ok:#1b7a43;--bad:#b3362b}
+@media(prefers-color-scheme:dark){:root{--bg:#000;--card:#141414;--ink:#f1efec;--mut:#a19b92;--line:#33302c;--blue:#7fb0f5;--ok:#63c98d;--bad:#f0857b}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,"Noto Sans Thai",system-ui,sans-serif}
+main{max-width:620px;margin:0 auto;padding:24px 16px 48px;display:flex;flex-direction:column;gap:16px}
+h1{font-size:24px;line-height:1.3;margin:0}p{margin:0}.mut{color:var(--mut);font-size:14px}
+fieldset{border:0;margin:0;padding:0;display:grid;gap:8px}legend{font-size:14px;color:var(--mut);padding:0 0 8px}
+.op{display:flex;gap:10px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;cursor:pointer}.op:has(:checked){border-color:var(--blue)}.op input{margin:5px 0 0;accent-color:var(--blue)}.op b{display:block}
+.drop{display:block;text-align:center;background:var(--card);border:1.5px dashed var(--line);border-radius:12px;padding:32px 16px;cursor:pointer}.drop.on,.drop:focus-within{border-color:var(--blue)}.drop b{color:var(--blue)}.drop input{position:absolute;opacity:0;width:1px;height:1px}
+.job{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;gap:8px}.job h2{font-size:16px;margin:0;overflow-wrap:anywhere}
+.bar{height:5px;background:var(--line);border-radius:3px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--blue)}
+.ok{color:var(--ok)}.bad{color:var(--bad)}.act{display:flex;gap:8px;flex-wrap:wrap}
+.btn{font:inherit;font-weight:600;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:9px;padding:9px 16px;text-decoration:none;cursor:pointer}.btn.p{background:#2a5da8;border-color:#2a5da8;color:#fff}
+</style></head><body><main>
+<h1>ลดขนาด PDF</h1>
+<p>ย่อรูปในไฟล์ให้เล็กลง ข้อความยังค้นหาและคัดลอกได้ ทำงานในเครื่องนี้ ไฟล์ไม่ถูกอัปโหลด</p>
+<fieldset><legend>ขนาดที่ต้องการ</legend>
+<label class="op"><input type="radio" name="t" value="9500000" checked><span><b>ไม่เกิน 10 MB</b><span class="mut">ให้ Claude เห็นรูปและครอปรูปลง Notion ได้</span></span></label>
+<label class="op"><input type="radio" name="t" value="47000000"><span><b>ไม่เกิน 50 MB</b><span class="mut">รูปชัดกว่า ส่งเข้าบอท LINE ได้ แต่สรุปจะมีแค่ข้อความ</span></span></label></fieldset>
+<label class="drop" id="drop"><b>เลือกไฟล์ PDF</b> หรือลากมาวาง<input type="file" id="f" accept="application/pdf,.pdf" multiple></label>
+<div id="jobs" style="display:grid;gap:12px" aria-live="polite"></div>
+<p class="mut">ไฟล์ใหญ่หลายร้อย MB ให้ทำบนคอม เพราะมือถือหน่วยความจำอาจไม่พอ PowerPoint ให้บันทึกเป็น PDF ก่อน</p>
+</main>
+<script src="pdf-lib.min.js"></script><script src="shrink.js"></script>
+<script>
+const $=i=>document.getElementById(i),mb=n=>(n/1e6).toFixed(1)+" MB";let chain=Promise.resolve();
+function add(files){const target=+document.querySelector("[name=t]:checked").value;[...files].forEach(f=>{
+  const j=document.createElement("section");j.className="job";j.innerHTML='<h2></h2><p class="mut s">รอคิว</p><div class="bar"><i></i></div><div class="act"></div>';j.querySelector("h2").textContent=f.name;$("jobs").prepend(j);
+  const s=j.querySelector(".s"),bar=j.querySelector("i"),act=j.querySelector(".act");
+  chain=chain.then(async()=>{try{
+    if(!/\.pdf$/i.test(f.name)&&f.type!=="application/pdf")throw new Error("รองรับเฉพาะ PDF");
+    const r=await shrinkPdf(await f.arrayBuffer(),target,(t,p)=>{s.textContent=t;bar.style.width=p*100+"%"});
+    j.querySelector(".bar").remove();
+    if(r.same){s.className=r.over?"bad":"ok";s.textContent=r.over?`ย่อเพิ่มไม่ได้ ไฟล์นี้ ${mb(r.size)} ไม่ได้ใหญ่เพราะรูป หรือรูปเป็นชนิดที่ย่อไม่ได้`:`ไฟล์นี้ ${mb(r.size)} เล็กพอแล้ว ใช้ไฟล์เดิมได้เลย`;return}
+    s.className=r.over?"bad":"ok";s.textContent=`${mb(f.size)} เหลือ ${mb(r.size)}, ${r.pages} หน้า, รูปกว้างสุด ${r.px} px`+(r.over?" แต่ยังเกินขนาดที่เลือก ลองแบ่งไฟล์เป็นสองส่วนก่อน":"");
+    if(r.low||r.skip){const n=document.createElement("p");n.className="mut";n.textContent=[r.low?"รูปถูกย่อมาก เปิดดูก่อนใช้ว่ายังอ่านได้":"",r.skip?`มี ${r.skip} รูปที่ย่อไม่ได้ เก็บไว้ตามเดิม`:""].filter(Boolean).join(" ");s.after(n)}
+    const name=f.name.replace(/\.pdf$/i,"")+" (small).pdf",out=new File([r.out],name,{type:"application/pdf"});
+    const a=document.createElement("a");a.className="btn p";a.textContent="ดาวน์โหลด";a.href=URL.createObjectURL(out);a.download=name;act.append(a);
+    if(navigator.canShare&&navigator.canShare({files:[out]})){const b=document.createElement("button");b.className="btn";b.textContent="แชร์ไป LINE";b.onclick=()=>navigator.share({files:[out]}).catch(()=>{});act.append(b)}
+  }catch(e){console.error(e);const b=j.querySelector(".bar");if(b)b.remove();s.className="bad";s.textContent=/memory|allocation|RangeError/i.test(e.name+e.message)?"หน่วยความจำไม่พอ ลองทำบนคอม":e.message||"ทำไม่สำเร็จ"}})})}
+$("f").onchange=e=>{add(e.target.files);e.target.value=""};
+const d=$("drop");["dragover","dragenter"].forEach(k=>d.addEventListener(k,e=>{e.preventDefault();d.classList.add("on")}));["dragleave","drop"].forEach(k=>d.addEventListener(k,e=>{e.preventDefault();d.classList.remove("on")}));d.addEventListener("drop",e=>add(e.dataTransfer.files));
+</script></body></html>
