@@ -273,6 +273,7 @@ if(TCM_USERS[TCM_AUTH])document.body.className="";
 <script src="data/neuro.js"></script>
 <script src="data/chest.js"></script>
 <script src="data/nuclear.js"></script>
+<script src="data/exam.js"></script>
 <script src="data/map.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
@@ -290,13 +291,14 @@ if(!TCM_USERS[TCM_AUTH]){const g=document.getElementById("gate");g.hidden=false;
     else{document.getElementById("ge").textContent="รหัสผ่านไม่ถูกต้อง";document.getElementById("gp").value=""}};
   return}
 const RENAME={"Low-grade astrocytoma": "Astrocytoma, IDH-mutant, grade 2 (old: low-grade astrocytoma)", "Low-grade (diffuse) astrocytoma": "Astrocytoma, IDH-mutant, grade 2 (old: low-grade diffuse astrocytoma)", "Glioblastoma": "Glioblastoma, IDH-wildtype (old: glioblastoma multiforme)", "Gliomatosis cerebri": "Diffuse glioma with gliomatosis cerebri pattern (old: gliomatosis cerebri)", "Primary CNS lymphoma": "Primary diffuse large B-cell lymphoma of the CNS (old: primary CNS lymphoma)", "Neurofibromatosis type II": "NF2-related schwannomatosis (old: neurofibromatosis type II)", "PNET (medulloblastoma)": "Medulloblastoma (old: PNET-MB)", "PNET (pineoblastoma)": "Pineoblastoma (old: pineal PNET)", "Lymphoma, germinoma, PNET": "Lymphoma, germinoma, embryonal tumor (old: PNET)", "Lymphoma, colloid cyst, medulloblastoma (PNET-MB)": "Lymphoma, colloid cyst, medulloblastoma (old: PNET-MB)", "Low-grade astrocytoma, epidermoid, arachnoid cyst": "Astrocytoma IDH-mutant grade 2 (old: low-grade astrocytoma), epidermoid, arachnoid cyst", "Low-grade astrocytoma, dermoid, epidermoid, arachnoid cyst": "Astrocytoma IDH-mutant grade 2 (old: low-grade astrocytoma), dermoid, epidermoid, arachnoid cyst", "Glioblastoma and anaplastic astrocytoma": "Glioblastoma IDH-wildtype and astrocytoma IDH-mutant grade 3 (old: GBM and anaplastic astrocytoma)", "Low-grade fibrillary astrocytoma and DNET": "Astrocytoma IDH-mutant grade 2 (old: low-grade fibrillary astrocytoma) and DNET", "Choroid plexus papilloma, anaplastic astrocytoma, teratoma": "Choroid plexus papilloma, high-grade astrocytoma (old: anaplastic astrocytoma), teratoma", "Lymphoma, multicentric glioblastoma, gliomatosis cerebri": "Lymphoma, multicentric glioblastoma, diffuse glioma with gliomatosis cerebri pattern (old: gliomatosis cerebri)", "Giant cell astrocytoma": "Subependymal giant cell astrocytoma, SEGA (old: giant cell astrocytoma)", "Esthesioneuroblastoma": "Olfactory neuroblastoma (old: esthesioneuroblastoma)", "NF2 with meningiomas and schwannoma": "NF2-related schwannomatosis (old: NF2) with meningiomas and schwannoma"};
-const PS=["p1","p2","p3","p4","p5","p6","v","c","d","o","h","a","n","w","cs","nm"];
+const PS=["p1","v","c","d","o","h","a","n","w","cs","nm"];
 const LS="quizcard-brain-v1-"+TCM_AUTH;
 function load(){let loc={},lt=0;try{loc=JSON.parse(localStorage.getItem(LS))||{};lt=loc._t||0}catch(e){}
   const r=window.__REMOTE;if(r&&r.st&&(r.t||0)>=lt)return r.st;return loc}
 function save(){S._t=Date.now();try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}if(window.__cloud)window.__cloud.save(S)}
 const mk=v=>Object.fromEntries(PS.map(p=>[p,typeof v==="function"?v():v]));
 const S=Object.assign({mode:"learn",pool:"p1",dis:[],shuffle:false,wrongOnly:false,unansOnly:false,ans:mk(()=>({})),idx:mk(0),oseed:mk(0),theme:null,hl:mk(()=>({})),pen:"y",hlOn:true},load());
+if(!PS.includes(S.pool))S.pool="p1";
 PS.forEach(p=>{S.ans[p]=S.ans[p]||{};S.hl[p]=S.hl[p]||{};if(S.idx[p]==null)S.idx[p]=0;if(S.oseed[p]==null)S.oseed[p]=0;for(const k in S.ans[p]){const v=S.ans[p][k];if(RENAME[v])S.ans[p][k]=RENAME[v]}});
 
 function rng(seed){let a=seed>>>0;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
@@ -305,10 +307,10 @@ function hashStr(s){let h=2166136261;for(const c of s){h^=c.codePointAt(0);h=Mat
 
 const Q={};PS.forEach(p=>Q[p]=[]);
 const cnt={};
-DATA.concat(DATA2,DATA3).forEach(d=>{cnt[d.p]=(cnt[d.p]||0)+1;const id=d.p+"-"+cnt[d.p];
+EXAM.forEach(d=>{cnt[d.p]=(cnt[d.p]||0)+1;const id=d.p+"-h"+cnt[d.p];
   const opts=d.o.map((x,i)=>({text:x[0],exp:x[1],ok:i===0}));
   Q[d.p].push({id,d:d.t,tag:d.t,q:d.q,opts:shuf(opts,rng(hashStr("bt"+id))),ansText:d.o[0][0],ap:d.ap,img:d.img})});
-{let k=0;WMCASES.forEach(c=>{k++;Q.w.push({id:"w-"+k,kind:"case",d:c.t,tag:c.t,q:c.q,imgs:c.img.map(x=>x[0]),c1:c.c1,c2:c.c2,c3:c.c3,ans:c.ans,ddx:c.ddx,opts:[]})})}
+{let k=0;WMCASES.forEach(c=>{k++;if(WM_DROP.includes(k))return;Q.w.push({id:"w-"+k,kind:"case",d:c.t,tag:c.t,q:c.q,imgs:c.img.map(x=>x[0]),c1:c.c1,c2:c.c2,c3:c.c3,ans:c.ans,ddx:c.ddx,opts:[]})})}
 const isOk=(q,a)=>q.kind==="case"?a==="ok":a===q.ansText;
 const REV={};
 function ord(q){const s=S.oseed[S.pool];return s?shuf(q.opts,rng(s^hashStr(q.id))):q.opts}
