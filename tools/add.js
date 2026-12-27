@@ -20,7 +20,7 @@ if(!Array.isArray(s.q)||s.q.some(q=>!txt(q.t,40)||!txt(q.q,700)||!txt(q.ap,500)|
 const imgs=s.imgs||{};
 for(const n in imgs){const m=imgs[n];
   if(!/^[a-z][a-z0-9_]{2,40}$/.test(n)||!n.startsWith(s.id+"_"))die("ชื่อรูปต้องขึ้นต้นด้วย "+s.id+"_ : "+n);
-  if(!txt(m.tag,60)||!txt(m.cap,200)||!txt(m.cr,200)||!/^CC (BY|BY-SA|BY-NC|BY-NC-SA|0)( \d\.\d)?$/.test(m.lic||"")||/[<>"]/.test(m.tag+m.cap+m.cr))die("รูปต้องมี tag, cap, cr และ lic แบบ CC: "+n);
+  if(!txt(m.tag,60)||!txt(m.cap,200)||!txt(m.cr,200)||!/^(CC (BY|BY-SA|BY-NC|BY-NC-SA|0)( \d\.\d)?|ลิขสิทธิ์ของต้นฉบับ)$/.test(m.lic||"")||/[<>"]/.test(m.tag+m.cap+m.cr))die("รูปต้องมี tag, cap, cr และ lic เป็น CC หรือ ลิขสิทธิ์ของต้นฉบับ: "+n);
   if(!fs.existsSync(path.join(__dirname,"../img",n+".jpg")))die("ไม่มีไฟล์ img/"+n+".jpg");
   if(!s.q.some(q=>q.img===n))die("รูปไม่ได้ใช้ในข้อสอบ: "+n)}
 const {id,rot,no,topic,name,date}=s,q=s.q.map(({t,q,ap,o,img})=>img?{t,q,ap,o,img}:{t,q,ap,o}),lessons=s.lessons.map(({t,h,b})=>({t,h,b}));
