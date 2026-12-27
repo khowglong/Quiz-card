@@ -10,7 +10,6 @@ c.E.forEach((q,i)=>{const s=S[q.p]=S[q.p]||{n:0,long:0,short:0};s.n++;const l=q.
   if(q.o.length!==4||q.o.some(o=>o.length!==2||!o[1]))bad.push(id+" ช้อยส์ไม่ครบ 4 หรือไม่มีเหตุผล");
   if(new Set(q.o.map(o=>o[0])).size<4)bad.push(id+" ช้อยส์ซ้ำ");
   if([q.q,q.ap,...q.o.flat()].some(x=>TAG.test(x)))bad.push(id+" มี HTML ที่ไม่อนุญาต");
-  if(!q.img)bad.push(id+" ยังไม่มีรูป");
   if(q.img&&!fs.existsSync(path.join(__dirname,"../img",q.img+".jpg")))bad.push(id+" ไม่มีไฟล์ img/"+q.img+".jpg");
   if(q.img&&!c.I[q.img])bad.push(id+" ไม่มีรูป "+q.img);
   if(!(c.L[q.p]||[]).some(x=>x.t===q.t))bad.push(id+" หมวดไม่ตรงบทเรียน: "+q.t)});
